@@ -2,5 +2,6 @@
 export const queryKeys = {
   profile: (userId: string) => ["profile", userId] as const,
   palaces: (userId: string) => ["palaces", userId] as const,
+  palace: (userId: string, palaceId: string) => ["palace", userId, palaceId] as const,
   activity: (userId: string) => ["activity", userId] as const,
 };
