@@ -18,6 +18,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AuthenticatedAssistantRouteImport } from './routes/_authenticated/assistant'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedMemoryPalaceRouteImport } from './routes/_authenticated/memory-palace'
+import { Route as AuthenticatedMemoryPalaceChar95PalaceIdRouteImport } from './routes/_authenticated/memory-palace_.$palaceId'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedProgressRouteImport } from './routes/_authenticated/progress'
 import { Route as AuthenticatedTechniquesRouteImport } from './routes/_authenticated/techniques'
@@ -68,6 +69,11 @@ const AuthenticatedMemoryPalaceRoute =
     path: '/memory-palace',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedMemoryPalaceChar95PalaceIdRoute = AuthenticatedMemoryPalaceChar95PalaceIdRouteImport.update({
+  id: '/memory-palace_/$palaceId',
+  path: '/memory-palace/$palaceId',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/assistant': typeof AuthenticatedAssistantRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/memory-palace': typeof AuthenticatedMemoryPalaceRoute
+  '/memory-palace/$palaceId': typeof AuthenticatedMemoryPalaceChar95PalaceIdRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/progress': typeof AuthenticatedProgressRoute
   '/techniques': typeof AuthenticatedTechniquesRoute
@@ -112,6 +119,7 @@ export interface FileRoutesByTo {
   '/assistant': typeof AuthenticatedAssistantRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/memory-palace': typeof AuthenticatedMemoryPalaceRoute
+  '/memory-palace/$palaceId': typeof AuthenticatedMemoryPalaceChar95PalaceIdRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/progress': typeof AuthenticatedProgressRoute
   '/techniques': typeof AuthenticatedTechniquesRoute
@@ -128,6 +136,7 @@ export interface FileRoutesById {
   '/_authenticated/assistant': typeof AuthenticatedAssistantRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/memory-palace': typeof AuthenticatedMemoryPalaceRoute
+  '/_authenticated/memory-palace_/$palaceId': typeof AuthenticatedMemoryPalaceChar95PalaceIdRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/progress': typeof AuthenticatedProgressRoute
   '/_authenticated/techniques': typeof AuthenticatedTechniquesRoute
@@ -144,6 +153,7 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/dashboard'
     | '/memory-palace'
+    | '/memory-palace/$palaceId'
     | '/profile'
     | '/progress'
     | '/techniques'
@@ -158,6 +168,7 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/dashboard'
     | '/memory-palace'
+    | '/memory-palace/$palaceId'
     | '/profile'
     | '/progress'
     | '/techniques'
@@ -173,6 +184,7 @@ export interface FileRouteTypes {
     | '/_authenticated/assistant'
     | '/_authenticated/dashboard'
     | '/_authenticated/memory-palace'
+    | '/_authenticated/memory-palace_/$palaceId'
     | '/_authenticated/profile'
     | '/_authenticated/progress'
     | '/_authenticated/techniques'
@@ -253,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMemoryPalaceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/memory-palace_/$palaceId': {
+      id: '/_authenticated/memory-palace_/$palaceId'
+      path: '/memory-palace/$palaceId'
+      fullPath: '/memory-palace/$palaceId'
+      preLoaderRoute: typeof AuthenticatedMemoryPalaceChar95PalaceIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/profile': {
       id: '/_authenticated/profile'
       path: '/profile'
@@ -288,6 +307,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAssistantRoute: typeof AuthenticatedAssistantRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedMemoryPalaceRoute: typeof AuthenticatedMemoryPalaceRoute
+  AuthenticatedMemoryPalaceChar95PalaceIdRoute: typeof AuthenticatedMemoryPalaceChar95PalaceIdRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedProgressRoute: typeof AuthenticatedProgressRoute
   AuthenticatedTechniquesRoute: typeof AuthenticatedTechniquesRoute
@@ -298,6 +318,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAssistantRoute: AuthenticatedAssistantRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedMemoryPalaceRoute: AuthenticatedMemoryPalaceRoute,
+  AuthenticatedMemoryPalaceChar95PalaceIdRoute: AuthenticatedMemoryPalaceChar95PalaceIdRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedProgressRoute: AuthenticatedProgressRoute,
   AuthenticatedTechniquesRoute: AuthenticatedTechniquesRoute,

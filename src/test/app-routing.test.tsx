@@ -55,6 +55,11 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).toBe(`/_authenticated${path}`);
   });
 
+  it("has a page for a single palace behind the sign-in gate", () => {
+    const matches = makeRouter().matchRoutes("/memory-palace/00000000-0000-0000-0000-000000000000");
+    expect(matches.at(-1)?.routeId).toBe("/_authenticated/memory-palace_/$palaceId");
+  });
+
   it.each(["/login", "/signup", "/forgot-password", "/reset-password"])(
     "has a public page for %s",
     (path) => {

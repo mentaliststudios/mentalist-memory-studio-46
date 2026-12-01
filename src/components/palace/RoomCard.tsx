@@ -1,0 +1,179 @@
+import { DoorOpen, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { ConfirmDeleteDialog } from "@/components/palace/ConfirmDeleteDialog";
+import { roomTypeLabel } from "@/config/rooms";
+import { friendlyDataError } from "@/lib/data/errors";
+import {
+  useDeleteLocation,
+  useDeleteRoom,
+  type PalaceLocation,
+  type PalaceRoom,
+} from "@/lib/data/rooms";
+import { pluralize } from "@/lib/data/stats";
+
+interface RoomCardProps {
+  userId: string;
+  palaceId: string;
+  room: PalaceRoom;
+  onEditRoom: (room: PalaceRoom) => void;
+  onAddStop: (room: PalaceRoom) => void;
+  onEditStop: (room: PalaceRoom, location: PalaceLocation) => void;
+}
+
+const LINKED_ROOM = "Memories are still placed in this room. Move or delete them first.";
+const LINKED_STOP = "A memory is still placed at this stop. Move or delete it first.";
+
+/** A room with its route of stops, numbered in the order you walk through them. */
+export function RoomCard({
+  userId,
+  palaceId,
+  room,
+  onEditRoom,
+  onAddStop,
+  onEditStop,
+}: RoomCardProps) {
+  const removeRoom = useDeleteRoom(userId, palaceId);
+  const removeStop = useDeleteLocation(userId, palaceId);
+  const [confirmingRoom, setConfirmingRoom] = useState(false);
+  const [stopToDelete, setStopToDelete] = useState<PalaceLocation | null>(null);
+
+  async function handleDeleteRoom() {
+    try {
+      await removeRoom.mutateAsync(room.id);
+      toast.success("Room deleted", { description: room.name });
+      setConfirmingRoom(false);
+    } catch (error) {
+      toast.error(friendlyDataError(error, { linked: LINKED_ROOM }));
+    }
+  }
+
+  async function handleDeleteStop() {
+    if (!stopToDelete) return;
+    try {
+      await removeStop.mutateAsync(stopToDelete.id);
+      toast.success("Stop deleted", { description: stopToDelete.name });
+      setStopToDelete(null);
+    } catch (error) {
+      toast.error(friendlyDataError(error, { linked: LINKED_STOP }));
+    }
+  }
+
+  return (
+    <article className="panel flex h-full flex-col gap-4 p-5">
+      <div className="flex items-start gap-3">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground">
+          <DoorOpen className="size-5" aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="truncate text-lg font-extrabold text-foreground">{room.name}</h3>
+          <div className="mt-1 flex flex-wrap items-center gap-2">
+            <Badge variant="soft">{roomTypeLabel(room.roomType)}</Badge>
+            <span className="text-xs text-muted-foreground">
+              {room.locations.length ? pluralize(room.locations.length, "stop") : "No stops yet"}
+            </span>
+          </div>
+        </div>
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            aria-label={`Options for ${room.name}`}
+            className="grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
+          >
+            <MoreHorizontal className="size-5" aria-hidden="true" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="rounded-xl">
+            <DropdownMenuItem
+              className="cursor-pointer gap-2 font-semibold"
+              onSelect={() => onEditRoom(room)}
+            >
+              <Pencil className="size-4" aria-hidden="true" /> Edit room
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              className="cursor-pointer gap-2 font-semibold text-destructive focus:text-destructive"
+              onSelect={() => setConfirmingRoom(true)}
+            >
+              <Trash2 className="size-4" aria-hidden="true" /> Delete room
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+
+      {room.locations.length ? (
+        <ol className="space-y-2">
+          {room.locations.map((stop, index) => (
+            <li
+              key={stop.id}
+              className="flex items-start gap-3 rounded-xl bg-surface-2 px-3 py-2.5"
+            >
+              <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary text-xs font-extrabold text-primary-foreground">
+                {index + 1}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="font-bold text-foreground">{stop.name}</p>
+                {stop.description ? (
+                  <p className="text-[13px] leading-relaxed whitespace-pre-line text-muted-foreground">
+                    {stop.description}
+                  </p>
+                ) : null}
+              </div>
+              <div className="flex shrink-0 items-center">
+                <button
+                  type="button"
+                  onClick={() => onEditStop(room, stop)}
+                  aria-label={`Edit ${stop.name}`}
+                  className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
+                >
+                  <Pencil className="size-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStopToDelete(stop)}
+                  aria-label={`Delete ${stop.name}`}
+                  className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-card hover:text-destructive"
+                >
+                  <Trash2 className="size-4" aria-hidden="true" />
+                </button>
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="rounded-xl border-2 border-dashed border-border px-3 py-4 text-center text-sm text-muted-foreground">
+          Add the first stop of your route in this room.
+        </p>
+      )}
+
+      <Button variant="soft" size="sm" className="mt-auto self-start" onClick={() => onAddStop(room)}>
+        <Plus aria-hidden="true" /> Add stop
+      </Button>
+
+      <ConfirmDeleteDialog
+        open={confirmingRoom}
+        onOpenChange={setConfirmingRoom}
+        title={`Delete “${room.name}”?`}
+        description="This removes the room with all its stops. It can't be undone."
+        confirmLabel="Delete room"
+        pending={removeRoom.isPending}
+        onConfirm={() => void handleDeleteRoom()}
+      />
+      <ConfirmDeleteDialog
+        open={stopToDelete !== null}
+        onOpenChange={(open) => !open && setStopToDelete(null)}
+        title={`Delete “${stopToDelete?.name ?? ""}”?`}
+        description="The stop is removed from this room's route. It can't be undone."
+        confirmLabel="Delete stop"
+        pending={removeStop.isPending}
+        onConfirm={() => void handleDeleteStop()}
+      />
+    </article>
+  );
+}

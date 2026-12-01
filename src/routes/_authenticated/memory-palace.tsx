@@ -151,7 +151,7 @@ function MemoryPalacePage() {
             </ul>
             <p className="mt-4 flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2.5 text-[13px] text-muted-foreground">
               <Info className="size-4 shrink-0 text-primary" aria-hidden="true" />
-              Adding rooms and stops to a palace is coming next.
+              Open a palace to add its rooms and stops.
             </p>
           </>
         ) : (
@@ -189,7 +189,7 @@ function MemoryPalacePage() {
                 <div className="flex flex-1 flex-col p-3 pt-4">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-lg font-extrabold text-foreground">{env.name}</h3>
-                    <Badge variant="outline">Ready-made rooms · soon</Badge>
+                    <Badge variant="outline">Suggested stops</Badge>
                   </div>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                     {env.greatFor}

@@ -1,4 +1,5 @@
-import { Castle, DoorOpen, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, Castle, DoorOpen, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -57,7 +58,15 @@ export function PalaceCard({ palace, userId, timeZone, onEdit }: PalaceCardProps
           <Castle className="size-5" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-lg font-extrabold text-foreground">{palace.name}</h3>
+          <h3 className="truncate text-lg font-extrabold text-foreground">
+            <Link
+              to="/memory-palace/$palaceId"
+              params={{ palaceId: palace.id }}
+              className="rounded-md hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {palace.name}
+            </Link>
+          </h3>
           <p className="text-xs text-muted-foreground">
             Created {formatShortDate(palace.createdAt, timeZone)}
           </p>
@@ -98,6 +107,13 @@ export function PalaceCard({ palace, userId, timeZone, onEdit }: PalaceCardProps
           {palace.roomCount ? pluralize(palace.roomCount, "room") : "No rooms yet"}
         </Badge>
         {template ? <Badge variant="soft">{template.name}</Badge> : null}
+        <Link
+          to="/memory-palace/$palaceId"
+          params={{ palaceId: palace.id }}
+          className="ml-auto inline-flex items-center gap-1 rounded-md text-sm font-bold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          Open <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
       </div>
 
       <AlertDialog
