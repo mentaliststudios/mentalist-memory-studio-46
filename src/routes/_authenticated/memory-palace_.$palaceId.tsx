@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Castle, DoorOpen, Info, Plus, Sparkles } from "lucide-react";
+import { ArrowLeft, Brain, Castle, DoorOpen, Footprints, Info, Plus, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -10,8 +10,10 @@ import { PageError, PageLoading } from "@/components/common/PageStatus";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { LocationFormDialog, type LocationDialogState } from "@/components/palace/LocationFormDialog";
 import { MemoryFormDialog, type MemoryDialogState } from "@/components/palace/MemoryFormDialog";
+import { RecallDialog } from "@/components/palace/RecallDialog";
 import { RoomCard } from "@/components/palace/RoomCard";
 import { RoomFormDialog, type RoomDialogState } from "@/components/palace/RoomFormDialog";
+import { WalkthroughDialog } from "@/components/palace/WalkthroughDialog";
 import { Button } from "@/components/ui/button";
 import { palaceEnvironments } from "@/config/palace";
 import { useSessionUser } from "@/lib/auth/use-session-user";
@@ -23,6 +25,7 @@ import {
   type PalaceDetail,
 } from "@/lib/data/rooms";
 import { pluralize } from "@/lib/data/stats";
+import { buildRecallDeck, buildWalkthrough } from "@/lib/palace/study";
 
 // "memory-palace_" opts out of nesting: this page renders on its own, not inside the palace list.
 export const Route = createFileRoute("/_authenticated/memory-palace_/$palaceId")({
@@ -77,6 +80,7 @@ function PalaceDetailContent({ userId, palace }: { userId: string; palace: Palac
   const [roomDialog, setRoomDialog] = useState<RoomDialogState | null>(null);
   const [locationDialog, setLocationDialog] = useState<LocationDialogState | null>(null);
   const [memoryDialog, setMemoryDialog] = useState<MemoryDialogState | null>(null);
+  const [studyMode, setStudyMode] = useState<"walk" | "recall" | null>(null);
   const starterRoom = useCreateStarterRoom(userId, palace.id);
 
   const stopCount = palace.rooms.reduce((total, room) => total + room.locations.length, 0);
@@ -85,6 +89,8 @@ function PalaceDetailContent({ userId, palace }: { userId: string; palace: Palac
       total + room.locations.reduce((sum, stop) => sum + stop.memories.length, 0),
     0,
   );
+  const walkthrough = buildWalkthrough(palace);
+  const recallDeck = buildRecallDeck(palace);
   const starter = palaceEnvironments.find((env) => env.id === palace.templateKey)?.starter;
 
   async function handleStarter() {
@@ -115,9 +121,21 @@ function PalaceDetailContent({ userId, palace }: { userId: string; palace: Palac
             "Add rooms and walk through them in order. Each stop is a place to leave a memory."
           }
           actions={
-            <Button size="lg" onClick={() => setRoomDialog({ mode: "create" })}>
-              <Plus aria-hidden="true" /> Add room
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              {memoryCount ? (
+                <>
+                  <Button size="lg" variant="outline" onClick={() => setStudyMode("walk")}>
+                    <Footprints aria-hidden="true" /> Walk through
+                  </Button>
+                  <Button size="lg" variant="outline" onClick={() => setStudyMode("recall")}>
+                    <Brain aria-hidden="true" /> Test recall
+                  </Button>
+                </>
+              ) : null}
+              <Button size="lg" onClick={() => setRoomDialog({ mode: "create" })}>
+                <Plus aria-hidden="true" /> Add room
+              </Button>
+            </div>
           }
         />
       </div>
@@ -158,7 +176,7 @@ function PalaceDetailContent({ userId, palace }: { userId: string; palace: Palac
             </ul>
             <p className="mt-4 flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2.5 text-[13px] text-muted-foreground">
               <Info className="size-4 shrink-0 text-primary" aria-hidden="true" />
-              Memorize and recall modes are coming next.
+              Place memories at your stops, then walk through them and test your recall.
             </p>
           </>
         ) : (
@@ -202,6 +220,19 @@ function PalaceDetailContent({ userId, palace }: { userId: string; palace: Palac
         palaceId={palace.id}
         state={locationDialog}
         onClose={() => setLocationDialog(null)}
+      />
+      <WalkthroughDialog
+        open={studyMode === "walk"}
+        steps={walkthrough}
+        palaceName={palace.name}
+        onClose={() => setStudyMode(null)}
+      />
+      <RecallDialog
+        open={studyMode === "recall"}
+        userId={userId}
+        deck={recallDeck}
+        palaceName={palace.name}
+        onClose={() => setStudyMode(null)}
       />
       <MemoryFormDialog
         userId={userId}
