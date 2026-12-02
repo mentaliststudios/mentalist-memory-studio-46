@@ -8,6 +8,10 @@ export const PALACE_DESCRIPTION_MAX_LENGTH = 500;
 export const ROOM_NAME_MAX_LENGTH = 80;
 export const LOCATION_NAME_MAX_LENGTH = 80;
 export const LOCATION_DESCRIPTION_MAX_LENGTH = 300;
+export const MEMORY_TITLE_MAX_LENGTH = 120;
+export const MEMORY_SOURCE_MAX_LENGTH = 5000;
+export const MEMORY_RECALL_MAX_LENGTH = 500;
+export const MEMORY_TRICK_MAX_LENGTH = 1000;
 
 /** True when the browser recognises the IANA time zone name. */
 export function isValidTimeZone(value: string): boolean {
@@ -99,6 +103,48 @@ export const locationSchema = z.object({
     ),
 });
 
+/** Optional free text: cleaned, trimmed, and capped. */
+const optionalText = (max: number) =>
+  z
+    .string()
+    .transform(cleanText)
+    .pipe(z.string().max(max, `Keep it under ${max} characters.`));
+
+export const memorySchema = z
+  .object({
+    title: z
+      .string()
+      .transform(cleanText)
+      .pipe(
+        z
+          .string()
+          .min(1, "Give the memory a short title.")
+          .max(MEMORY_TITLE_MAX_LENGTH, `Keep it under ${MEMORY_TITLE_MAX_LENGTH} characters.`),
+      ),
+    sourceText: optionalText(MEMORY_SOURCE_MAX_LENGTH),
+    visualAssociation: optionalText(MEMORY_TRICK_MAX_LENGTH),
+    mnemonic: optionalText(MEMORY_TRICK_MAX_LENGTH),
+    recallPrompt: optionalText(MEMORY_RECALL_MAX_LENGTH),
+    recallAnswer: optionalText(MEMORY_RECALL_MAX_LENGTH),
+  })
+  // A practice question needs its answer, and an answer needs its question.
+  .superRefine((value, ctx) => {
+    if (value.recallPrompt && !value.recallAnswer) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["recallAnswer"],
+        message: "Add the answer to your question.",
+      });
+    }
+    if (value.recallAnswer && !value.recallPrompt) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["recallPrompt"],
+        message: "Add the question this answers.",
+      });
+    }
+  });
+
 export type ProfileFormInput = z.input<typeof profileSchema>;
 export type ProfileValues = z.output<typeof profileSchema>;
 export type PalaceFormInput = z.input<typeof palaceSchema>;
@@ -107,3 +153,5 @@ export type RoomFormInput = z.input<typeof roomSchema>;
 export type RoomValues = z.output<typeof roomSchema>;
 export type LocationFormInput = z.input<typeof locationSchema>;
 export type LocationValues = z.output<typeof locationSchema>;
+export type MemoryFormInput = z.input<typeof memorySchema>;
+export type MemoryValues = z.output<typeof memorySchema>;

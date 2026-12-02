@@ -13,6 +13,7 @@ import {
 import { ConfirmDeleteDialog } from "@/components/palace/ConfirmDeleteDialog";
 import { roomTypeLabel } from "@/config/rooms";
 import { friendlyDataError } from "@/lib/data/errors";
+import { useDeleteMemory, type StopMemory } from "@/lib/data/memories";
 import {
   useDeleteLocation,
   useDeleteRoom,
@@ -28,6 +29,8 @@ interface RoomCardProps {
   onEditRoom: (room: PalaceRoom) => void;
   onAddStop: (room: PalaceRoom) => void;
   onEditStop: (room: PalaceRoom, location: PalaceLocation) => void;
+  onAddMemory: (room: PalaceRoom, location: PalaceLocation) => void;
+  onEditMemory: (room: PalaceRoom, location: PalaceLocation, memory: StopMemory) => void;
 }
 
 const LINKED_ROOM = "Memories are still placed in this room. Move or delete them first.";
@@ -41,11 +44,15 @@ export function RoomCard({
   onEditRoom,
   onAddStop,
   onEditStop,
+  onAddMemory,
+  onEditMemory,
 }: RoomCardProps) {
   const removeRoom = useDeleteRoom(userId, palaceId);
   const removeStop = useDeleteLocation(userId, palaceId);
+  const removeMemory = useDeleteMemory(userId, palaceId);
   const [confirmingRoom, setConfirmingRoom] = useState(false);
   const [stopToDelete, setStopToDelete] = useState<PalaceLocation | null>(null);
+  const [memoryToDelete, setMemoryToDelete] = useState<StopMemory | null>(null);
 
   async function handleDeleteRoom() {
     try {
@@ -65,6 +72,17 @@ export function RoomCard({
       setStopToDelete(null);
     } catch (error) {
       toast.error(friendlyDataError(error, { linked: LINKED_STOP }));
+    }
+  }
+
+  async function handleDeleteMemory() {
+    if (!memoryToDelete) return;
+    try {
+      await removeMemory.mutateAsync(memoryToDelete.id);
+      toast.success("Memory deleted", { description: memoryToDelete.title });
+      setMemoryToDelete(null);
+    } catch (error) {
+      toast.error(friendlyDataError(error));
     }
   }
 
@@ -110,39 +128,91 @@ export function RoomCard({
       {room.locations.length ? (
         <ol className="space-y-2">
           {room.locations.map((stop, index) => (
-            <li
-              key={stop.id}
-              className="flex items-start gap-3 rounded-xl bg-surface-2 px-3 py-2.5"
-            >
-              <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary text-xs font-extrabold text-primary-foreground">
-                {index + 1}
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="font-bold text-foreground">{stop.name}</p>
-                {stop.description ? (
-                  <p className="text-[13px] leading-relaxed whitespace-pre-line text-muted-foreground">
-                    {stop.description}
-                  </p>
-                ) : null}
+            <li key={stop.id} className="rounded-xl bg-surface-2 px-3 py-2.5">
+              <div className="flex items-start gap-3">
+                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary text-xs font-extrabold text-primary-foreground">
+                  {index + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-bold text-foreground [overflow-wrap:anywhere]">{stop.name}</p>
+                  {stop.description ? (
+                    <p className="text-[13px] leading-relaxed whitespace-pre-line text-muted-foreground">
+                      {stop.description}
+                    </p>
+                  ) : null}
+                </div>
+                <div className="flex shrink-0 items-center">
+                  <button
+                    type="button"
+                    onClick={() => onEditStop(room, stop)}
+                    aria-label={`Edit ${stop.name}`}
+                    className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
+                  >
+                    <Pencil className="size-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStopToDelete(stop)}
+                    aria-label={`Delete ${stop.name}`}
+                    className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-card hover:text-destructive"
+                  >
+                    <Trash2 className="size-4" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
-              <div className="flex shrink-0 items-center">
-                <button
-                  type="button"
-                  onClick={() => onEditStop(room, stop)}
-                  aria-label={`Edit ${stop.name}`}
-                  className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
-                >
-                  <Pencil className="size-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setStopToDelete(stop)}
-                  aria-label={`Delete ${stop.name}`}
-                  className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-card hover:text-destructive"
-                >
-                  <Trash2 className="size-4" aria-hidden="true" />
-                </button>
-              </div>
+
+              {stop.memories.length ? (
+                <ul className="mt-2 space-y-2 pl-9">
+                  {stop.memories.map((memory) => (
+                    <li
+                      key={memory.id}
+                      className="flex items-start gap-2 rounded-lg bg-card px-3 py-2 shadow-xs"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-bold text-foreground [overflow-wrap:anywhere]">
+                          {memory.title}
+                        </p>
+                        {memory.visualAssociation ? (
+                          <p className="mt-0.5 line-clamp-2 text-[13px] text-muted-foreground [overflow-wrap:anywhere]">
+                            {memory.visualAssociation}
+                          </p>
+                        ) : null}
+                        {memory.recallPrompt ? (
+                          <Badge variant="soft" className="mt-1.5">
+                            Practice question
+                          </Badge>
+                        ) : null}
+                      </div>
+                      <div className="flex shrink-0 items-center">
+                        <button
+                          type="button"
+                          onClick={() => onEditMemory(room, stop, memory)}
+                          aria-label={`Edit memory ${memory.title}`}
+                          className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-[color,background-color,transform] duration-150 hover:bg-surface-2 hover:text-foreground active:scale-95"
+                        >
+                          <Pencil className="size-4" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setMemoryToDelete(memory)}
+                          aria-label={`Delete memory ${memory.title}`}
+                          className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-[color,background-color,transform] duration-150 hover:bg-surface-2 hover:text-destructive active:scale-95"
+                        >
+                          <Trash2 className="size-4" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <button
+                type="button"
+                onClick={() => onAddMemory(room, stop)}
+                className="mt-2 ml-9 inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[13px] font-bold text-primary transition-[background-color,transform] duration-150 hover:bg-card active:scale-95"
+              >
+                <Plus className="size-4" aria-hidden="true" />
+                {stop.memories.length ? "Add another memory" : "Place a memory"}
+              </button>
             </li>
           ))}
         </ol>
@@ -173,6 +243,15 @@ export function RoomCard({
         confirmLabel="Delete stop"
         pending={removeStop.isPending}
         onConfirm={() => void handleDeleteStop()}
+      />
+      <ConfirmDeleteDialog
+        open={memoryToDelete !== null}
+        onOpenChange={(open) => !open && setMemoryToDelete(null)}
+        title={`Delete “${memoryToDelete?.title ?? ""}”?`}
+        description="The memory is removed from this stop for good. It can't be undone."
+        confirmLabel="Delete memory"
+        pending={removeMemory.isPending}
+        onConfirm={() => void handleDeleteMemory()}
       />
     </article>
   );
