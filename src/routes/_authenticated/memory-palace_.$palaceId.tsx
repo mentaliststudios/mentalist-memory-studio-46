@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { PageError, PageLoading } from "@/components/common/PageStatus";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { LocationFormDialog, type LocationDialogState } from "@/components/palace/LocationFormDialog";
+import { MemoryFormDialog, type MemoryDialogState } from "@/components/palace/MemoryFormDialog";
 import { RoomCard } from "@/components/palace/RoomCard";
 import { RoomFormDialog, type RoomDialogState } from "@/components/palace/RoomFormDialog";
 import { Button } from "@/components/ui/button";
@@ -75,9 +76,15 @@ function PalaceDetailPage() {
 function PalaceDetailContent({ userId, palace }: { userId: string; palace: PalaceDetail }) {
   const [roomDialog, setRoomDialog] = useState<RoomDialogState | null>(null);
   const [locationDialog, setLocationDialog] = useState<LocationDialogState | null>(null);
+  const [memoryDialog, setMemoryDialog] = useState<MemoryDialogState | null>(null);
   const starterRoom = useCreateStarterRoom(userId, palace.id);
 
   const stopCount = palace.rooms.reduce((total, room) => total + room.locations.length, 0);
+  const memoryCount = palace.rooms.reduce(
+    (total, room) =>
+      total + room.locations.reduce((sum, stop) => sum + stop.memories.length, 0),
+    0,
+  );
   const starter = palaceEnvironments.find((env) => env.id === palace.templateKey)?.starter;
 
   async function handleStarter() {
@@ -121,7 +128,7 @@ function PalaceDetailContent({ userId, palace }: { userId: string; palace: Palac
           title="Rooms and stops"
           description={
             palace.rooms.length
-              ? `${pluralize(palace.rooms.length, "room")} · ${pluralize(stopCount, "stop")}`
+              ? `${pluralize(palace.rooms.length, "room")} · ${pluralize(stopCount, "stop")} · ${pluralize(memoryCount, "memory", "memories")}`
               : undefined
           }
         />
@@ -139,13 +146,19 @@ function PalaceDetailContent({ userId, palace }: { userId: string; palace: Palac
                     onEditStop={(r, location) =>
                       setLocationDialog({ mode: "edit", room: r, location })
                     }
+                    onAddMemory={(r, location) =>
+                      setMemoryDialog({ mode: "create", room: r, location })
+                    }
+                    onEditMemory={(r, location, memory) =>
+                      setMemoryDialog({ mode: "edit", room: r, location, memory })
+                    }
                   />
                 </li>
               ))}
             </ul>
             <p className="mt-4 flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2.5 text-[13px] text-muted-foreground">
               <Info className="size-4 shrink-0 text-primary" aria-hidden="true" />
-              Placing memories at your stops is coming next.
+              Memorize and recall modes are coming next.
             </p>
           </>
         ) : (
@@ -189,6 +202,12 @@ function PalaceDetailContent({ userId, palace }: { userId: string; palace: Palac
         palaceId={palace.id}
         state={locationDialog}
         onClose={() => setLocationDialog(null)}
+      />
+      <MemoryFormDialog
+        userId={userId}
+        palaceId={palace.id}
+        state={memoryDialog}
+        onClose={() => setMemoryDialog(null)}
       />
     </div>
   );

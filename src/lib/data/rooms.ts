@@ -3,18 +3,20 @@ import { queryOptions, useMutation, useQueryClient } from "@tanstack/react-query
 import { supabase } from "@/integrations/supabase/client";
 import { NotFoundError } from "./errors";
 import { queryKeys } from "./keys";
+import { MEMORY_COLUMNS, toStopMemories, type MemoryRow, type StopMemory } from "./memories";
 import type { LocationValues, RoomValues } from "./validation";
 
 const DETAIL_COLUMNS =
   "id, name, description, template_key, created_at, " +
   "palace_rooms(id, name, room_type, sort_order, created_at, " +
-  "palace_locations(id, name, description, sort_order, created_at))";
+  `palace_locations(id, name, description, sort_order, created_at, memory_items(${MEMORY_COLUMNS})))`;
 
 export interface PalaceLocation {
   id: string;
   name: string;
   description: string | null;
   sortOrder: number;
+  memories: StopMemory[];
 }
 
 export interface PalaceRoom {
@@ -39,6 +41,7 @@ interface LocationRow {
   description: string | null;
   sort_order: number;
   created_at: string;
+  memory_items: MemoryRow[] | null;
 }
 
 interface RoomRow {
@@ -78,6 +81,7 @@ function toDetail(row: DetailRow): PalaceDetail {
         name: stop.name,
         description: stop.description,
         sortOrder: stop.sort_order,
+        memories: toStopMemories(stop.memory_items),
       })),
     })),
   };
