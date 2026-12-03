@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ChevronsUpDown, LogOut, UserRound } from "lucide-react";
+import { ChevronsUpDown, LogOut, Monitor, Moon, Sun, UserRound } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -9,11 +9,14 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { myProfileQuery } from "@/lib/data/profile";
+import { parsePreference, useThemePreference } from "@/lib/theme/theme";
 import { cn } from "@/lib/utils";
 
 interface AccountMenuProps {
@@ -24,6 +27,7 @@ interface AccountMenuProps {
 export function AccountMenu({ variant }: AccountMenuProps) {
   const { user, signOut } = useAuth();
   const [signingOut, setSigningOut] = useState(false);
+  const { preference, setPreference } = useThemePreference();
   const profile = useQuery({ ...myProfileQuery(user?.id ?? ""), enabled: Boolean(user) });
 
   if (!user) return null;
@@ -93,6 +97,28 @@ export function AccountMenu({ variant }: AccountMenuProps) {
             Profile & settings
           </Link>
         </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel className="text-xs font-semibold text-muted-foreground">
+          Appearance
+        </DropdownMenuLabel>
+        <DropdownMenuRadioGroup
+          value={preference}
+          onValueChange={(value) => setPreference(parsePreference(value))}
+        >
+          <DropdownMenuRadioItem value="dark" className="cursor-pointer gap-2 font-semibold">
+            <Moon className="size-4" aria-hidden="true" />
+            Dark
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="light" className="cursor-pointer gap-2 font-semibold">
+            <Sun className="size-4" aria-hidden="true" />
+            Light
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="system" className="cursor-pointer gap-2 font-semibold">
+            <Monitor className="size-4" aria-hidden="true" />
+            Device setting
+          </DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator />
         <DropdownMenuItem
           disabled={signingOut}
           onSelect={(event) => {

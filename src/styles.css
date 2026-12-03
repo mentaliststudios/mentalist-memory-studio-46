@@ -79,6 +79,7 @@
   --shadow-soft: var(--elevation-soft);
   --shadow-card: var(--elevation-card);
   --shadow-lift: var(--elevation-lift);
+  --shadow-glow: var(--elevation-glow);
   --shadow-press: 0 4px 0 0 var(--primary-deep);
   --shadow-press-soft: 0 3px 0 0 var(--border-strong);
   --shadow-press-active: 0 1px 0 0 var(--primary-deep);
@@ -97,7 +98,9 @@
   --surface-2: oklch(0.967 0.008 61.5); /* Warm Ivory #F8F3EF */
   --rose: oklch(0.932 0.011 31.1); /* Soft Rose #F0E6E4 */
   --foreground: oklch(0.27 0.01 312.1); /* Charcoal #28252A */
-  --muted-foreground: oklch(0.52 0.015 321.9); /* Muted Gray ~#777078, nudged for AA contrast on ivory */
+  --muted-foreground: oklch(
+    0.52 0.015 321.9
+  ); /* Muted Gray ~#777078, nudged for AA contrast on ivory */
   --border: oklch(0.93 0.01 41.9); /* ~#EEE6E3 */
   --border-strong: oklch(0.867 0.016 37.9); /* ~#DDD0CC */
 
@@ -146,15 +149,65 @@
 
   /* Elevation — kept quiet on purpose */
   --elevation-soft: 0 1px 2px color-mix(in oklab, var(--foreground) 5%, transparent);
-  --elevation-card: 0 1px 2px color-mix(in oklab, var(--foreground) 4%, transparent),
+  --elevation-card:
+    0 1px 2px color-mix(in oklab, var(--foreground) 4%, transparent),
     0 8px 24px -12px color-mix(in oklab, var(--foreground) 12%, transparent);
-  --elevation-lift: 0 2px 4px color-mix(in oklab, var(--foreground) 4%, transparent),
+  --elevation-lift:
+    0 2px 4px color-mix(in oklab, var(--foreground) 4%, transparent),
     0 18px 40px -18px color-mix(in oklab, var(--brand) 22%, transparent);
+
+  --elevation-glow: 0 8px 24px -10px color-mix(in oklab, var(--primary) 40%, transparent);
 
   --gradient-hero: linear-gradient(
     135deg,
     var(--surface-2) 0%,
     color-mix(in oklab, var(--rose) 70%, var(--surface)) 100%
+  );
+}
+
+/*
+ * Dark theme — graphite black with the logo's neon red. Same token names as light,
+ * so every component adapts without changes. Toggled by the .dark class on <html>.
+ */
+.dark {
+  color-scheme: dark;
+
+  --background: oklch(0.145 0.006 20); /* ~#0C0A0B */
+  --surface: oklch(0.19 0.008 20); /* cards */
+  --surface-2: oklch(0.23 0.01 20);
+  --rose: oklch(0.28 0.07 20); /* deep red tint for soft accents */
+  --foreground: oklch(0.96 0.005 60);
+  --muted-foreground: oklch(0.72 0.012 20);
+  --border: oklch(0.29 0.01 20);
+  --border-strong: oklch(0.38 0.014 20);
+
+  --brand: oklch(0.72 0.17 22); /* readable red for text/icons on dark */
+  --primary: oklch(0.58 0.23 25); /* logo red — key actions */
+  --primary-foreground: oklch(1 0 0);
+  --primary-deep: oklch(0.43 0.17 22);
+  --primary-glow: oklch(0.7 0.2 25);
+
+  --mint: oklch(0.3 0.05 165);
+  --mint-foreground: oklch(0.86 0.1 165);
+  --sun: oklch(0.33 0.06 85);
+  --sun-foreground: oklch(0.9 0.1 85);
+  --blush: oklch(0.3 0.07 5);
+  --blush-foreground: oklch(0.86 0.1 5);
+
+  --accent-foreground: var(--brand);
+  --destructive: oklch(0.66 0.21 27);
+
+  --elevation-soft: 0 1px 2px oklch(0 0 0 / 0.5);
+  --elevation-card: inset 0 1px 0 oklch(1 0 0 / 0.04), 0 14px 32px -16px oklch(0 0 0 / 0.8);
+  --elevation-lift:
+    0 0 0 1px color-mix(in oklab, var(--primary) 28%, transparent),
+    0 20px 48px -18px color-mix(in oklab, var(--primary) 50%, transparent);
+  --elevation-glow: 0 0 28px -6px color-mix(in oklab, var(--primary) 60%, transparent);
+
+  --gradient-hero: linear-gradient(
+    135deg,
+    var(--surface) 0%,
+    color-mix(in oklab, var(--primary) 20%, var(--surface)) 100%
   );
 }
 
