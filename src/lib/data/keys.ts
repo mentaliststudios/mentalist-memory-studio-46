@@ -4,4 +4,5 @@ export const queryKeys = {
   palaces: (userId: string) => ["palaces", userId] as const,
   palace: (userId: string, palaceId: string) => ["palace", userId, palaceId] as const,
   activity: (userId: string) => ["activity", userId] as const,
+  dueReviews: (userId: string) => ["due-reviews", userId] as const,
 };

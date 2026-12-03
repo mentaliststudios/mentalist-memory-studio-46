@@ -20,8 +20,8 @@ export function buildWalkthrough(palace: PalaceDetail): StudyStep[] {
 
 export interface RecallCard {
   memory: StopMemory;
-  room: PalaceRoom;
-  stop: PalaceLocation;
+  roomName: string;
+  stopName: string;
   /** What to ask. Uses the practice question when there is one. */
   prompt: string;
   /** What to reveal after the attempt. */
@@ -30,16 +30,20 @@ export interface RecallCard {
 
 export const DEFAULT_RECALL_PROMPT = "What did you place at this stop?";
 
+export function toRecallCard(memory: StopMemory, roomName: string, stopName: string): RecallCard {
+  return {
+    memory,
+    roomName,
+    stopName,
+    prompt: memory.recallPrompt ?? DEFAULT_RECALL_PROMPT,
+    answer: memory.recallAnswer ?? memory.title,
+  };
+}
+
 /** One card per memory, in walking order, so the path through the palace is the cue. */
 export function buildRecallDeck(palace: PalaceDetail): RecallCard[] {
   return buildWalkthrough(palace).flatMap((step) =>
-    step.memories.map((memory) => ({
-      memory,
-      room: step.room,
-      stop: step.stop,
-      prompt: memory.recallPrompt ?? DEFAULT_RECALL_PROMPT,
-      answer: memory.recallAnswer ?? memory.title,
-    })),
+    step.memories.map((memory) => toRecallCard(memory, step.room.name, step.stop.name)),
   );
 }
 

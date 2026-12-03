@@ -17,6 +17,7 @@ import {
 import heroPalace from "@/assets/hero-palace.webp";
 import { EmptyState } from "@/components/common/EmptyState";
 import { PageError, PageLoading } from "@/components/common/PageStatus";
+import { ReviewPanel } from "@/components/palace/ReviewPanel";
 import { ProgressIndicator } from "@/components/common/ProgressIndicator";
 import { QuickAction } from "@/components/common/QuickAction";
 import { SectionHeader } from "@/components/common/SectionHeader";
@@ -195,6 +196,8 @@ function DashboardPage() {
           />
         </div>
       </section>
+
+      <ReviewPanel userId={user.id} />
 
       {/* Daily practice + overview */}
       <div className="grid gap-5 lg:grid-cols-5">
