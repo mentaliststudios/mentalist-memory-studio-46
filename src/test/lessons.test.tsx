@@ -1,0 +1,67 @@
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { LessonPlayer } from "@/components/lessons/LessonPlayer";
+import { lessons, type Lesson } from "@/config/lessons";
+import { techniques } from "@/config/techniques";
+
+describe("lesson content", () => {
+  it("only defines lessons for real techniques, with complete steps", () => {
+    for (const [id, lesson] of Object.entries(lessons)) {
+      expect(techniques.some((t) => t.id === id)).toBe(true);
+      expect(lesson.techniqueId).toBe(id);
+      expect(lesson.steps.length).toBeGreaterThan(1);
+      for (const step of lesson.steps) {
+        expect(step.title.trim()).not.toBe("");
+        expect(step.caption.trim()).not.toBe("");
+        expect(step.durationMs).toBeGreaterThan(0);
+      }
+    }
+  });
+});
+
+describe("LessonPlayer", () => {
+  const lesson: Lesson = {
+    techniqueId: "x",
+    title: "X",
+    steps: [
+      { title: "First", caption: "one", durationMs: 1000 },
+      { title: "Second", caption: "two", durationMs: 1000 },
+      { title: "Third", caption: "three", durationMs: 1000 },
+    ],
+  };
+  const Scene = ({ stage }: { stage: number }) => <div data-testid="scene">{stage}</div>;
+
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  it("plays on its own, then stops on the last step", () => {
+    render(<LessonPlayer lesson={lesson} Scene={Scene} />);
+    expect(screen.getByText("First")).toBeInTheDocument();
+    act(() => void vi.advanceTimersByTime(1000));
+    expect(screen.getByText("Second")).toBeInTheDocument();
+    act(() => void vi.advanceTimersByTime(5000));
+    expect(screen.getByText("Third")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Replay lesson" })).toBeInTheDocument();
+  });
+
+  it("pauses, steps with the buttons, and goes back", () => {
+    render(<LessonPlayer lesson={lesson} Scene={Scene} />);
+    fireEvent.click(screen.getByRole("button", { name: "Pause lesson" }));
+    act(() => void vi.advanceTimersByTime(5000));
+    expect(screen.getByText("First")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Next step" }));
+    expect(screen.getByText("Second")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Previous step" }));
+    expect(screen.getByText("First")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Previous step" })).toBeDisabled();
+  });
+
+  it("replays from the start", () => {
+    render(<LessonPlayer lesson={lesson} Scene={Scene} />);
+    act(() => void vi.advanceTimersByTime(5000));
+    fireEvent.click(screen.getByRole("button", { name: "Replay lesson" }));
+    expect(screen.getByText("First")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Pause lesson" })).toBeInTheDocument();
+  });
+});
