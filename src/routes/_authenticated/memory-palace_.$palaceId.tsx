@@ -231,7 +231,7 @@ function PalaceDetailContent({ userId, palace }: { userId: string; palace: Palac
         open={studyMode === "recall"}
         userId={userId}
         deck={recallDeck}
-        palaceName={palace.name}
+        description={`Walk ${palace.name} from memory. Try to answer before the answer appears.`}
         onClose={() => setStudyMode(null)}
       />
       <MemoryFormDialog

@@ -19,7 +19,9 @@ interface RecallDialogProps {
   open: boolean;
   userId: string;
   deck: RecallCard[];
-  palaceName: string;
+  /** Line under the title. */
+  description: string;
+  title?: string;
   onClose: () => void;
 }
 
@@ -102,7 +104,7 @@ function RecallSession({
       />
       <div>
         <p className="text-[13px] font-bold text-primary [overflow-wrap:anywhere]">
-          {card.room.name} · {card.stop.name}
+          {card.roomName} · {card.stopName}
         </p>
         <h3 className="mt-1 text-xl font-extrabold text-foreground [overflow-wrap:anywhere]">
           {card.prompt}
@@ -172,15 +174,20 @@ function RecallSession({
 }
 
 /** Recall mode: you see the place and the question, try first, and only then see the answer. */
-export function RecallDialog({ open, userId, deck, palaceName, onClose }: RecallDialogProps) {
+export function RecallDialog({
+  open,
+  userId,
+  deck,
+  description,
+  title = "Test recall",
+  onClose,
+}: RecallDialogProps) {
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
       <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle className="text-xl font-extrabold">Test recall</DialogTitle>
-          <DialogDescription>
-            Walk {palaceName} from memory. Try to answer before the answer appears.
-          </DialogDescription>
+          <DialogTitle className="text-xl font-extrabold">{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         {open ? <RecallSession userId={userId} deck={deck} onClose={onClose} /> : null}
       </DialogContent>
