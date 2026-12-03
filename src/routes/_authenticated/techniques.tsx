@@ -1,14 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { BookOpen, Lightbulb, PlayCircle } from "lucide-react";
 import { toast } from "sonner";
 
 import { FeatureCard } from "@/components/common/FeatureCard";
 import { IllustrationContainer } from "@/components/common/IllustrationContainer";
+import { LessonDialog } from "@/components/lessons/LessonDialog";
 import { PageHeader } from "@/components/common/PageHeader";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import heroPalace from "@/assets/hero-palace.webp";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { lessons } from "@/config/lessons";
 import { techniques, type Technique, type TechniqueGroup } from "@/config/techniques";
 import { accentStyles } from "@/lib/accents";
 import { cn } from "@/lib/utils";
@@ -45,18 +48,26 @@ function announceTutorial(name: string) {
 function TutorialButton({
   technique,
   variant = "soft",
+  onStart,
 }: {
   technique: Technique;
   variant?: "soft" | "default";
+  onStart: (techniqueId: string) => void;
 }) {
+  const ready = technique.id in lessons;
   return (
-    <Button variant={variant} size="sm" onClick={() => announceTutorial(technique.name)}>
-      <PlayCircle aria-hidden="true" /> Tutorial · soon
+    <Button
+      variant={variant}
+      size="sm"
+      onClick={() => (ready ? onStart(technique.id) : announceTutorial(technique.name))}
+    >
+      <PlayCircle aria-hidden="true" /> {ready ? "Start lesson" : "Tutorial · soon"}
     </Button>
   );
 }
 
 function TechniquesPage() {
+  const [lessonId, setLessonId] = useState<string | null>(null);
   const foundations = byGroup("foundations");
   const [featured, ...otherFoundations] = foundations;
 
@@ -93,7 +104,7 @@ function TechniquesPage() {
                     {featured.description}
                   </p>
                   <div className="mt-auto pt-6">
-                    <TutorialButton technique={featured} variant="default" />
+                    <TutorialButton technique={featured} variant="default" onStart={setLessonId} />
                   </div>
                 </div>
                 <IllustrationContainer
@@ -114,7 +125,7 @@ function TechniquesPage() {
               accent={t.accent}
               badge={t.level}
               className="lg:col-span-2"
-              footer={<TutorialButton technique={t} />}
+              footer={<TutorialButton technique={t} onStart={setLessonId} />}
             />
           ))}
         </div>
@@ -159,7 +170,7 @@ function TechniquesPage() {
                   {t.description}
                 </p>
                 <div className="mt-auto pt-5">
-                  <TutorialButton technique={t} />
+                  <TutorialButton technique={t} onStart={setLessonId} />
                 </div>
               </div>
             </article>
@@ -207,7 +218,7 @@ function TechniquesPage() {
                   </p>
                 )}
                 <div className="mt-4">
-                  <TutorialButton technique={t} />
+                  <TutorialButton technique={t} onStart={setLessonId} />
                 </div>
               </div>
             </article>
@@ -225,6 +236,7 @@ function TechniquesPage() {
           Memory Palace to store them in order.
         </p>
       </aside>
+      <LessonDialog techniqueId={lessonId} onClose={() => setLessonId(null)} />
     </div>
   );
 }
