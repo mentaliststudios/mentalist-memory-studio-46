@@ -1,10 +1,14 @@
 import { Toaster as Sonner } from "sonner";
 
+import { useThemePreference } from "@/lib/theme/theme";
+
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
 const Toaster = ({ ...props }: ToasterProps) => {
+  const { preference } = useThemePreference();
   return (
     <Sonner
+      theme={preference}
       className="toaster group"
       toastOptions={{
         classNames: {
