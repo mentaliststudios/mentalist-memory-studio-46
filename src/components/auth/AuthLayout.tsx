@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { Castle, Lightbulb, Target } from "lucide-react";
 import type { ReactNode } from "react";
 
-import heroPalace from "@/assets/hero-palace.webp";
+import { PalaceHero } from "@/components/art/PalaceHero";
 import { BrandGlyph } from "@/components/navigation/BrandMark";
 import { cn } from "@/lib/utils";
 
@@ -56,13 +56,7 @@ export function AuthLayout({ icon: Icon, title, description, children, footer }:
           <Wordmark />
         </div>
         <div className="relative">
-          <img
-            src={heroPalace}
-            alt=""
-            width={520}
-            height={390}
-            className="mx-auto mb-8 w-full max-w-md animate-float drop-shadow-sm"
-          />
+          <PalaceHero className="mx-auto mb-8 w-full max-w-xs animate-float" />
           <h2 className="max-w-md text-4xl font-extrabold leading-tight text-foreground">
             Make your memory <span className="text-primary">extraordinary.</span>
           </h2>

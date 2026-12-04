@@ -8,7 +8,7 @@ import { IllustrationContainer } from "@/components/common/IllustrationContainer
 import { LessonDialog } from "@/components/lessons/LessonDialog";
 import { PageHeader } from "@/components/common/PageHeader";
 import { SectionHeader } from "@/components/common/SectionHeader";
-import heroPalace from "@/assets/hero-palace.webp";
+import { PalaceHero } from "@/components/art/PalaceHero";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { lessons } from "@/config/lessons";
@@ -107,12 +107,11 @@ function TechniquesPage() {
                     <TutorialButton technique={featured} variant="default" onStart={setLessonId} />
                   </div>
                 </div>
-                <IllustrationContainer
-                  src={heroPalace}
-                  alt=""
-                  className="m-2 mt-0 min-h-48 sm:mt-2 sm:ml-0 lg:mt-0 lg:ml-2 xl:mt-2 xl:ml-0"
-                  imageClassName="p-4"
-                />
+                <IllustrationContainer className="m-2 mt-0 min-h-48 sm:mt-2 sm:ml-0 lg:mt-0 lg:ml-2 xl:mt-2 xl:ml-0">
+                  <div className="grid h-full place-items-center p-4">
+                    <PalaceHero className="h-44" />
+                  </div>
+                </IllustrationContainer>
               </div>
             </article>
           )}
