@@ -8,6 +8,13 @@ export interface LessonStep {
   durationMs: number;
 }
 
+/** A short "try it now" at the end of a lesson: write a phrase that follows the given letters. */
+export interface PhrasePractice {
+  prompt: string;
+  letters: string[];
+  placeholder: string;
+}
+
 export interface Lesson {
   /** Matches a technique id in techniques.ts. */
   techniqueId: string;
@@ -15,6 +22,8 @@ export interface Lesson {
   steps: LessonStep[];
   /** Where the last step sends the learner to practice. */
   cta?: { label: string; to: "/memory-palace" };
+  /** Shown on the last step in place of the animation. */
+  practice?: PhrasePractice;
 }
 
 export const lessons: Record<string, Lesson> = {
@@ -128,5 +137,47 @@ export const lessons: Record<string, Lesson> = {
       },
     ],
     cta: { label: "Go to my palaces", to: "/memory-palace" },
+  },
+  mnemonics: {
+    techniqueId: "mnemonics",
+    title: "Mnemonics",
+    steps: [
+      {
+        title: "Make dry facts friendlier",
+        caption:
+          "Some things have no picture and no meaning, like the notes E, G, B, D, F on the lines of the treble staff. Five loose letters are easy to scramble.",
+        durationMs: 9000,
+      },
+      {
+        title: "Phrases, rhymes and stories",
+        caption:
+          "A mnemonic wraps the facts in something your brain loves. It can be a phrase with the same first letters, a rhyme, or a tiny story. “Every Good Boy Does Fine” is all five notes, in order.",
+        durationMs: 10000,
+      },
+      {
+        title: "Yours beats borrowed",
+        caption:
+          "A silly or personal mnemonic sticks better than a famous one. “Every Gorilla Barks During Fireworks” is odd, so it is memorable. Use your own jokes, names and places.",
+        durationMs: 10000,
+      },
+      {
+        title: "Say it, then test it",
+        caption:
+          "Say your mnemonic out loud a few times, then check yourself the next day. Add it to a memory in your palace and spaced review will bring it back at the right time.",
+        durationMs: 9000,
+      },
+      {
+        title: "Now you try",
+        caption:
+          "Here are the lines of the bass staff: G, B, D, F, A. Write a phrase with one word for each letter, in order.",
+        durationMs: 8000,
+      },
+    ],
+    cta: { label: "Go to my palaces", to: "/memory-palace" },
+    practice: {
+      prompt: "Make a phrase for the bass staff lines:",
+      letters: ["G", "B", "D", "F", "A"],
+      placeholder: "Good Bears Dance For Applause",
+    },
   },
 };

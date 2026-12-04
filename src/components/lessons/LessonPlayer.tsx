@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
 import { useEffect, useState, type ComponentType } from "react";
 
+import { PhrasePractice } from "@/components/lessons/PhrasePractice";
 import type { SceneProps } from "@/components/lessons/PalaceScene";
 import { StudyProgress } from "@/components/palace/StudyProgress";
 import { Button } from "@/components/ui/button";
@@ -38,9 +39,13 @@ export function LessonPlayer({ lesson, Scene }: LessonPlayerProps) {
 
   return (
     <div className="space-y-4">
-      <div className="aspect-[16/11] overflow-hidden rounded-2xl bg-surface-2">
-        <Scene stage={index} playing={playing} />
-      </div>
+      {isLast && lesson.practice ? (
+        <PhrasePractice practice={lesson.practice} />
+      ) : (
+        <div className="aspect-[16/11] overflow-hidden rounded-2xl bg-surface-2">
+          <Scene stage={index} playing={playing} />
+        </div>
+      )}
       <StudyProgress
         current={index + 1}
         total={lesson.steps.length}
@@ -52,7 +57,13 @@ export function LessonPlayer({ lesson, Scene }: LessonPlayerProps) {
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon" aria-label="Previous step" onClick={() => go(-1)} disabled={index === 0}>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Previous step"
+            onClick={() => go(-1)}
+            disabled={index === 0}
+          >
             <ArrowLeft aria-hidden="true" />
           </Button>
           {isLast ? (
@@ -77,7 +88,13 @@ export function LessonPlayer({ lesson, Scene }: LessonPlayerProps) {
               {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
             </Button>
           )}
-          <Button variant="ghost" size="icon" aria-label="Next step" onClick={() => go(1)} disabled={isLast}>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Next step"
+            onClick={() => go(1)}
+            disabled={isLast}
+          >
             <ArrowRight aria-hidden="true" />
           </Button>
         </div>
