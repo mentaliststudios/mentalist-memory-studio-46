@@ -23,7 +23,7 @@ export function QuickAction({
   return (
     <Link
       to={to}
-      className="group panel flex items-center gap-4 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift sm:flex-col sm:items-start sm:p-5"
+      className="group panel flex items-center gap-4 p-4 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift active:scale-[0.98] sm:flex-col sm:items-start sm:p-5"
     >
       <span
         className={cn(

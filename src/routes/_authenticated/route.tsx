@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect, useLocation } from "@tanstack/react-router";
 
 import { AuthPending } from "@/components/auth/AuthPending";
 import { AppShell } from "@/components/layout/AppShell";
@@ -19,9 +19,13 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 function AuthenticatedLayout() {
+  const pathname = useLocation({ select: (location) => location.pathname });
   return (
     <AppShell>
-      <Outlet />
+      {/* Keyed by path so each page fades in; plain opacity/transform keeps it smooth. */}
+      <div key={pathname} className="animate-page">
+        <Outlet />
+      </div>
     </AppShell>
   );
 }

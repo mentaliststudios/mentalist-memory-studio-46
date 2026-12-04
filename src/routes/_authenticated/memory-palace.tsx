@@ -176,7 +176,7 @@ function MemoryPalacePage() {
           title="Start from a familiar place"
           description="Preview rooms that make great first palaces."
         />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+        <ul className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
           {palaceEnvironments.map((env, index) => (
             <li key={env.id} className={cn(index < 2 ? "lg:col-span-3" : "lg:col-span-2")}>
               <article className="group panel flex h-full flex-col overflow-hidden p-2 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift">
