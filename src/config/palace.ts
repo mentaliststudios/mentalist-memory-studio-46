@@ -1,15 +1,10 @@
-import bedroom from "@/assets/room-bedroom.webp";
-import hallway from "@/assets/room-hallway.webp";
-import kitchen from "@/assets/room-kitchen.webp";
-import living from "@/assets/room-living.webp";
-import office from "@/assets/room-office.webp";
+import type { RoomId } from "@/components/art/roomGeometry";
 import type { Accent } from "@/lib/accents";
 
 export interface PalaceEnvironment {
-  id: string;
+  id: RoomId;
   name: string;
   greatFor: string;
-  image: string;
   accent: Accent;
   /** Suggested first room and route of stops, offered when a palace has no rooms yet. */
   starter: { roomName: string; roomType: string; stops: string[] };
@@ -20,7 +15,6 @@ export const palaceEnvironments: PalaceEnvironment[] = [
     id: "bedroom",
     name: "Bedroom",
     greatFor: "Your very first palace — you know every corner.",
-    image: bedroom,
     accent: "brand",
     starter: {
       roomName: "Bedroom",
@@ -32,7 +26,6 @@ export const palaceEnvironments: PalaceEnvironment[] = [
     id: "living-room",
     name: "Living Room",
     greatFor: "Lists, speeches and presentation points.",
-    image: living,
     accent: "sun",
     starter: {
       roomName: "Living room",
@@ -44,7 +37,6 @@ export const palaceEnvironments: PalaceEnvironment[] = [
     id: "kitchen",
     name: "Kitchen",
     greatFor: "Shopping lists, recipes and step-by-step processes.",
-    image: kitchen,
     accent: "mint",
     starter: {
       roomName: "Kitchen",
@@ -56,7 +48,6 @@ export const palaceEnvironments: PalaceEnvironment[] = [
     id: "office",
     name: "Office",
     greatFor: "Work facts, exam topics and vocabulary.",
-    image: office,
     accent: "blush",
     starter: {
       roomName: "Office",
@@ -68,7 +59,6 @@ export const palaceEnvironments: PalaceEnvironment[] = [
     id: "hallway",
     name: "Hallway",
     greatFor: "Long sequences — each door becomes a new room.",
-    image: hallway,
     accent: "brand",
     starter: {
       roomName: "Hallway",

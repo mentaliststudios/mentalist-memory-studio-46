@@ -14,7 +14,7 @@ import {
   Target,
 } from "lucide-react";
 
-import heroPalace from "@/assets/hero-palace.webp";
+import { PalaceHero } from "@/components/art/PalaceHero";
 import { EmptyState } from "@/components/common/EmptyState";
 import { PageError, PageLoading } from "@/components/common/PageStatus";
 import { ReviewPanel } from "@/components/palace/ReviewPanel";
@@ -158,13 +158,7 @@ function DashboardPage() {
             </div>
           </div>
           <div className="order-1 flex justify-center px-6 pt-6 md:order-2 md:p-6">
-            <img
-              src={heroPalace}
-              alt="Illustration of a floating memory palace surrounded by keys and stars"
-              className="h-48 w-auto animate-float object-contain sm:h-56 md:h-72 lg:h-80"
-              width={539}
-              height={552}
-            />
+            <PalaceHero className="h-48 animate-float sm:h-56 md:h-72 lg:h-80" />
           </div>
         </div>
       </section>

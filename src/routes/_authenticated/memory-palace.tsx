@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { PalaceCard } from "@/components/palace/PalaceCard";
 import { PalaceFormDialog, type PalaceDialogState } from "@/components/palace/PalaceFormDialog";
 import { Button } from "@/components/ui/button";
+import { RoomArt } from "@/components/art/RoomArt";
 import { futurePalaceTemplates, palaceEnvironments } from "@/config/palace";
 import { useSessionUser } from "@/lib/auth/use-session-user";
 import { palacesQuery } from "@/lib/data/palaces";
@@ -180,12 +181,14 @@ function MemoryPalacePage() {
             <li key={env.id} className={cn(index < 2 ? "lg:col-span-3" : "lg:col-span-2")}>
               <article className="group panel flex h-full flex-col overflow-hidden p-2 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift">
                 <IllustrationContainer
-                  src={env.image}
-                  alt={`Illustrated ${env.name.toLowerCase()}`}
                   accent={env.accent}
                   className={cn("aspect-[4/3]", index < 2 && "lg:aspect-[16/10]")}
-                  imageClassName="p-3 transition-transform duration-500 group-hover:scale-[1.04]"
-                />
+                >
+                  <RoomArt
+                    id={env.id}
+                    className="h-full w-full p-3 transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                </IllustrationContainer>
                 <div className="flex flex-1 flex-col p-3 pt-4">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-lg font-extrabold text-foreground">{env.name}</h3>
