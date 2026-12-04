@@ -1,3 +1,4 @@
+import { AssociationScene } from "@/components/lessons/AssociationScene";
 import { LessonPlayer } from "@/components/lessons/LessonPlayer";
 import { PalaceScene, type SceneProps } from "@/components/lessons/PalaceScene";
 import {
@@ -12,6 +13,7 @@ import type { ComponentType } from "react";
 
 const scenes: Record<string, ComponentType<SceneProps>> = {
   "memory-palace": PalaceScene,
+  "visual-association": AssociationScene,
 };
 
 interface LessonDialogProps {
@@ -27,7 +29,9 @@ export function LessonDialog({ techniqueId, onClose }: LessonDialogProps) {
       <DialogContent className="max-h-[92dvh] overflow-y-auto rounded-2xl sm:max-w-xl">
         <DialogHeader>
           <DialogTitle className="text-xl font-extrabold">{lesson?.title} lesson</DialogTitle>
-          <DialogDescription>A short, step-by-step lesson. Pause or move at your own pace.</DialogDescription>
+          <DialogDescription>
+            A short, step-by-step lesson. Pause or move at your own pace.
+          </DialogDescription>
         </DialogHeader>
         {lesson && Scene ? <LessonPlayer lesson={lesson} Scene={Scene} /> : null}
       </DialogContent>

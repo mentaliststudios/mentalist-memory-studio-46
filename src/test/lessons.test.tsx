@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { AssociationScene } from "@/components/lessons/AssociationScene";
 import { LessonPlayer } from "@/components/lessons/LessonPlayer";
 import { lessons, type Lesson } from "@/config/lessons";
 import { techniques } from "@/config/techniques";
@@ -63,5 +64,17 @@ describe("LessonPlayer", () => {
     fireEvent.click(screen.getByRole("button", { name: "Replay lesson" }));
     expect(screen.getByText("First")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Pause lesson" })).toBeInTheDocument();
+  });
+});
+
+describe("AssociationScene", () => {
+  it("shows the fact and, at the chain step, the full path back to the answer", () => {
+    const { rerender } = render(<AssociationScene stage={0} playing={false} />);
+    expect(screen.getByText("Capital of Australia")).toBeInTheDocument();
+    expect(screen.getByText(/Hard to picture/)).toBeInTheDocument();
+
+    rerender(<AssociationScene stage={4} playing={false} />);
+    expect(screen.getByText("Australia")).toBeInTheDocument();
+    expect(screen.getByText("Canberra")).toBeInTheDocument();
   });
 });
