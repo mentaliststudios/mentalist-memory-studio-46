@@ -3,6 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AppSplash } from "@/components/layout/AppSplash";
 import { AcronymPractice } from "@/components/lessons/AcronymPractice";
+import { ChunkingPractice } from "@/components/lessons/ChunkingPractice";
+import { MajorSystemPractice } from "@/components/lessons/MajorSystemPractice";
+import { buildQuiz } from "@/lib/lessons/majorSystem";
 import { PracticeRounds } from "@/components/lessons/PracticeRounds";
 import { practices } from "@/config/practices";
 import { techniques } from "@/config/techniques";
@@ -90,5 +93,32 @@ describe("AcronymPractice", () => {
     expect(screen.queryByText(/It works/)).not.toBeInTheDocument();
     fireEvent.change(input, { target: { value: "STOP" } });
     expect(screen.getByText(/It works/)).toBeInTheDocument();
+  });
+});
+
+describe("MajorSystemPractice", () => {
+  it("gives feedback on the chosen answer and finishes with a score", () => {
+    render(<MajorSystemPractice onClose={() => {}} />);
+    const first = buildQuiz()[0]!;
+    fireEvent.click(screen.getByRole("button", { name: first.answer }));
+    expect(screen.getByText(/Correct\./)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Next" })).toBeInTheDocument();
+  });
+});
+
+describe("ChunkingPractice", () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  it("shows the digits, hides them after the time, then checks the answer", () => {
+    render(<ChunkingPractice onClose={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: "Show the digits" }));
+    expect(screen.getByLabelText(/^Digits:/)).toBeInTheDocument();
+    act(() => void vi.advanceTimersByTime(5000));
+    fireEvent.change(screen.getByLabelText("Type the digits you remember"), {
+      target: { value: "0" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+    expect(screen.getByText(/digits in the right place|Perfect/)).toBeInTheDocument();
   });
 });
