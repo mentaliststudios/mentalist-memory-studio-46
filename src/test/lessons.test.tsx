@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AssociationScene } from "@/components/lessons/AssociationScene";
 import { LessonPlayer } from "@/components/lessons/LessonPlayer";
+import { PhrasePractice } from "@/components/lessons/PhrasePractice";
 import { RecallScene } from "@/components/lessons/RecallScene";
 import { lessons, type Lesson } from "@/config/lessons";
 import { techniques } from "@/config/techniques";
@@ -91,5 +92,31 @@ describe("RecallScene", () => {
     rerender(<RecallScene stage={3} playing={false} />);
     expect(screen.getByText("10 min")).toBeInTheDocument();
     expect(screen.getByText("3 days")).toBeInTheDocument();
+  });
+});
+
+describe("lesson practice", () => {
+  it("only uses practices with letters and a prompt", () => {
+    for (const lesson of Object.values(lessons)) {
+      if (!lesson.practice) continue;
+      expect(lesson.practice.letters.length).toBeGreaterThan(1);
+      expect(lesson.practice.prompt.trim()).not.toBe("");
+    }
+  });
+});
+
+describe("PhrasePractice", () => {
+  const practice = { prompt: "Make a phrase", letters: ["G", "B", "D"], placeholder: "x" };
+
+  it("celebrates only when every word matches its letter", () => {
+    render(<PhrasePractice practice={practice} />);
+    const input = screen.getByLabelText("Your phrase");
+
+    fireEvent.change(input, { target: { value: "Good Cats" } });
+    expect(screen.queryByText(/It works/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Check the red letters/)).toBeInTheDocument();
+
+    fireEvent.change(input, { target: { value: "Good Bears Dance" } });
+    expect(screen.getByText(/It works/)).toBeInTheDocument();
   });
 });
