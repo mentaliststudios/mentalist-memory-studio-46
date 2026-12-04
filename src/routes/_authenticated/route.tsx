@@ -1,4 +1,5 @@
 import { createFileRoute, Outlet, redirect, useLocation } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 
 import { AuthPending } from "@/components/auth/AuthPending";
 import { AppShell } from "@/components/layout/AppShell";
@@ -20,10 +21,15 @@ export const Route = createFileRoute("/_authenticated")({
 
 function AuthenticatedLayout() {
   const pathname = useLocation({ select: (location) => location.pathname });
+  // The first screen after loading appears with the splash, not with the page transition.
+  const firstRender = useRef(true);
+  useEffect(() => {
+    firstRender.current = false;
+  }, []);
   return (
     <AppShell>
       {/* Keyed by path so each page fades in; plain opacity/transform keeps it smooth. */}
-      <div key={pathname} className="animate-page">
+      <div key={pathname} className={firstRender.current ? undefined : "animate-page"}>
         <Outlet />
       </div>
     </AppShell>

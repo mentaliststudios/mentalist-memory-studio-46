@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { AuthField } from "@/components/auth/AuthField";
 import type { PhrasePractice as PhrasePracticeData } from "@/config/lessons";
@@ -13,10 +13,20 @@ const chipStyle = {
 } as const;
 
 /** "Try it now": write a phrase whose words start with the given letters. */
-export function PhrasePractice({ practice }: { practice: PhrasePracticeData }) {
+export function PhrasePractice({
+  practice,
+  onResult,
+}: {
+  practice: PhrasePracticeData;
+  onResult?: (phrase: string, complete: boolean) => void;
+}) {
   const [phrase, setPhrase] = useState("");
   const result = useMemo(() => checkPhrase(phrase, practice.letters), [phrase, practice.letters]);
   const typed = phrase.trim().length > 0;
+
+  useEffect(() => {
+    onResult?.(phrase, result.complete);
+  }, [phrase, result.complete, onResult]);
 
   return (
     <div className="space-y-4 rounded-2xl bg-surface-2 p-4">
