@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
 import { useEffect, useState, type ComponentType } from "react";
 
-import { PhrasePractice } from "@/components/lessons/PhrasePractice";
+import { RoundPractice } from "@/components/lessons/RoundPractice";
 import type { SceneProps } from "@/components/lessons/PalaceScene";
 import { StudyProgress } from "@/components/palace/StudyProgress";
 import { Button } from "@/components/ui/button";
@@ -40,7 +40,7 @@ export function LessonPlayer({ lesson, Scene }: LessonPlayerProps) {
   return (
     <div className="space-y-4">
       {isLast && lesson.practice ? (
-        <PhrasePractice practice={lesson.practice} />
+        <RoundPractice round={lesson.practice} />
       ) : (
         <div className="aspect-[16/11] overflow-hidden rounded-2xl bg-surface-2">
           <Scene stage={index} playing={playing} />

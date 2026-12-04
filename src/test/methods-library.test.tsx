@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AppSplash } from "@/components/layout/AppSplash";
+import { AcronymPractice } from "@/components/lessons/AcronymPractice";
 import { PracticeRounds } from "@/components/lessons/PracticeRounds";
 import { practices } from "@/config/practices";
 import { techniques } from "@/config/techniques";
@@ -24,9 +25,11 @@ describe("practices config", () => {
   it("only defines practices for real techniques, with usable rounds", () => {
     for (const [id, practice] of Object.entries(practices)) {
       expect(techniques.some((t) => t.id === id)).toBe(true);
-      if (practice.kind === "phrase") {
+      if (practice.kind === "rounds") {
         expect(practice.rounds.length).toBeGreaterThan(0);
-        for (const round of practice.rounds) expect(round.letters.length).toBeGreaterThan(1);
+        for (const round of practice.rounds) {
+          expect(("items" in round ? round.items : round.letters).length).toBeGreaterThan(1);
+        }
       }
     }
   });
@@ -52,7 +55,7 @@ describe("PracticeRounds", () => {
 
   it("needs each round solved before moving on, then shows a summary", () => {
     const onClose = vi.fn();
-    render(<PracticeRounds rounds={rounds} onClose={onClose} />);
+    render(<PracticeRounds rounds={rounds} noun="mnemonics" onClose={onClose} />);
     const next = screen.getByRole("button", { name: "Next round" });
     expect(next).toBeDisabled();
 
@@ -67,5 +70,25 @@ describe("PracticeRounds", () => {
     expect(screen.getByText("Apple Banana")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Done" }));
     expect(onClose).toHaveBeenCalled();
+  });
+});
+
+describe("AcronymPractice", () => {
+  it("celebrates when the first letters are right", () => {
+    render(
+      <AcronymPractice
+        practice={{
+          prompt: "Make one",
+          items: ["Smile", "Think", "Observe", "Plan"],
+          ordered: true,
+          placeholder: "S",
+        }}
+      />,
+    );
+    const input = screen.getByLabelText("Your acronym");
+    fireEvent.change(input, { target: { value: "SOP" } });
+    expect(screen.queryByText(/It works/)).not.toBeInTheDocument();
+    fireEvent.change(input, { target: { value: "STOP" } });
+    expect(screen.getByText(/It works/)).toBeInTheDocument();
   });
 });

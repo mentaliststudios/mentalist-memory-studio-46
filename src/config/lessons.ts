@@ -15,6 +15,16 @@ export interface PhrasePractice {
   placeholder: string;
 }
 
+/** Build an acronym from the first letters of a list, in order or rearranged into a word. */
+export interface AcronymPractice {
+  prompt: string;
+  items: string[];
+  ordered: boolean;
+  placeholder: string;
+}
+
+export type PracticeRound = PhrasePractice | AcronymPractice;
+
 export interface Lesson {
   /** Matches a technique id in techniques.ts. */
   techniqueId: string;
@@ -23,7 +33,7 @@ export interface Lesson {
   /** Where the last step sends the learner to practice. */
   cta?: { label: string; to: "/memory-palace" };
   /** Shown on the last step in place of the animation. */
-  practice?: PhrasePractice;
+  practice?: PracticeRound;
 }
 
 export const lessons: Record<string, Lesson> = {
@@ -178,6 +188,91 @@ export const lessons: Record<string, Lesson> = {
       prompt: "Make a phrase for the bass staff lines:",
       letters: ["G", "B", "D", "F", "A"],
       placeholder: "Good Bears Dance For Applause",
+    },
+  },
+  acronyms: {
+    techniqueId: "acronyms",
+    title: "Acronyms",
+    steps: [
+      {
+        title: "Squeeze a list into one word",
+        caption:
+          "A long list is hard to hold. An acronym squeezes it into one short word, like HOMES for the Great Lakes: Huron, Ontario, Michigan, Erie, Superior.",
+        durationMs: 9000,
+      },
+      {
+        title: "Take the first letter of each item",
+        caption:
+          "Pull out the first letter of every item. These letters are your cues, and each one points straight back to its item.",
+        durationMs: 9000,
+      },
+      {
+        title: "Make it a word you can say",
+        caption:
+          "Arrange the letters into something easy to say. Sometimes the order already works, like HOMES. Sometimes you add spaces, like ROY G BIV, or rearrange the letters to find a real word.",
+        durationMs: 10000,
+      },
+      {
+        title: "Unpack it later",
+        caption:
+          "To recall the list, say the word and unpack it letter by letter: H, Huron. O, Ontario. M, Michigan. The word is the key, and the letters unlock the list.",
+        durationMs: 10000,
+      },
+      {
+        title: "Now you try",
+        caption:
+          "Build an acronym from this list. Type the first letters in order, spaces are fine.",
+        durationMs: 8000,
+      },
+    ],
+    cta: { label: "Go to my palaces", to: "/memory-palace" },
+    practice: {
+      prompt: "Make an acronym for the steps of staying calm:",
+      items: ["Smile", "Think", "Observe", "Plan"],
+      ordered: true,
+      placeholder: "S T O P",
+    },
+  },
+  "first-letter": {
+    techniqueId: "first-letter",
+    title: "First-Letter Method",
+    steps: [
+      {
+        title: "When order matters",
+        caption:
+          "Some lists must be recalled in order, like the planets from the Sun. A word from the first letters is not always possible, but a sentence always is.",
+        durationMs: 9000,
+      },
+      {
+        title: "Keep each first letter",
+        caption:
+          "Take the first letter of every item, in order: M, V, E, M, J, S, U, N. Each letter will start exactly one word of your sentence.",
+        durationMs: 9000,
+      },
+      {
+        title: "Build a sentence",
+        caption:
+          "Write one sentence with one word per letter: My Very Educated Mother Just Served Us Nachos. The sentence carries the order for you.",
+        durationMs: 10000,
+      },
+      {
+        title: "Walk the sentence",
+        caption:
+          "To recall, say the sentence slowly. My, Mercury. Very, Venus. Educated, Earth. Each word unlocks the next item, in the right order.",
+        durationMs: 10000,
+      },
+      {
+        title: "Now you try",
+        caption:
+          "Write a sentence for the compass directions, clockwise: N, E, S, W. One word per letter, in order.",
+        durationMs: 8000,
+      },
+    ],
+    cta: { label: "Go to my palaces", to: "/memory-palace" },
+    practice: {
+      prompt: "Make a sentence for the compass directions, clockwise:",
+      letters: ["N", "E", "S", "W"],
+      placeholder: "Never Eat Soggy Waffles",
     },
   },
 };
