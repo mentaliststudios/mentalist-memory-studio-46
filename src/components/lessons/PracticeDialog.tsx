@@ -1,3 +1,5 @@
+import { ChunkingPractice } from "@/components/lessons/ChunkingPractice";
+import { MajorSystemPractice } from "@/components/lessons/MajorSystemPractice";
 import { PracticeRounds } from "@/components/lessons/PracticeRounds";
 import {
   Dialog,
@@ -6,8 +8,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import type { ComponentType } from "react";
+
 import { practices } from "@/config/practices";
 import { techniques } from "@/config/techniques";
+
+/** Bespoke practices, by technique id. */
+const customPractices: Record<string, ComponentType<{ onClose: () => void }>> = {
+  chunking: ChunkingPractice,
+  "number-systems": MajorSystemPractice,
+};
 
 interface PracticeDialogProps {
   techniqueId: string | null;
@@ -18,7 +28,8 @@ interface PracticeDialogProps {
 export function PracticeDialog({ techniqueId, onClose }: PracticeDialogProps) {
   const practice = techniqueId ? practices[techniqueId] : undefined;
   const technique = techniques.find((t) => t.id === techniqueId);
-  const open = practice?.kind === "rounds";
+  const Custom = techniqueId ? customPractices[techniqueId] : undefined;
+  const open = practice?.kind === "rounds" || (practice?.kind === "custom" && Custom !== undefined);
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
@@ -30,6 +41,7 @@ export function PracticeDialog({ techniqueId, onClose }: PracticeDialogProps) {
         {practice?.kind === "rounds" ? (
           <PracticeRounds rounds={practice.rounds} noun={practice.noun} onClose={onClose} />
         ) : null}
+        {practice?.kind === "custom" && Custom ? <Custom onClose={onClose} /> : null}
       </DialogContent>
     </Dialog>
   );

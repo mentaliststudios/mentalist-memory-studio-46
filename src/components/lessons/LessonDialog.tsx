@@ -1,7 +1,9 @@
 import { AssociationScene } from "@/components/lessons/AssociationScene";
 import { AcronymsScene } from "@/components/lessons/AcronymsScene";
+import { ChunkingScene } from "@/components/lessons/ChunkingScene";
 import { FirstLetterScene } from "@/components/lessons/FirstLetterScene";
 import { MnemonicsScene } from "@/components/lessons/MnemonicsScene";
+import { NumberSystemScene } from "@/components/lessons/NumberSystemScene";
 import { RecallScene } from "@/components/lessons/RecallScene";
 import { LessonPlayer } from "@/components/lessons/LessonPlayer";
 import { PalaceScene, type SceneProps } from "@/components/lessons/PalaceScene";
@@ -24,6 +26,8 @@ const scenes: Record<string, ComponentType<SceneProps>> = {
   "active-recall": RecallScene,
   mnemonics: MnemonicsScene,
   acronyms: AcronymsScene,
+  chunking: ChunkingScene,
+  "number-systems": NumberSystemScene,
   "first-letter": FirstLetterScene,
 };
 

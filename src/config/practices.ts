@@ -3,7 +3,9 @@ import type { PracticeRound } from "@/config/lessons";
 /** What "Start method" does for each technique. Methods without an entry show "Practice soon". */
 export type Practice =
   | { kind: "route"; to: "/memory-palace"; description: string }
-  | { kind: "rounds"; noun: string; rounds: PracticeRound[] };
+  | { kind: "rounds"; noun: string; rounds: PracticeRound[] }
+  /** A bespoke exercise; its component is registered in PracticeDialog. */
+  | { kind: "custom" };
 
 export const practices: Record<string, Practice> = {
   "memory-palace": {
@@ -95,4 +97,6 @@ export const practices: Record<string, Practice> = {
       },
     ],
   },
+  chunking: { kind: "custom" },
+  "number-systems": { kind: "custom" },
 };

@@ -275,4 +275,78 @@ export const lessons: Record<string, Lesson> = {
       placeholder: "Never Eat Soggy Waffles",
     },
   },
+  chunking: {
+    techniqueId: "chunking",
+    title: "Chunking",
+    steps: [
+      {
+        title: "Your short-term memory is small",
+        caption:
+          "We can hold only a handful of items at once, roughly four to seven. A phone number of ten separate digits is more than that, which is why it slips away.",
+        durationMs: 9000,
+      },
+      {
+        title: "Group the digits",
+        caption:
+          "Split the number into chunks: 415, 555, 0199. Ten digits become three pieces, and three pieces fit easily.",
+        durationMs: 9000,
+      },
+      {
+        title: "Use groups you already know",
+        caption:
+          "Choose groupings that mean something to you: an area code, a year, a birthday, a pattern. The more familiar a chunk is, the lighter it feels.",
+        durationMs: 10000,
+      },
+      {
+        title: "Recall one chunk at a time",
+        caption:
+          "To remember, say the chunks one after another: four-one-five, five-five-five, zero-one-nine-nine. You are recalling three things, not ten.",
+        durationMs: 10000,
+      },
+      {
+        title: "Now you try",
+        caption:
+          "Four short rounds. See the digits for a few seconds, type them back, and compare how it feels with and without groups.",
+        durationMs: 8000,
+      },
+    ],
+    cta: { label: "Go to my palaces", to: "/memory-palace" },
+  },
+  "number-systems": {
+    techniqueId: "number-systems",
+    title: "Number Memorization Systems",
+    steps: [
+      {
+        title: "Numbers have no picture",
+        caption:
+          "A number like 32 is abstract. Your brain holds images far better than digits, so the trick is to turn numbers into pictures.",
+        durationMs: 9000,
+      },
+      {
+        title: "Give each digit a sound",
+        caption:
+          "The Major System gives every digit a consonant sound: 1 is T or D, 2 is N, 3 is M, 4 is R, and so on. Vowels are free, so you can add them wherever you like.",
+        durationMs: 11000,
+      },
+      {
+        title: "Add vowels to make a word",
+        caption:
+          "Take 32: 3 is M and 2 is N. Add a vowel and you get MooN. Now 32 is a picture you can see: a moon.",
+        durationMs: 10000,
+      },
+      {
+        title: "Chain the pictures",
+        caption:
+          "A long number becomes a chain of images: 32 moon, 14 door, 79 cap. Place them along your Memory Palace and walk the route to read the number back.",
+        durationMs: 10000,
+      },
+      {
+        title: "Now you try",
+        caption:
+          "A short quiz on the sounds and words. Take your time: a few rounds and the table starts to feel automatic.",
+        durationMs: 8000,
+      },
+    ],
+    cta: { label: "Go to my palaces", to: "/memory-palace" },
+  },
 };
