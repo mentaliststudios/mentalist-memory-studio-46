@@ -92,4 +92,41 @@ export const lessons: Record<string, Lesson> = {
     ],
     cta: { label: "Place a memory", to: "/memory-palace" },
   },
+  "active-recall": {
+    techniqueId: "active-recall",
+    title: "Active Recall",
+    steps: [
+      {
+        title: "Pulling beats rereading",
+        caption:
+          "Rereading feels easy, which is why it fools us. Pulling an answer out of your own head feels harder, and that effort is exactly what strengthens the memory.",
+        durationMs: 9000,
+      },
+      {
+        title: "Answer before you look",
+        caption:
+          "Take a question like “What is the capital of Australia?” and try to answer it first, even if you are not sure. Say it or type it. The attempt is the training.",
+        durationMs: 9000,
+      },
+      {
+        title: "Check, then be honest",
+        caption:
+          "Now reveal the answer and rate yourself honestly: forgot, hard, good or easy. A generous rating only hides what you still need to practice.",
+        durationMs: 9000,
+      },
+      {
+        title: "Misses come back sooner",
+        caption:
+          "What you forgot returns within minutes. What you knew returns after a day, then a few days, then a week or more. Each success earns a longer gap, so you review less and remember more.",
+        durationMs: 10000,
+      },
+      {
+        title: "Test your own memories",
+        caption:
+          "Add a question and answer to any memory in your palace. Mentalist will quiz you on it and schedule each review at the right time.",
+        durationMs: 8000,
+      },
+    ],
+    cta: { label: "Go to my palaces", to: "/memory-palace" },
+  },
 };
