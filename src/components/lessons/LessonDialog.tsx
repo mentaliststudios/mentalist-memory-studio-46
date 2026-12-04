@@ -1,4 +1,5 @@
 import { AssociationScene } from "@/components/lessons/AssociationScene";
+import { RecallScene } from "@/components/lessons/RecallScene";
 import { LessonPlayer } from "@/components/lessons/LessonPlayer";
 import { PalaceScene, type SceneProps } from "@/components/lessons/PalaceScene";
 import {
@@ -14,6 +15,7 @@ import type { ComponentType } from "react";
 const scenes: Record<string, ComponentType<SceneProps>> = {
   "memory-palace": PalaceScene,
   "visual-association": AssociationScene,
+  "active-recall": RecallScene,
 };
 
 interface LessonDialogProps {

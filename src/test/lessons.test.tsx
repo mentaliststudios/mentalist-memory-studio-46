@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AssociationScene } from "@/components/lessons/AssociationScene";
 import { LessonPlayer } from "@/components/lessons/LessonPlayer";
+import { RecallScene } from "@/components/lessons/RecallScene";
 import { lessons, type Lesson } from "@/config/lessons";
 import { techniques } from "@/config/techniques";
 
@@ -76,5 +77,19 @@ describe("AssociationScene", () => {
     rerender(<AssociationScene stage={4} playing={false} />);
     expect(screen.getByText("Australia")).toBeInTheDocument();
     expect(screen.getByText("Canberra")).toBeInTheDocument();
+  });
+});
+
+describe("RecallScene", () => {
+  it("shows the question, the answer step and the growing review gaps", () => {
+    const { rerender } = render(<RecallScene stage={1} playing={false} />);
+    expect(screen.getByText("Capital of Australia?")).toBeInTheDocument();
+
+    rerender(<RecallScene stage={2} playing={false} />);
+    expect(screen.getByText("Good")).toBeInTheDocument();
+
+    rerender(<RecallScene stage={3} playing={false} />);
+    expect(screen.getByText("10 min")).toBeInTheDocument();
+    expect(screen.getByText("3 days")).toBeInTheDocument();
   });
 });
