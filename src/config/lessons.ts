@@ -55,4 +55,41 @@ export const lessons: Record<string, Lesson> = {
     ],
     cta: { label: "Build my palace", to: "/memory-palace" },
   },
+  "visual-association": {
+    techniqueId: "visual-association",
+    title: "Visual Association",
+    steps: [
+      {
+        title: "Turn facts into pictures",
+        caption:
+          "Your brain holds pictures far better than abstract words. Take a fact like “the capital of Australia is Canberra”. A name on its own is slippery, so we will give it a picture.",
+        durationMs: 9000,
+      },
+      {
+        title: "Hear a sound-alike",
+        caption:
+          "Listen to the word for something you can see. “Canberra” sounds like “can” plus “bear”. Both are things you can picture, and that is all you need.",
+        durationMs: 9000,
+      },
+      {
+        title: "Make it big, odd and alive",
+        caption:
+          "Now build one scene: a kangaroo, for Australia, dancing the can-can on a giant tin can while a bear claps along. Exaggerate, add motion and emotion. The stranger the picture, the stronger the memory.",
+        durationMs: 11000,
+      },
+      {
+        title: "Follow the chain back",
+        caption:
+          "Later, the cue brings it all back. Australia, kangaroo, can and bear, Canberra. You are not memorizing a word; you are replaying a scene you made yourself.",
+        durationMs: 10000,
+      },
+      {
+        title: "Try it with your own facts",
+        caption:
+          "Pick something you want to remember, find a sound-alike, and picture one wild scene. Place it at a stop in your palace and test your recall.",
+        durationMs: 8000,
+      },
+    ],
+    cta: { label: "Place a memory", to: "/memory-palace" },
+  },
 };
