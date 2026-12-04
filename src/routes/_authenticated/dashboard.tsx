@@ -14,6 +14,9 @@ import {
   Target,
 } from "lucide-react";
 
+import { ContinuePalace } from "@/components/dashboard/ContinuePalace";
+import { MemoryTip } from "@/components/dashboard/MemoryTip";
+import { MethodsStrip } from "@/components/dashboard/MethodsStrip";
 import { PalaceHero } from "@/components/art/PalaceHero";
 import { EmptyState } from "@/components/common/EmptyState";
 import { PageError, PageLoading } from "@/components/common/PageStatus";
@@ -166,7 +169,7 @@ function DashboardPage() {
       {/* Quick actions */}
       <section aria-labelledby="quick-actions">
         <SectionHeader id="quick-actions" title="Jump right in" />
-        <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+        <div className="stagger grid gap-3 sm:grid-cols-3 sm:gap-4">
           <QuickAction
             to="/memory-palace"
             icon={Castle}
@@ -191,7 +194,14 @@ function DashboardPage() {
         </div>
       </section>
 
+      <div className="stagger grid gap-5 md:grid-cols-2">
+        <ContinuePalace userId={user.id} timeZone={timeZone} />
+        <MemoryTip />
+      </div>
+
       <ReviewPanel userId={user.id} />
+
+      <MethodsStrip />
 
       {/* Daily practice + overview */}
       <div className="grid gap-5 lg:grid-cols-5">
