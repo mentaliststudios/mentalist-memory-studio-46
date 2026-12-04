@@ -1,17 +1,19 @@
 import { useCallback, useRef, useState } from "react";
 
-import { PhrasePractice } from "@/components/lessons/PhrasePractice";
+import { RoundPractice, roundSummary } from "@/components/lessons/RoundPractice";
 import { StudyProgress } from "@/components/palace/StudyProgress";
 import { Button } from "@/components/ui/button";
-import type { PhrasePractice as PhraseRound } from "@/config/lessons";
+import type { PracticeRound } from "@/config/lessons";
 
 interface PracticeRoundsProps {
-  rounds: PhraseRound[];
+  rounds: PracticeRound[];
+  /** What the learner builds, for the summary: "mnemonics", "acronyms". */
+  noun: string;
   onClose: () => void;
 }
 
 /** Runs a method's practice: one round at a time, each must be solved, then a summary. */
-export function PracticeRounds({ rounds, onClose }: PracticeRoundsProps) {
+export function PracticeRounds({ rounds, noun, onClose }: PracticeRoundsProps) {
   const [index, setIndex] = useState(0);
   const [solved, setSolved] = useState(false);
   const [phrases, setPhrases] = useState<string[]>([]);
@@ -41,12 +43,12 @@ export function PracticeRounds({ rounds, onClose }: PracticeRoundsProps) {
     return (
       <div className="animate-rise space-y-4">
         <p className="text-lg font-extrabold text-foreground">
-          Done! You built {phrases.length} mnemonics.
+          Done! You built {phrases.length} {noun}.
         </p>
         <ul className="space-y-2">
           {rounds.map((r, i) => (
             <li key={i} className="rounded-xl bg-surface-2 p-3">
-              <p className="text-xs font-bold text-muted-foreground">{r.letters.join(" · ")}</p>
+              <p className="text-xs font-bold text-muted-foreground">{roundSummary(r)}</p>
               <p className="font-bold text-foreground">{phrases[i]}</p>
             </li>
           ))}
@@ -71,7 +73,7 @@ export function PracticeRounds({ rounds, onClose }: PracticeRoundsProps) {
         total={rounds.length}
         label={`Round ${index + 1} of ${rounds.length}`}
       />
-      <PhrasePractice key={index} practice={round} onResult={handleResult} />
+      <RoundPractice key={index} round={round} onResult={handleResult} />
       <div className="flex justify-end">
         <Button onClick={next} disabled={!solved}>
           {isLast ? "Finish" : "Next round"}

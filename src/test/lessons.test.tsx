@@ -99,7 +99,8 @@ describe("lesson practice", () => {
   it("only uses practices with letters and a prompt", () => {
     for (const lesson of Object.values(lessons)) {
       if (!lesson.practice) continue;
-      expect(lesson.practice.letters.length).toBeGreaterThan(1);
+      const list = "items" in lesson.practice ? lesson.practice.items : lesson.practice.letters;
+      expect(list.length).toBeGreaterThan(1);
       expect(lesson.practice.prompt.trim()).not.toBe("");
     }
   });

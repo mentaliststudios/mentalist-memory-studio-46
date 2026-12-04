@@ -1,4 +1,6 @@
 import { AssociationScene } from "@/components/lessons/AssociationScene";
+import { AcronymsScene } from "@/components/lessons/AcronymsScene";
+import { FirstLetterScene } from "@/components/lessons/FirstLetterScene";
 import { MnemonicsScene } from "@/components/lessons/MnemonicsScene";
 import { RecallScene } from "@/components/lessons/RecallScene";
 import { LessonPlayer } from "@/components/lessons/LessonPlayer";
@@ -21,6 +23,8 @@ const scenes: Record<string, ComponentType<SceneProps>> = {
   "visual-association": AssociationScene,
   "active-recall": RecallScene,
   mnemonics: MnemonicsScene,
+  acronyms: AcronymsScene,
+  "first-letter": FirstLetterScene,
 };
 
 interface LessonDialogProps {

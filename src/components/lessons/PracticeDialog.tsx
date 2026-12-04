@@ -18,7 +18,7 @@ interface PracticeDialogProps {
 export function PracticeDialog({ techniqueId, onClose }: PracticeDialogProps) {
   const practice = techniqueId ? practices[techniqueId] : undefined;
   const technique = techniques.find((t) => t.id === techniqueId);
-  const open = practice?.kind === "phrase";
+  const open = practice?.kind === "rounds";
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
@@ -27,8 +27,8 @@ export function PracticeDialog({ techniqueId, onClose }: PracticeDialogProps) {
           <DialogTitle className="text-xl font-extrabold">{technique?.name} practice</DialogTitle>
           <DialogDescription>Short rounds. Take your time.</DialogDescription>
         </DialogHeader>
-        {practice?.kind === "phrase" ? (
-          <PracticeRounds rounds={practice.rounds} onClose={onClose} />
+        {practice?.kind === "rounds" ? (
+          <PracticeRounds rounds={practice.rounds} noun={practice.noun} onClose={onClose} />
         ) : null}
       </DialogContent>
     </Dialog>
