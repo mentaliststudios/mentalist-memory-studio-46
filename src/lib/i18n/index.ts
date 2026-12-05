@@ -1,0 +1,53 @@
+import { en, type MessageKey, type Messages } from "./messages/en";
+import { es } from "./messages/es";
+import { pt } from "./messages/pt";
+import type { Locale } from "./locales";
+
+export type { MessageKey };
+
+/** Add a language: create messages/<code>.ts, register it here and in locales.ts. */
+export const MESSAGES: Record<Locale, Messages> = { en, es, pt };
+
+/** Looks a key up in `locale`, falling back to English so a gap never shows a raw key. */
+export function translate(
+  locale: Locale,
+  key: MessageKey,
+  params?: Record<string, string | number>,
+): string {
+  const template = MESSAGES[locale][key] ?? en[key] ?? key;
+  if (!params) return template;
+  return template.replace(/\{(\w+)\}/g, (whole, name: string) =>
+    name in params ? String(params[name]) : whole,
+  );
+}
+
+/**
+ * Existing validators and the auth-error mapper produce English sentences. This maps those exact
+ * sentences to message keys so they can be shown in the user's language without rewriting the
+ * validators. Unknown text is returned unchanged.
+ */
+const KNOWN: Record<string, MessageKey> = {
+  "Enter your email address.": "err.emailRequired",
+  "That email is too long.": "err.emailTooLong",
+  "Enter a valid email address, like name@example.com.": "err.emailInvalid",
+  "Enter your password.": "err.passwordRequired",
+  "Tell us what to call you.": "err.nameRequired",
+  "Keep it under 50 characters.": "err.nameTooLong",
+  "Choose a valid time zone.": "err.timeZoneInvalid",
+  "That email and password don't match. Check them and try again.": "err.invalidCredentials",
+  "Please confirm your email first — open the link we sent to your inbox.": "err.emailNotConfirmed",
+  "That password is too easy to guess. Try a longer, less common one.": "err.weakPassword",
+  "Your new password must be different from your current one.": "err.samePassword",
+  "That email address can't be used. Check it for typos.": "err.invalidEmail",
+  "Too many attempts. Please wait a minute and try again.": "err.rateLimited",
+  "We couldn't reach Mentalist. Check your connection and try again.": "err.network",
+  "New sign-ups are closed right now.": "err.signupDisabled",
+  "Something went wrong. Please try again.": "err.generic",
+  "Check your name and time zone, then try again.": "err.profileInvalid",
+};
+
+export function translateKnown(locale: Locale, english: string | undefined): string | undefined {
+  if (!english) return english;
+  const key = KNOWN[english];
+  return key ? translate(locale, key) : english;
+}

@@ -8,22 +8,35 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import type { MessageKey } from "@/lib/i18n";
+
 export type NavigationPath =
-  "/dashboard" | "/memory-palace" | "/techniques" | "/training" | "/assistant" | "/progress";
+  | "/dashboard"
+  | "/memory-palace"
+  | "/techniques"
+  | "/training"
+  | "/assistant"
+  | "/progress";
 
 export interface NavigationEntry {
-  title: string;
+  /** Translation keys; the label is resolved at render time in the active language. */
+  titleKey: MessageKey;
   /** Short label for the mobile bottom navigation. */
-  shortTitle: string;
+  shortKey: MessageKey;
   to: NavigationPath;
   icon: LucideIcon;
 }
 
 export const primaryNavigation: NavigationEntry[] = [
-  { title: "Dashboard", shortTitle: "Home", to: "/dashboard", icon: House },
-  { title: "Memory Palace", shortTitle: "Palace", to: "/memory-palace", icon: Castle },
-  { title: "Techniques", shortTitle: "Methods", to: "/techniques", icon: Lightbulb },
-  { title: "Training", shortTitle: "Train", to: "/training", icon: Target },
-  { title: "AI Assistant", shortTitle: "Assistant", to: "/assistant", icon: Sparkles },
-  { title: "Progress", shortTitle: "Progress", to: "/progress", icon: TrendingUp },
+  { titleKey: "nav.dashboard", shortKey: "nav.short.dashboard", to: "/dashboard", icon: House },
+  { titleKey: "nav.palace", shortKey: "nav.short.palace", to: "/memory-palace", icon: Castle },
+  {
+    titleKey: "nav.techniques",
+    shortKey: "nav.short.techniques",
+    to: "/techniques",
+    icon: Lightbulb,
+  },
+  { titleKey: "nav.training", shortKey: "nav.short.training", to: "/training", icon: Target },
+  { titleKey: "nav.assistant", shortKey: "nav.short.assistant", to: "/assistant", icon: Sparkles },
+  { titleKey: "nav.progress", shortKey: "nav.short.progress", to: "/progress", icon: TrendingUp },
 ];

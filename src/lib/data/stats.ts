@@ -123,7 +123,12 @@ export function pluralize(count: number, one: string, many = `${one}s`): string 
 }
 
 /** "Nov 23" (or "Nov 23, 2025" outside the current year) in the user's time zone. */
-export function formatShortDate(iso: string, timeZone: string, now = new Date()): string {
+export function formatShortDate(
+  iso: string,
+  timeZone: string,
+  now = new Date(),
+  locale = "en-US",
+): string {
   const d = new Date(iso);
   const sameYear = dayKey(d, timeZone).slice(0, 4) === dayKey(now, timeZone).slice(0, 4);
   const options: Intl.DateTimeFormatOptions = {
@@ -132,7 +137,7 @@ export function formatShortDate(iso: string, timeZone: string, now = new Date())
     ...(sameYear ? {} : { year: "numeric" }),
   };
   try {
-    return new Intl.DateTimeFormat("en-US", { ...options, timeZone }).format(d);
+    return new Intl.DateTimeFormat(locale, { ...options, timeZone }).format(d);
   } catch {
     return new Intl.DateTimeFormat("en-US", { ...options, timeZone: "UTC" }).format(d);
   }

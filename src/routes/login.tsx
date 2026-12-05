@@ -12,6 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { friendlyAuthError } from "@/lib/auth/errors";
 import { parseLoginSearch, safeRedirectPath } from "@/lib/auth/redirect";
 import { clearVerifiedUser } from "@/lib/auth/session";
+import { useI18n } from "@/lib/i18n/preferences";
 import { loginSchema, type LoginValues } from "@/lib/auth/validation";
 
 export const Route = createFileRoute("/login")({
@@ -36,6 +37,7 @@ export const Route = createFileRoute("/login")({
 });
 
 function LoginPage() {
+  const { t, tk } = useI18n();
   const search = Route.useSearch();
   const navigate = useNavigate();
   const [formError, setFormError] = useState<string | null>(null);
@@ -63,21 +65,21 @@ function LoginPage() {
   return (
     <AuthLayout
       icon={LogIn}
-      title="Welcome back"
-      description="Sign in to pick up where your memory training left off."
+      title={t("auth.welcome")}
+      description={t("auth.welcomeText")}
       footer={
         <>
-          New to Mentalist?{" "}
+          {t("auth.newHere")}{" "}
           <Link to="/signup" className="font-bold text-primary hover:underline">
-            Create an account
+            {t("auth.createAccount")}
           </Link>
         </>
       }
     >
       <form onSubmit={onSubmit} noValidate className="space-y-5">
-        {formError ? <FormAlert tone="error">{formError}</FormAlert> : null}
+        {formError ? <FormAlert tone="error">{tk(formError)}</FormAlert> : null}
         <AuthField
-          label="Email"
+          label={t("auth.email")}
           type="email"
           autoComplete="email"
           inputMode="email"
@@ -88,7 +90,7 @@ function LoginPage() {
           {...register("email")}
         />
         <AuthField
-          label="Password"
+          label={t("auth.password")}
           type="password"
           autoComplete="current-password"
           error={errors.password?.message}
@@ -97,13 +99,13 @@ function LoginPage() {
               to="/forgot-password"
               className="text-[13px] font-bold text-primary hover:underline"
             >
-              Forgot password?
+              {t("auth.forgot")}
             </Link>
           }
           {...register("password")}
         />
         <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-          {isSubmitting ? "Signing in…" : "Sign in"}
+          {isSubmitting ? t("auth.signingIn") : t("auth.signIn")}
         </Button>
       </form>
     </AuthLayout>
