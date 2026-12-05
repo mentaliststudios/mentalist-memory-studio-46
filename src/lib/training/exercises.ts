@@ -1,0 +1,199 @@
+import { compareDigits } from "@/lib/lessons/chunking";
+import { normalizeText, shuffle } from "@/lib/lessons/text";
+
+export type TrainingLevel = "Beginner" | "Intermediate" | "Advanced";
+export type Random = () => number;
+
+/** What every exercise reports when it ends. */
+export interface TrainingResult {
+  correct: number;
+  total: number;
+  /** Small, JSON-safe details stored with the session. */
+  details: Record<string, number | string | boolean>;
+}
+
+export const percent = (correct: number, total: number): number =>
+  total > 0 ? Math.round((correct / total) * 100) : 0;
+
+/* ---------- Visual memory: remember which squares lit up ---------- */
+
+export const VISUAL_LEVELS: Record<
+  TrainingLevel,
+  { size: number; lit: number; viewMs: number; rounds: number }
+> = {
+  Beginner: { size: 3, lit: 3, viewMs: 3000, rounds: 3 },
+  Intermediate: { size: 4, lit: 5, viewMs: 3500, rounds: 3 },
+  Advanced: { size: 5, lit: 7, viewMs: 4000, rounds: 3 },
+};
+
+export function pickCells(size: number, count: number, random: Random = Math.random): number[] {
+  const all = Array.from({ length: size * size }, (_, i) => i);
+  return shuffle(all, random)
+    .slice(0, Math.min(count, all.length))
+    .sort((a, b) => a - b);
+}
+
+/** Each correct square counts; each wrong square cancels one, so tapping everything scores 0. */
+export function scoreCells(selected: readonly number[], target: readonly number[]) {
+  const chosen = new Set(selected);
+  const goal = new Set(target);
+  const hits = [...chosen].filter((c) => goal.has(c)).length;
+  const falseAlarms = chosen.size - hits;
+  return { hits, falseAlarms, correct: Math.max(0, hits - falseAlarms), total: goal.size };
+}
+
+/* ---------- Sequence memory: digits shown one by one, typed back ---------- */
+
+export const SEQUENCE_LEVELS: Record<
+  TrainingLevel,
+  { lengths: number[]; reverse: boolean; stepMs: number }
+> = {
+  Beginner: { lengths: [4, 5, 6], reverse: false, stepMs: 800 },
+  Intermediate: { lengths: [5, 6, 7], reverse: false, stepMs: 700 },
+  Advanced: { lengths: [5, 6, 7], reverse: true, stepMs: 700 },
+};
+
+export function makeSequence(length: number, random: Random = Math.random): string {
+  let out = "";
+  for (let i = 0; i < length; i++) out += Math.floor(random() * 10);
+  return out;
+}
+
+/** Digit-by-digit, in the right position. Reverse rounds expect the digits backwards. */
+export function scoreSequence(answer: string, sequence: string, reverse: boolean) {
+  const expected = reverse ? [...sequence].reverse().join("") : sequence;
+  const check = compareDigits(answer, expected);
+  return { expected, correct: check.correct, total: expected.length, exact: check.exact };
+}
+
+/* ---------- Word memory: study a list, then write what you remember ---------- */
+
+export const WORD_POOL = [
+  "lantern",
+  "violin",
+  "maple",
+  "comet",
+  "harbor",
+  "pillow",
+  "anchor",
+  "button",
+  "meadow",
+  "candle",
+  "pepper",
+  "ladder",
+  "marble",
+  "orchid",
+  "saddle",
+  "thunder",
+  "walnut",
+  "falcon",
+  "blanket",
+  "compass",
+  "dolphin",
+  "feather",
+  "glacier",
+  "hammer",
+  "island",
+  "jungle",
+  "kettle",
+  "lemon",
+  "magnet",
+  "needle",
+  "oyster",
+  "pencil",
+  "quartz",
+  "ribbon",
+  "spider",
+  "tunnel",
+  "velvet",
+  "window",
+  "yogurt",
+  "zipper",
+];
+
+export const WORD_LEVELS: Record<
+  TrainingLevel,
+  { count: number; studyMs: number; backward: boolean; rounds: number }
+> = {
+  Beginner: { count: 6, studyMs: 20000, backward: false, rounds: 2 },
+  Intermediate: { count: 8, studyMs: 20000, backward: false, rounds: 2 },
+  Advanced: { count: 8, studyMs: 20000, backward: true, rounds: 2 },
+};
+
+export function pickWords(count: number, random: Random = Math.random): string[] {
+  return shuffle(WORD_POOL, random).slice(0, count);
+}
+
+export function parseWords(text: string): string[] {
+  const seen = new Set<string>();
+  for (const part of text.split(/[\n,;]+|\s+/)) {
+    const word = normalizeText(part);
+    if (word) seen.add(word);
+  }
+  return [...seen];
+}
+
+/**
+ * Forward rounds count every studied word you wrote, in any order.
+ * Backward rounds need the last word first: a word counts only in its reversed position.
+ */
+export function scoreWords(text: string, words: readonly string[], backward: boolean) {
+  const typed = backward
+    ? text
+        .split(/[\n,;]+|\s+/)
+        .map(normalizeText)
+        .filter(Boolean)
+    : parseWords(text);
+  const expected = (backward ? [...words].reverse() : [...words]).map(normalizeText);
+  const correct = backward
+    ? expected.filter((word, i) => typed[i] === word).length
+    : expected.filter((word) => typed.includes(word)).length;
+  return { correct, total: words.length };
+}
+
+/* ---------- Association challenge: unrelated pairs, cue -> partner ---------- */
+
+export interface Pair {
+  cue: string;
+  partner: string;
+}
+
+export const ASSOCIATION_POOL: Pair[] = [
+  { cue: "Kangaroo", partner: "Pocket watch" },
+  { cue: "Spoon", partner: "Thunder" },
+  { cue: "Lighthouse", partner: "Banana" },
+  { cue: "Piano", partner: "Glacier" },
+  { cue: "Scarf", partner: "Rocket" },
+  { cue: "Cactus", partner: "Violin" },
+  { cue: "Anchor", partner: "Pancake" },
+  { cue: "Telescope", partner: "Sandwich" },
+  { cue: "Bicycle", partner: "Volcano" },
+  { cue: "Pillow", partner: "Dragon" },
+  { cue: "Compass", partner: "Lemon" },
+  { cue: "Ladder", partner: "Octopus" },
+];
+
+export const ASSOCIATION_LEVELS: Record<
+  TrainingLevel,
+  { pairs: number; studyMs: number; rounds: number }
+> = {
+  Beginner: { pairs: 4, studyMs: 20000, rounds: 2 },
+  Intermediate: { pairs: 6, studyMs: 25000, rounds: 2 },
+  Advanced: { pairs: 8, studyMs: 30000, rounds: 2 },
+};
+
+export function pickPairs(count: number, random: Random = Math.random): Pair[] {
+  return shuffle(ASSOCIATION_POOL, random).slice(0, count);
+}
+
+/** Sums round results into one session result. */
+export function combine(
+  parts: { correct: number; total: number }[],
+  details: TrainingResult["details"] = {},
+): TrainingResult {
+  return {
+    correct: parts.reduce((s, p) => s + p.correct, 0),
+    total: parts.reduce((s, p) => s + p.total, 0),
+    details: { ...details, rounds: parts.length },
+  };
+}
