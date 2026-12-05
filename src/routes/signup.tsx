@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { friendlyAuthError, isAlreadyRegistered } from "@/lib/auth/errors";
 import { DEFAULT_AFTER_LOGIN } from "@/lib/auth/redirect";
+import { useI18n } from "@/lib/i18n/preferences";
 import { PASSWORD_MIN_LENGTH, signupSchema, type SignupValues } from "@/lib/auth/validation";
 
 export const Route = createFileRoute("/signup")({
@@ -37,6 +38,7 @@ export const Route = createFileRoute("/signup")({
 });
 
 function SignupPage() {
+  const { t, tk } = useI18n();
   const navigate = useNavigate();
   const [formError, setFormError] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
@@ -76,28 +78,25 @@ function SignupPage() {
     return (
       <AuthLayout
         icon={MailCheck}
-        title="Check your inbox"
+        title={t("auth.checkInbox")}
         description={
           <>
-            If <strong className="font-bold text-foreground">{sentTo}</strong> can be used for a new
-            account, a confirmation link is on its way. Open it to activate your account, then sign
-            in.
+            {t("auth.sentBefore")} <strong className="font-bold text-foreground">{sentTo}</strong>{" "}
+            {t("auth.sentAfter")}
           </>
         }
         footer={
           <>
-            Already confirmed?{" "}
+            {t("auth.alreadyConfirmed")}{" "}
             <Link to="/login" className="font-bold text-primary hover:underline">
-              Sign in
+              {t("auth.signInLink")}
             </Link>
           </>
         }
       >
-        <FormAlert tone="success">
-          Can't find it? Check your spam folder. The link works once.
-        </FormAlert>
+        <FormAlert tone="success">{t("auth.spam")}</FormAlert>
         <Button variant="outline" className="mt-5 w-full" onClick={() => setSentTo(null)}>
-          Use a different email
+          {t("auth.differentEmail")}
         </Button>
       </AuthLayout>
     );
@@ -106,30 +105,30 @@ function SignupPage() {
   return (
     <AuthLayout
       icon={Sparkles}
-      title="Create your account"
-      description="Your memory space is a minute away. Everything you create stays private to you."
+      title={t("auth.signup.title")}
+      description={t("auth.signup.text")}
       footer={
         <>
-          Already have an account?{" "}
+          {t("auth.haveAccount")}{" "}
           <Link to="/login" className="font-bold text-primary hover:underline">
-            Sign in
+            {t("auth.signInLink")}
           </Link>
         </>
       }
     >
       <form onSubmit={onSubmit} noValidate className="space-y-5">
-        {formError ? <FormAlert tone="error">{formError}</FormAlert> : null}
+        {formError ? <FormAlert tone="error">{tk(formError)}</FormAlert> : null}
         <AuthField
-          label="Display name"
+          label={t("auth.displayName")}
           autoComplete="nickname"
           autoCapitalize="words"
           maxLength={50}
-          placeholder="What should we call you?"
+          placeholder={t("auth.namePlaceholder")}
           error={errors.displayName?.message}
           {...register("displayName")}
         />
         <AuthField
-          label="Email"
+          label={t("auth.email")}
           type="email"
           autoComplete="email"
           inputMode="email"
@@ -140,22 +139,22 @@ function SignupPage() {
           {...register("email")}
         />
         <AuthField
-          label="Password"
+          label={t("auth.password")}
           type="password"
           autoComplete="new-password"
-          hint={`At least ${PASSWORD_MIN_LENGTH} characters, with a letter and a number.`}
+          hint={t("auth.passwordHint", { min: PASSWORD_MIN_LENGTH })}
           error={errors.password?.message}
           {...register("password")}
         />
         <AuthField
-          label="Confirm password"
+          label={t("auth.confirmPassword")}
           type="password"
           autoComplete="new-password"
           error={errors.confirmPassword?.message}
           {...register("confirmPassword")}
         />
         <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-          {isSubmitting ? "Creating your account…" : "Create account"}
+          {isSubmitting ? t("auth.creating") : t("auth.create")}
         </Button>
       </form>
     </AuthLayout>

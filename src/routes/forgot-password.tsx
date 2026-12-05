@@ -10,6 +10,7 @@ import { FormAlert } from "@/components/auth/FormAlert";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { friendlyAuthError } from "@/lib/auth/errors";
+import { useI18n } from "@/lib/i18n/preferences";
 import { forgotPasswordSchema, type ForgotPasswordValues } from "@/lib/auth/validation";
 
 export const Route = createFileRoute("/forgot-password")({
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/forgot-password")({
 });
 
 function ForgotPasswordPage() {
+  const { t, tk } = useI18n();
   const [formError, setFormError] = useState<string | null>(null);
   const [requestedFor, setRequestedFor] = useState<string | null>(null);
   const {
@@ -54,9 +56,9 @@ function ForgotPasswordPage() {
 
   const footer = (
     <>
-      Remembered it?{" "}
+      {t("auth.remembered")}{" "}
       <Link to="/login" className="font-bold text-primary hover:underline">
-        Back to sign in
+        {t("auth.backToSignIn")}
       </Link>
     </>
   );
@@ -65,22 +67,19 @@ function ForgotPasswordPage() {
     return (
       <AuthLayout
         icon={MailCheck}
-        title="Request received"
+        title={t("auth.received")}
         description={
           <>
-            If an account exists for{" "}
-            <strong className="font-bold text-foreground">{requestedFor}</strong>, you'll get an
-            email with a link to choose a new password.
+            {t("auth.receivedBefore")}{" "}
+            <strong className="font-bold text-foreground">{requestedFor}</strong>,{" "}
+            {t("auth.receivedAfter")}
           </>
         }
         footer={footer}
       >
-        <FormAlert tone="success">
-          The link expires after a while, so use it soon. Check your spam folder if it doesn't
-          arrive.
-        </FormAlert>
+        <FormAlert tone="success">{t("auth.expires")}</FormAlert>
         <Button variant="outline" className="mt-5 w-full" onClick={() => setRequestedFor(null)}>
-          Try another email
+          {t("auth.tryAnother")}
         </Button>
       </AuthLayout>
     );
@@ -89,14 +88,14 @@ function ForgotPasswordPage() {
   return (
     <AuthLayout
       icon={KeyRound}
-      title="Forgot your password?"
-      description="It happens to the best memories. Enter your email and we'll send you a reset link."
+      title={t("auth.forgotTitle")}
+      description={t("auth.forgotText")}
       footer={footer}
     >
       <form onSubmit={onSubmit} noValidate className="space-y-5">
-        {formError ? <FormAlert tone="error">{formError}</FormAlert> : null}
+        {formError ? <FormAlert tone="error">{tk(formError)}</FormAlert> : null}
         <AuthField
-          label="Email"
+          label={t("auth.email")}
           type="email"
           autoComplete="email"
           inputMode="email"
@@ -107,7 +106,7 @@ function ForgotPasswordPage() {
           {...register("email")}
         />
         <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-          {isSubmitting ? "Sending…" : "Send reset link"}
+          {isSubmitting ? t("auth.sending") : t("auth.sendLink")}
         </Button>
       </form>
     </AuthLayout>

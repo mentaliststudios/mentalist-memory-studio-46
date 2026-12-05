@@ -44,6 +44,13 @@ const KNOWN: Record<string, MessageKey> = {
   "New sign-ups are closed right now.": "err.signupDisabled",
   "Something went wrong. Please try again.": "err.generic",
   "Check your name and time zone, then try again.": "err.profileInvalid",
+  "Repeat your password.": "err.repeatPassword",
+  "Repeat your new password.": "err.repeatNewPassword",
+  "Passwords don't match.": "err.passwordsMismatch",
+  "Use at least 8 characters.": "err.passwordShort",
+  "Use at most 72 characters.": "err.passwordLong",
+  "Include at least one letter.": "err.passwordLetter",
+  "Include at least one number.": "err.passwordNumber",
 };
 
 export function translateKnown(locale: Locale, english: string | undefined): string | undefined {

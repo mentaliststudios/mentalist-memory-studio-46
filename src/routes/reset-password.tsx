@@ -18,6 +18,7 @@ import {
   resetPasswordSchema,
   type ResetPasswordValues,
 } from "@/lib/auth/validation";
+import { useI18n } from "@/lib/i18n/preferences";
 
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
@@ -32,6 +33,7 @@ export const Route = createFileRoute("/reset-password")({
 });
 
 function ResetPasswordPage() {
+  const { t, tk } = useI18n();
   const { session, isReady, isRecovery } = useAuth();
   const navigate = useNavigate();
   const [linkState, setLinkState] = useState<"checking" | "recovery" | "error">("checking");
@@ -63,7 +65,7 @@ function ResetPasswordPage() {
         setFormError(friendlyAuthError(error));
         return;
       }
-      toast.success("Password updated. Welcome back!");
+      toast.success(t("auth.updated"));
       await navigate({ to: "/dashboard", replace: true });
     } catch (error) {
       setFormError(friendlyAuthError(error));
@@ -76,46 +78,42 @@ function ResetPasswordPage() {
     return (
       <AuthLayout
         icon={LinkIcon}
-        title="This link can't be used"
-        description="Reset links work once and expire after a while. Request a fresh one and we'll send it to your email."
+        title={t("auth.unusable")}
+        description={t("auth.unusableText")}
         footer={
           <Link to="/login" className="font-bold text-primary hover:underline">
-            Back to sign in
+            {t("auth.backToSignIn")}
           </Link>
         }
       >
         <Link to="/forgot-password" className={buttonVariants({ size: "lg", className: "w-full" })}>
-          Request a new link
+          {t("auth.requestNew")}
         </Link>
       </AuthLayout>
     );
   }
 
   return (
-    <AuthLayout
-      icon={KeyRound}
-      title="Choose a new password"
-      description="Pick something memorable for you and hard to guess for anyone else."
-    >
+    <AuthLayout icon={KeyRound} title={t("auth.chooseNew")} description={t("auth.chooseNewText")}>
       <form onSubmit={onSubmit} noValidate className="space-y-5">
-        {formError ? <FormAlert tone="error">{formError}</FormAlert> : null}
+        {formError ? <FormAlert tone="error">{tk(formError)}</FormAlert> : null}
         <AuthField
-          label="New password"
+          label={t("auth.newPassword")}
           type="password"
           autoComplete="new-password"
-          hint={`At least ${PASSWORD_MIN_LENGTH} characters, with a letter and a number.`}
+          hint={t("auth.passwordHint", { min: PASSWORD_MIN_LENGTH })}
           error={errors.password?.message}
           {...register("password")}
         />
         <AuthField
-          label="Confirm new password"
+          label={t("auth.confirmNew")}
           type="password"
           autoComplete="new-password"
           error={errors.confirmPassword?.message}
           {...register("confirmPassword")}
         />
         <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-          {isSubmitting ? "Saving…" : "Save new password"}
+          {isSubmitting ? t("auth.saving") : t("auth.saveNew")}
         </Button>
       </form>
     </AuthLayout>
