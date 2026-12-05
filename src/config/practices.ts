@@ -97,6 +97,8 @@ export const practices: Record<string, Practice> = {
       },
     ],
   },
+  "visual-association": { kind: "custom" },
+  "active-recall": { kind: "custom" },
   chunking: { kind: "custom" },
   "number-systems": { kind: "custom" },
 };
