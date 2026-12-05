@@ -1,0 +1,150 @@
+import { useEffect, useState, type FormEvent } from "react";
+
+import { StudyProgress } from "@/components/palace/StudyProgress";
+import { Countdown } from "@/components/training/Countdown";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  combine,
+  parseWords,
+  pickWords,
+  scoreWords,
+  WORD_LEVELS,
+  type TrainingLevel,
+  type TrainingResult,
+} from "@/lib/training/exercises";
+import { cn } from "@/lib/utils";
+
+type Phase = "ready" | "study" | "recall" | "result";
+
+/** Study a list, then write what you remember. Advanced asks for the list backwards. */
+export function WordsGame({
+  level,
+  onFinish,
+}: {
+  level: TrainingLevel;
+  onFinish: (result: TrainingResult) => void;
+}) {
+  const cfg = WORD_LEVELS[level];
+  const [round, setRound] = useState(0);
+  const [lists, setLists] = useState(() =>
+    Array.from({ length: cfg.rounds }, () => pickWords(cfg.count)),
+  );
+  const [phase, setPhase] = useState<Phase>("ready");
+  const [text, setText] = useState("");
+  const [parts, setParts] = useState<{ correct: number; total: number }[]>([]);
+
+  const words = lists[round] ?? [];
+  useEffect(() => {
+    if (phase !== "study") return;
+    const id = window.setTimeout(() => setPhase("recall"), cfg.studyMs);
+    return () => window.clearTimeout(id);
+  }, [phase, cfg.studyMs]);
+
+  const score = scoreWords(text, words, cfg.backward);
+  const typed = parseWords(text);
+
+  const check = (event: FormEvent) => {
+    event.preventDefault();
+    setParts((all) => [...all, { correct: score.correct, total: score.total }]);
+    setPhase("result");
+  };
+  const next = () => {
+    if (round === cfg.rounds - 1) {
+      onFinish(combine(parts, { backward: cfg.backward }));
+      return;
+    }
+    setText("");
+    setRound(round + 1);
+    setPhase("ready");
+  };
+
+  const shown = cfg.backward && phase === "result" ? [...words].reverse() : words;
+
+  return (
+    <div className="space-y-4">
+      <StudyProgress
+        current={round + 1}
+        total={cfg.rounds}
+        label={`Round ${round + 1} of ${cfg.rounds} · ${cfg.count} words`}
+      />
+      <div className="grid min-h-40 place-items-center rounded-2xl bg-surface-2 p-4">
+        {phase === "ready" ? (
+          <div className="space-y-3 text-center">
+            <p className="text-sm font-semibold text-foreground">
+              {cfg.count} words, {cfg.studyMs / 1000} seconds to study.
+              {cfg.backward ? " You will write them last to first." : ""}
+            </p>
+            <Button onClick={() => setPhase("study")}>Show the words</Button>
+          </div>
+        ) : null}
+        {phase === "study" ? (
+          <div className="w-full space-y-4">
+            <ol className="flex flex-wrap justify-center gap-2">
+              {words.map((word, i) => (
+                <li
+                  key={word}
+                  className="rounded-lg bg-card px-3 py-1.5 text-base font-bold text-foreground shadow-soft"
+                >
+                  <span className="mr-1.5 text-xs text-muted-foreground">{i + 1}</span>
+                  {word}
+                </li>
+              ))}
+            </ol>
+            <Countdown ms={cfg.studyMs} />
+          </div>
+        ) : null}
+        {phase === "recall" ? (
+          <form onSubmit={check} className="w-full space-y-3">
+            <label htmlFor="recalled-words" className="text-sm font-bold text-foreground">
+              {cfg.backward
+                ? "Write the words from last to first, separated by spaces or commas."
+                : "Write every word you remember, in any order."}
+            </label>
+            <Textarea
+              id="recalled-words"
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+              rows={4}
+              maxLength={400}
+              autoFocus
+              autoCapitalize="none"
+              className="rounded-xl border-2 border-border bg-card px-4 py-3"
+            />
+            <Button type="submit" className="w-full" disabled={!text.trim()}>
+              Check
+            </Button>
+          </form>
+        ) : null}
+        {phase === "result" ? (
+          <div className="animate-rise w-full space-y-3 text-center">
+            <ol className="flex flex-wrap justify-center gap-2">
+              {shown.map((word) => {
+                const got = typed.includes(word);
+                return (
+                  <li
+                    key={word}
+                    className={cn(
+                      "rounded-lg px-3 py-1.5 text-sm font-bold",
+                      got ? "bg-primary/20 text-primary" : "bg-destructive/15 text-destructive",
+                    )}
+                  >
+                    {word}
+                  </li>
+                );
+              })}
+            </ol>
+            <p aria-live="polite" className="text-sm font-bold text-foreground">
+              {score.correct} of {score.total} {cfg.backward ? "in the right place" : "recalled"}.
+            </p>
+          </div>
+        ) : null}
+      </div>
+      {phase === "result" ? (
+        <div className="flex justify-end">
+          <Button onClick={next}>{round === cfg.rounds - 1 ? "See results" : "Next round"}</Button>
+        </div>
+      ) : null}
+    </div>
+  );
+}

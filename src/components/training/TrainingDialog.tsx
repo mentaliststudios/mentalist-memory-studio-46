@@ -1,0 +1,156 @@
+import { useState, type ComponentType } from "react";
+
+import { AssociationGame } from "@/components/training/AssociationGame";
+import { SequenceGame } from "@/components/training/SequenceGame";
+import { VisualGame } from "@/components/training/VisualGame";
+import { WordsGame } from "@/components/training/WordsGame";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { difficultyLevels, trainingCategories, type TrainingCategoryId } from "@/config/training";
+import { useSessionUser } from "@/lib/auth/use-session-user";
+import { useSaveTraining } from "@/lib/data/training";
+import { percent, type TrainingLevel, type TrainingResult } from "@/lib/training/exercises";
+import { cn } from "@/lib/utils";
+
+type Game = ComponentType<{
+  level: TrainingLevel;
+  onFinish: (result: TrainingResult) => void;
+}>;
+
+const games: Record<TrainingCategoryId, Game> = {
+  visual: VisualGame,
+  sequence: SequenceGame,
+  words: WordsGame,
+  association: AssociationGame,
+};
+
+const levelHints: Record<TrainingLevel, string> = {
+  Beginner: "Gentle pace, shorter lists.",
+  Intermediate: "More to hold, less time.",
+  Advanced: "The hardest version.",
+};
+
+interface TrainingDialogProps {
+  categoryId: TrainingCategoryId | null;
+  onClose: () => void;
+}
+
+type Stage =
+  | { name: "level" }
+  | { name: "play"; level: TrainingLevel; startedAt: Date }
+  | { name: "done"; level: TrainingLevel; startedAt: Date; result: TrainingResult };
+
+/** Level picker, the exercise, then a summary. A finished session is saved to progress. */
+export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
+  const user = useSessionUser();
+  const save = useSaveTraining(user.id);
+  const [stage, setStage] = useState<Stage>({ name: "level" });
+  const [run, setRun] = useState(0);
+  const category = trainingCategories.find((c) => c.id === categoryId);
+  const Game = categoryId ? games[categoryId] : undefined;
+
+  const reset = () => {
+    save.reset();
+    setStage({ name: "level" });
+  };
+  const close = () => {
+    reset();
+    onClose();
+  };
+
+  const finish = (level: TrainingLevel, startedAt: Date, result: TrainingResult) => {
+    setStage({ name: "done", level, startedAt, result });
+    if (categoryId) save.mutate({ activityKey: categoryId, level, startedAt, result });
+  };
+
+  return (
+    <Dialog open={Boolean(category && Game)} onOpenChange={(next) => !next && close()}>
+      <DialogContent className="max-h-[92dvh] overflow-y-auto rounded-2xl sm:max-w-xl">
+        <DialogHeader>
+          <DialogTitle className="text-xl font-extrabold">{category?.name}</DialogTitle>
+          <DialogDescription>{category?.description}</DialogDescription>
+        </DialogHeader>
+
+        {stage.name === "level" ? (
+          <div className="space-y-3">
+            <p className="text-sm font-bold text-foreground">Choose a level</p>
+            <ul className="grid gap-2">
+              {difficultyLevels.map((level) => (
+                <li key={level}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRun((n) => n + 1);
+                      setStage({ name: "play", level, startedAt: new Date() });
+                    }}
+                    className={cn(
+                      "flex w-full items-center justify-between gap-3 rounded-xl border-2 border-border bg-card px-4 py-3 text-left transition-colors",
+                      "hover:border-primary focus-visible:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15",
+                    )}
+                  >
+                    <span className="font-extrabold text-foreground">{level}</span>
+                    <span className="text-sm text-muted-foreground">{levelHints[level]}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
+        {stage.name === "play" && Game ? (
+          <Game
+            key={run}
+            level={stage.level}
+            onFinish={(result) => finish(stage.level, stage.startedAt, result)}
+          />
+        ) : null}
+
+        {stage.name === "done" ? (
+          <div className="animate-rise space-y-4">
+            <p className="text-lg font-extrabold text-foreground">
+              {percent(stage.result.correct, stage.result.total)}% · {stage.result.correct} of{" "}
+              {stage.result.total} · {stage.level}
+            </p>
+            <p aria-live="polite" className="text-sm text-muted-foreground">
+              {save.isPending
+                ? "Saving to your progress…"
+                : save.isError
+                  ? "We couldn't save this session."
+                  : save.isSuccess
+                    ? "Saved to your progress."
+                    : ""}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {save.isError ? (
+                <Button
+                  variant="outline"
+                  onClick={() =>
+                    categoryId &&
+                    save.mutate({
+                      activityKey: categoryId,
+                      level: stage.level,
+                      startedAt: stage.startedAt,
+                      result: stage.result,
+                    })
+                  }
+                >
+                  Try saving again
+                </Button>
+              ) : null}
+              <Button onClick={close}>Done</Button>
+              <Button variant="soft" onClick={reset}>
+                Train again
+              </Button>
+            </div>
+          </div>
+        ) : null}
+      </DialogContent>
+    </Dialog>
+  );
+}

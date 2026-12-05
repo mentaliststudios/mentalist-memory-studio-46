@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Lock, Target, Trophy, Gauge, MousePointerClick } from "lucide-react";
-import { toast } from "sonner";
+import { ArrowRight, Target, Trophy, Gauge, MousePointerClick } from "lucide-react";
+import { useState } from "react";
 
 import { PageHeader } from "@/components/common/PageHeader";
 import { IllustrationContainer } from "@/components/common/IllustrationContainer";
+import { TrainingDialog } from "@/components/training/TrainingDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -131,13 +132,13 @@ const art: Record<TrainingCategoryId, () => React.JSX.Element> = {
   association: AssociationArt,
 };
 
-function announceTraining(name: string) {
-  toast(`${name} is being prepared`, {
-    description: "Real exercises arrive in an upcoming phase — no scores are recorded yet.",
-  });
-}
-
-function TrainingCard({ category }: { category: TrainingCategory }) {
+function TrainingCard({
+  category,
+  onStart,
+}: {
+  category: TrainingCategory;
+  onStart: (id: TrainingCategoryId) => void;
+}) {
   const Art = art[category.id];
   const styles = accentStyles[category.accent];
   return (
@@ -171,7 +172,6 @@ function TrainingCard({ category }: { category: TrainingCategory }) {
                 key={level}
                 className="flex items-center gap-1 rounded-lg border border-border bg-card px-2 py-1 text-xs font-bold text-muted-foreground"
               >
-                <Lock className="size-3 shrink-0" aria-hidden="true" />
                 <span>{level}</span>
               </li>
             ))}
@@ -179,9 +179,11 @@ function TrainingCard({ category }: { category: TrainingCategory }) {
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-          <span className="text-xs font-semibold text-muted-foreground">Exercises coming soon</span>
-          <Button variant="soft" onClick={() => announceTraining(category.name)}>
-            Preview <ArrowRight aria-hidden="true" />
+          <span className="text-xs font-semibold text-muted-foreground">
+            Saved to your progress
+          </span>
+          <Button variant="soft" onClick={() => onStart(category.id)}>
+            Train <ArrowRight aria-hidden="true" />
           </Button>
         </div>
       </div>
@@ -190,6 +192,7 @@ function TrainingCard({ category }: { category: TrainingCategory }) {
 }
 
 function TrainingPage() {
+  const [active, setActive] = useState<TrainingCategoryId | null>(null);
   return (
     <div className="space-y-10 md:space-y-12">
       <PageHeader
@@ -219,9 +222,10 @@ function TrainingPage() {
 
       <div className="grid gap-5 md:grid-cols-2">
         {trainingCategories.map((c) => (
-          <TrainingCard key={c.id} category={c} />
+          <TrainingCard key={c.id} category={c} onStart={setActive} />
         ))}
       </div>
+      <TrainingDialog categoryId={active} onClose={() => setActive(null)} />
     </div>
   );
 }
