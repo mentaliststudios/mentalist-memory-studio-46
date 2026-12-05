@@ -1,6 +1,8 @@
+import { AssociationPractice } from "@/components/lessons/AssociationPractice";
 import { ChunkingPractice } from "@/components/lessons/ChunkingPractice";
 import { MajorSystemPractice } from "@/components/lessons/MajorSystemPractice";
 import { PracticeRounds } from "@/components/lessons/PracticeRounds";
+import { RecallPractice } from "@/components/lessons/RecallPractice";
 import {
   Dialog,
   DialogContent,
@@ -15,6 +17,8 @@ import { techniques } from "@/config/techniques";
 
 /** Bespoke practices, by technique id. */
 const customPractices: Record<string, ComponentType<{ onClose: () => void }>> = {
+  "visual-association": AssociationPractice,
+  "active-recall": RecallPractice,
   chunking: ChunkingPractice,
   "number-systems": MajorSystemPractice,
 };
