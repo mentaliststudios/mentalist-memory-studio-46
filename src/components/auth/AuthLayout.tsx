@@ -4,22 +4,25 @@ import type { ReactNode } from "react";
 
 import { PalaceHero } from "@/components/art/PalaceHero";
 import { BrandGlyph } from "@/components/navigation/BrandMark";
+import { LanguageSelect } from "@/components/common/LanguageSelect";
+import type { MessageKey } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
-const highlights: { icon: LucideIcon; text: string; tone: string }[] = [
+const highlights: { icon: LucideIcon; text: MessageKey; tone: string }[] = [
   {
     icon: Castle,
-    text: "Build Memory Palaces room by room",
+    text: "auth.highlight.palace",
     tone: "bg-accent text-accent-foreground",
   },
   {
     icon: Lightbulb,
-    text: "Learn techniques used by memory athletes",
+    text: "auth.highlight.techniques",
     tone: "bg-sun text-sun-foreground",
   },
   {
     icon: Target,
-    text: "Train recall with short, playful sessions",
+    text: "auth.highlight.train",
     tone: "bg-mint text-mint-foreground",
   },
 ];
@@ -45,6 +48,7 @@ interface AuthLayoutProps {
 
 /** Shared frame for sign-in, sign-up and password pages (no app navigation). */
 export function AuthLayout({ icon: Icon, title, description, children, footer }: AuthLayoutProps) {
+  const { t } = useI18n();
   return (
     <div className="min-h-dvh w-full bg-background lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
       <aside className="relative hidden overflow-hidden border-r border-border bg-hero lg:flex lg:flex-col lg:justify-between lg:p-12">
@@ -58,7 +62,7 @@ export function AuthLayout({ icon: Icon, title, description, children, footer }:
         <div className="relative">
           <PalaceHero className="mx-auto mb-8 w-full max-w-xs animate-float" />
           <h2 className="max-w-md text-4xl font-extrabold leading-tight text-foreground">
-            Make your memory <span className="text-primary">extraordinary.</span>
+            {t("auth.headline")} <span className="text-primary">{t("auth.headlineAccent")}</span>
           </h2>
           <ul className="mt-6 space-y-3">
             {highlights.map(({ icon: HIcon, text, tone }) => (
@@ -69,19 +73,20 @@ export function AuthLayout({ icon: Icon, title, description, children, footer }:
                 <span className={cn("grid size-8 place-items-center rounded-lg", tone)}>
                   <HIcon className="size-4" aria-hidden="true" />
                 </span>
-                {text}
+                {t(text)}
               </li>
             ))}
           </ul>
         </div>
-        <p className="relative text-sm text-muted-foreground">
-          Your memories stay private to your account.
-        </p>
+        <p className="relative text-sm text-muted-foreground">{t("auth.private")}</p>
       </aside>
 
       <main id="main-content" className="flex min-h-dvh flex-col px-4 py-6 sm:px-8 lg:py-10">
-        <div className="lg:hidden">
-          <Wordmark />
+        <div className="flex items-center justify-between gap-3">
+          <div className="lg:hidden">
+            <Wordmark />
+          </div>
+          <LanguageSelect className="ml-auto" />
         </div>
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-8">
           <div className="panel animate-rise p-6 sm:p-8">

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { AuthPending } from "@/components/auth/AuthPending";
 import { AppShell } from "@/components/layout/AppShell";
 import { getVerifiedUser } from "@/lib/auth/session";
+import { useSyncProfilePreferences } from "@/lib/data/profile";
 
 // Sign-in gate for every app section. ssr:false because the session lives in browser storage.
 export const Route = createFileRoute("/_authenticated")({
@@ -20,6 +21,8 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 function AuthenticatedLayout() {
+  const { user } = Route.useRouteContext();
+  useSyncProfilePreferences(user.id);
   const pathname = useLocation({ select: (location) => location.pathname });
   // The first screen after loading appears with the splash, not with the page transition.
   const firstRender = useRef(true);

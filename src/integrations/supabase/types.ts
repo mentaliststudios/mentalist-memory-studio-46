@@ -285,7 +285,9 @@ export type Database = {
           created_at: string
           display_name: string | null
           id: string
-          locale: string
+          country: string | null
+          currency: string | null
+          locale: string | null
           timezone: string
           updated_at: string
         }
@@ -294,7 +296,9 @@ export type Database = {
           created_at?: string
           display_name?: string | null
           id: string
-          locale?: string
+          country?: string | null
+          currency?: string | null
+          locale?: string | null
           timezone?: string
           updated_at?: string
         }
@@ -303,7 +307,9 @@ export type Database = {
           created_at?: string
           display_name?: string | null
           id?: string
-          locale?: string
+          country?: string | null
+          currency?: string | null
+          locale?: string | null
           timezone?: string
           updated_at?: string
         }

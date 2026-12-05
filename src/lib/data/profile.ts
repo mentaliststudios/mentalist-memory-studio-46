@@ -1,15 +1,23 @@
-import { queryOptions, useMutation, useQueryClient } from "@tanstack/react-query";
+import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useRef } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { queryKeys } from "./keys";
+import { adoptProfilePreferences } from "@/lib/i18n/preferences";
+import type { Locale } from "@/lib/i18n/locales";
+import type { Currency } from "@/lib/i18n/region";
 import type { ProfileValues } from "./validation";
 
-const PROFILE_COLUMNS = "id, display_name, locale, timezone, created_at, updated_at";
+const PROFILE_COLUMNS =
+  "id, display_name, locale, country, currency, timezone, created_at, updated_at";
 
 export interface MyProfile {
   id: string;
   display_name: string | null;
-  locale: string;
+  /** null = never chose (the interface then follows the browser). */
+  locale: string | null;
+  country: string | null;
+  currency: string | null;
   timezone: string;
   created_at: string;
   updated_at: string;
@@ -60,4 +68,53 @@ export function useUpdateProfile(userId: string) {
       void queryClient.invalidateQueries({ queryKey: queryKeys.activity(userId) });
     },
   });
+}
+
+export interface RegionPatch {
+  locale?: Locale;
+  country?: string | null;
+  currency?: Currency | null;
+}
+
+/** Saves language / country / currency choices on the signed-in user's profile. */
+export function useSaveRegionPreferences(userId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (patch: RegionPatch): Promise<MyProfile | null> => {
+      if (!userId || Object.keys(patch).length === 0) return null;
+      const { data, error } = await supabase
+        .from("profiles")
+        .update(patch)
+        .eq("id", userId)
+        .select(PROFILE_COLUMNS)
+        .single();
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: (profile) => {
+      if (profile) queryClient.setQueryData(queryKeys.profile(userId), profile);
+    },
+    onError: (error) => {
+      // The choice already applies on this device; it will be pushed again at next sign-in.
+      console.warn("Could not save language/region preferences to the profile", error);
+    },
+  });
+}
+
+/**
+ * Once per sign-in: profile choices win over this device's, and choices made here that the
+ * profile doesn't have yet are saved to it. Never changes anything while signed out.
+ */
+export function useSyncProfilePreferences(userId: string) {
+  const { data: profile } = useQuery({ ...myProfileQuery(userId), enabled: Boolean(userId) });
+  const save = useSaveRegionPreferences(userId);
+  const syncedFor = useRef<string | null>(null);
+  const profileId = profile?.id ?? null;
+  useEffect(() => {
+    if (!profile || syncedFor.current === profile.id) return;
+    syncedFor.current = profile.id;
+    const toPush = adoptProfilePreferences(profile);
+    if (Object.keys(toPush).length > 0) save.mutate(toPush);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once per signed-in profile
+  }, [profileId]);
 }
