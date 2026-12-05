@@ -28,6 +28,7 @@ import { StatPlaceholder } from "@/components/common/StatPlaceholder";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { NavigationPath } from "@/config/navigation";
+import { techniques } from "@/config/techniques";
 import { trainingCategories } from "@/config/training";
 import { accentStyles, type Accent } from "@/lib/accents";
 import { useSessionUser } from "@/lib/auth/use-session-user";
@@ -77,7 +78,7 @@ function recentEntries(snapshot: ActivitySnapshot): ActivityEntry[] {
   const sessions = snapshot.sessions.slice(0, 5).map<ActivityEntry>((s) => ({
     id: `s-${s.id}`,
     kind: "session",
-    title: `Finished ${trainingCategories.find((c) => c.id === s.activity_key)?.name ?? "a training session"}`,
+    title: `Finished ${trainingCategories.find((c) => c.id === s.activity_key)?.name ?? techniques.find((t) => t.id === s.activity_key)?.name ?? "a training session"}`,
     at: s.completed_at,
   }));
   const palaces = snapshot.recentPalaces.map<ActivityEntry>((p) => ({

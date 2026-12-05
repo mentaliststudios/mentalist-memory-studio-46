@@ -121,6 +121,57 @@ export type Database = {
           },
         ]
       }
+      method_items: {
+        Row: {
+          answer: string
+          created_at: string
+          due_at: string
+          ease_factor: number
+          id: string
+          interval_days: number
+          lapses: number
+          last_reviewed_at: string | null
+          notes: string | null
+          prompt: string
+          repetitions: number
+          technique_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          answer: string
+          created_at?: string
+          due_at?: string
+          ease_factor?: number
+          id?: string
+          interval_days?: number
+          lapses?: number
+          last_reviewed_at?: string | null
+          notes?: string | null
+          prompt: string
+          repetitions?: number
+          technique_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          answer?: string
+          created_at?: string
+          due_at?: string
+          ease_factor?: number
+          id?: string
+          interval_days?: number
+          lapses?: number
+          last_reviewed_at?: string | null
+          notes?: string | null
+          prompt?: string
+          repetitions?: number
+          technique_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       palace_locations: {
         Row: {
           created_at: string

@@ -24,6 +24,7 @@ import { ProgressIndicator } from "@/components/common/ProgressIndicator";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { StatPlaceholder } from "@/components/common/StatPlaceholder";
 import { Button } from "@/components/ui/button";
+import { techniques } from "@/config/techniques";
 import { trainingCategories } from "@/config/training";
 import { accentStyles, type Accent } from "@/lib/accents";
 import { useSessionUser } from "@/lib/auth/use-session-user";
@@ -233,6 +234,7 @@ function ProgressPage() {
               {activity.sessions.slice(0, 8).map((s) => {
                 const name =
                   trainingCategories.find((c) => c.id === s.activity_key)?.name ??
+                  techniques.find((t) => t.id === s.activity_key)?.name ??
                   "Training session";
                 return (
                   <li key={s.id} className="flex items-center gap-3 p-3">

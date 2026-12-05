@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { BookOpen, Lightbulb } from "lucide-react";
@@ -7,11 +8,12 @@ import { LessonDialog } from "@/components/lessons/LessonDialog";
 import { PageHeader } from "@/components/common/PageHeader";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { PalaceHero } from "@/components/art/PalaceHero";
-import { PracticeDialog } from "@/components/lessons/PracticeDialog";
 import { MethodCard } from "@/components/techniques/MethodCard";
 import { lessons } from "@/config/lessons";
 import { practices } from "@/config/practices";
 import { techniques, type TechniqueGroup } from "@/config/techniques";
+import { useSessionUser } from "@/lib/auth/use-session-user";
+import { methodSummaryQuery } from "@/lib/data/methodItems";
 import { isIntroSkipped, setIntroSkipped } from "@/lib/lessons/intro";
 
 export const Route = createFileRoute("/_authenticated/techniques")({
@@ -39,15 +41,16 @@ function byGroup(group: TechniqueGroup) {
 
 function TechniquesPage() {
   const navigate = useNavigate();
+  const user = useSessionUser();
+  const { data: summary = {} } = useQuery(methodSummaryQuery(user.id));
   // "tutorial": just watch it. "intro": the tutorial that opens first when starting a method.
   const [lesson, setLesson] = useState<{ id: string; intro: boolean } | null>(null);
-  const [practiceId, setPracticeId] = useState<string | null>(null);
 
   const launch = (id: string) => {
     const practice = practices[id];
     if (!practice) return;
     if (practice.kind === "route") void navigate({ to: practice.to });
-    else setPracticeId(id);
+    else void navigate({ to: "/techniques/$methodId", params: { methodId: id } });
   };
 
   const start = (id: string) => {
@@ -64,6 +67,7 @@ function TechniquesPage() {
       technique={t}
       hasLesson={t.id in lessons}
       hasPractice={t.id in practices}
+      summary={summary[t.id]}
       onTutorial={() => setLesson({ id: t.id, intro: false })}
       onStart={() => start(t.id)}
       {...extra}
@@ -79,7 +83,7 @@ function TechniquesPage() {
         title="Memory Techniques"
         icon={Lightbulb}
         accent="sun"
-        description="Proven methods, explained simply. Watch the tutorial, then start the method to practice it."
+        description="Each method has its own space: save what you create, review it on a schedule, and practice."
       />
 
       <section aria-labelledby="foundations">
@@ -152,7 +156,6 @@ function TechniquesPage() {
             }
           : {})}
       />
-      <PracticeDialog techniqueId={practiceId} onClose={() => setPracticeId(null)} />
     </div>
   );
 }
