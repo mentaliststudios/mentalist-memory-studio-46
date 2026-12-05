@@ -1,0 +1,127 @@
+import { useRef, useState } from "react";
+import { toast } from "sonner";
+
+import { StudyProgress } from "@/components/palace/StudyProgress";
+import { Button } from "@/components/ui/button";
+import type { MethodSpace } from "@/config/methodSpaces";
+import { friendlyDataError } from "@/lib/data/errors";
+import { useLogReviewSession, useReviewMethodItem, type MethodItem } from "@/lib/data/methodItems";
+import type { ReviewRating } from "@/lib/palace/scheduling";
+
+const RATINGS: { rating: ReviewRating; label: string; variant: "outline" | "soft" | "default" }[] =
+  [
+    { rating: "again", label: "Forgot", variant: "outline" },
+    { rating: "hard", label: "Hard", variant: "outline" },
+    { rating: "good", label: "Good", variant: "soft" },
+    { rating: "easy", label: "Easy", variant: "default" },
+  ];
+
+interface Props {
+  userId: string;
+  techniqueId: string;
+  spec: MethodSpace;
+  /** The items to go through. Captured when the review starts. */
+  deck: MethodItem[];
+  onExit: () => void;
+}
+
+/** Try to recall from the prompt, reveal, rate honestly. Forgotten items come back once more. */
+export function MethodReview({ userId, techniqueId, spec, deck, onExit }: Props) {
+  const review = useReviewMethodItem(userId, techniqueId);
+  const log = useLogReviewSession(userId, techniqueId);
+  const startedAt = useRef(new Date());
+  const [queue, setQueue] = useState(deck);
+  const [revealed, setRevealed] = useState(false);
+  const [retried, setRetried] = useState<Set<string>>(new Set());
+  const [stats, setStats] = useState({ done: 0, good: 0 });
+  const [finished, setFinished] = useState(false);
+
+  const current = queue[0];
+  const total = deck.length;
+
+  const rate = async (rating: ReviewRating) => {
+    if (!current || review.isPending) return;
+    try {
+      await review.mutateAsync({ item: current, rating });
+    } catch (error) {
+      toast.error(friendlyDataError(error));
+      return;
+    }
+    const knew = rating !== "again";
+    const again = !knew && !retried.has(current.id);
+    const rest = queue.slice(1);
+    const nextQueue = again ? [...rest, current] : rest;
+    if (again) setRetried(new Set(retried).add(current.id));
+    const nextStats = {
+      done: stats.done + (again ? 0 : 1),
+      good: stats.good + (knew && !retried.has(current.id) ? 1 : 0),
+    };
+    setStats(nextStats);
+    setQueue(nextQueue);
+    setRevealed(false);
+    if (nextQueue.length === 0) {
+      setFinished(true);
+      log.mutate({ startedAt: startedAt.current, total, correct: nextStats.good });
+    }
+  };
+
+  if (finished || !current) {
+    return (
+      <div className="panel animate-rise space-y-4 p-6 text-center">
+        <p className="text-xl font-extrabold text-foreground">
+          {stats.good} of {total} remembered on the first try.
+        </p>
+        <p className="text-sm text-muted-foreground">
+          Each one is scheduled for the right moment to come back. See you then.
+        </p>
+        <Button onClick={onExit}>Back to my {spec.plural}</Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      <StudyProgress
+        current={stats.done}
+        total={total}
+        label={`${stats.done} of ${total} done${retried.has(current.id) ? " · second try" : ""}`}
+      />
+      <div className="panel space-y-4 p-6 text-center">
+        <p className="text-sm font-semibold text-muted-foreground">{spec.reviewLead}</p>
+        <p className="break-words font-display text-2xl font-extrabold text-foreground">
+          {current.prompt}
+        </p>
+        {revealed ? (
+          <div className="animate-rise space-y-2">
+            <p className="break-words text-xl font-extrabold text-primary">{current.answer}</p>
+            {current.notes ? (
+              <p className="break-words text-sm text-muted-foreground">{current.notes}</p>
+            ) : null}
+          </div>
+        ) : (
+          <p className="text-sm text-muted-foreground">
+            Say it out loud first, then reveal the answer.
+          </p>
+        )}
+      </div>
+      {revealed ? (
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {RATINGS.map(({ rating, label, variant }) => (
+            <Button
+              key={rating}
+              variant={variant}
+              disabled={review.isPending}
+              onClick={() => void rate(rating)}
+            >
+              {label}
+            </Button>
+          ))}
+        </div>
+      ) : (
+        <Button className="w-full" onClick={() => setRevealed(true)}>
+          Show answer
+        </Button>
+      )}
+    </div>
+  );
+}

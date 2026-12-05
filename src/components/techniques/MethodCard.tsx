@@ -13,6 +13,8 @@ interface MethodCardProps {
   hasPractice: boolean;
   onTutorial: () => void;
   onStart: () => void;
+  /** Saved and due counts from the person's own collection. */
+  summary?: { saved: number; due: number } | undefined;
   /** Optional artwork under the description (used by the featured method). */
   visual?: ReactNode;
   badge?: string;
@@ -26,6 +28,7 @@ export function MethodCard({
   hasPractice,
   onTutorial,
   onStart,
+  summary,
   visual,
   badge,
   className,
@@ -77,12 +80,18 @@ export function MethodCard({
 
       {visual ? <div className="relative mt-4">{visual}</div> : null}
 
+      {summary && summary.saved > 0 ? (
+        <p className="relative mt-4 text-[13px] font-bold text-primary">
+          {summary.saved} saved{summary.due > 0 ? ` · ${summary.due} due` : ""}
+        </p>
+      ) : null}
+
       <div className="relative mt-auto flex flex-wrap gap-2 pt-5">
         <Button variant="soft" size="sm" onClick={onTutorial} disabled={!hasLesson}>
           <PlayCircle aria-hidden="true" /> {hasLesson ? "Tutorial" : "Tutorial soon"}
         </Button>
         <Button size="sm" onClick={onStart} disabled={!hasPractice}>
-          {hasPractice ? "Start method" : "Practice soon"}
+          {hasPractice ? "Open" : "Practice soon"}
           {hasPractice ? <ArrowRight aria-hidden="true" /> : null}
         </Button>
       </div>

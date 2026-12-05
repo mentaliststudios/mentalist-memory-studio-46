@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { METHOD_FIELD_MAX_LENGTH } from "@/config/methodSpaces";
 import { ROOM_TYPES } from "@/config/rooms";
 import { DISPLAY_NAME_MAX_LENGTH } from "@/lib/auth/validation";
 
@@ -25,7 +26,7 @@ export function isValidTimeZone(value: string): boolean {
 }
 
 // Strip control characters so names render safely everywhere.
-const cleanText = (v: string) =>
+export const cleanText = (v: string) =>
   [...v]
     .filter((ch) => ch.charCodeAt(0) >= 32 || ch === "\n")
     .join("")
@@ -42,6 +43,30 @@ export const profileSchema = z.object({
         .max(DISPLAY_NAME_MAX_LENGTH, `Keep it under ${DISPLAY_NAME_MAX_LENGTH} characters.`),
     ),
   timezone: z.string().trim().refine(isValidTimeZone, "Choose a valid time zone."),
+});
+
+const methodText = (required: string) =>
+  z
+    .string()
+    .transform(cleanText)
+    .pipe(
+      z
+        .string()
+        .min(1, required)
+        .max(METHOD_FIELD_MAX_LENGTH, `Keep it under ${METHOD_FIELD_MAX_LENGTH} characters.`),
+    );
+
+export const methodItemSchema = z.object({
+  prompt: methodText("Fill this in so you can find it later."),
+  answer: methodText("Add what you want to recall."),
+  notes: z
+    .string()
+    .transform(cleanText)
+    .pipe(
+      z
+        .string()
+        .max(METHOD_FIELD_MAX_LENGTH, `Keep it under ${METHOD_FIELD_MAX_LENGTH} characters.`),
+    ),
 });
 
 export const palaceSchema = z.object({
@@ -147,6 +172,8 @@ export const memorySchema = z
 
 export type ProfileFormInput = z.input<typeof profileSchema>;
 export type ProfileValues = z.output<typeof profileSchema>;
+export type MethodItemFormInput = z.input<typeof methodItemSchema>;
+export type MethodItemValues = z.output<typeof methodItemSchema>;
 export type PalaceFormInput = z.input<typeof palaceSchema>;
 export type PalaceValues = z.output<typeof palaceSchema>;
 export type RoomFormInput = z.input<typeof roomSchema>;
