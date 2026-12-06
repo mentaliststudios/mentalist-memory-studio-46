@@ -5,12 +5,13 @@ import { Badge } from "@/components/ui/badge";
 import { lessons } from "@/config/lessons";
 import { techniques } from "@/config/techniques";
 import { accentStyles } from "@/lib/accents";
+import { techniqueText } from "@/lib/i18n/content";
 import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 /** Swipeable row of the memory methods, with a clear "lesson ready" or "soon" state. */
 export function MethodsStrip() {
-  const { t: tr } = useI18n();
+  const { t: tr, tt } = useI18n();
   return (
     <section aria-labelledby="methods-strip">
       <SectionHeader
@@ -37,7 +38,7 @@ export function MethodsStrip() {
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <span className="font-display text-sm font-extrabold text-foreground">
-                  {t.name}
+                  {techniqueText(tt, t).name}
                 </span>
                 <Badge variant={ready ? "default" : "outline"} className="mt-auto self-start">
                   {ready ? tr("dash.lessonReady") : tr("dash.soon")}

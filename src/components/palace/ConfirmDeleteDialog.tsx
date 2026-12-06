@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { useI18n } from "@/lib/i18n/preferences";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -31,6 +32,7 @@ export function ConfirmDeleteDialog({
   pending,
   onConfirm,
 }: ConfirmDeleteDialogProps) {
+  const { t } = useI18n();
   return (
     <AlertDialog open={open} onOpenChange={(next) => !pending && onOpenChange(next)}>
       <AlertDialogContent className="rounded-2xl">
@@ -39,7 +41,7 @@ export function ConfirmDeleteDialog({
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={pending}>Keep it</AlertDialogCancel>
+          <AlertDialogCancel disabled={pending}>{t("common.keep")}</AlertDialogCancel>
           <AlertDialogAction
             disabled={pending}
             onClick={(event) => {
@@ -48,7 +50,7 @@ export function ConfirmDeleteDialog({
             }}
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
-            {pending ? "Deleting…" : confirmLabel}
+            {pending ? t("common.deleting") : confirmLabel}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

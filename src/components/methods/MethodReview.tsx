@@ -6,15 +6,20 @@ import { Button } from "@/components/ui/button";
 import type { MethodSpace } from "@/config/methodSpaces";
 import { friendlyDataError } from "@/lib/data/errors";
 import { useLogReviewSession, useReviewMethodItem, type MethodItem } from "@/lib/data/methodItems";
+import { useI18n } from "@/lib/i18n/preferences";
+import type { MessageKey } from "@/lib/i18n";
 import type { ReviewRating } from "@/lib/palace/scheduling";
 
-const RATINGS: { rating: ReviewRating; label: string; variant: "outline" | "soft" | "default" }[] =
-  [
-    { rating: "again", label: "Forgot", variant: "outline" },
-    { rating: "hard", label: "Hard", variant: "outline" },
-    { rating: "good", label: "Good", variant: "soft" },
-    { rating: "easy", label: "Easy", variant: "default" },
-  ];
+const RATINGS: {
+  rating: ReviewRating;
+  label: MessageKey;
+  variant: "outline" | "soft" | "default";
+}[] = [
+  { rating: "again", label: "mw.r.again", variant: "outline" },
+  { rating: "hard", label: "mw.r.hard", variant: "outline" },
+  { rating: "good", label: "mw.r.good", variant: "soft" },
+  { rating: "easy", label: "mw.r.easy", variant: "default" },
+];
 
 interface Props {
   userId: string;
@@ -27,6 +32,7 @@ interface Props {
 
 /** Try to recall from the prompt, reveal, rate honestly. Forgotten items come back once more. */
 export function MethodReview({ userId, techniqueId, spec, deck, onExit }: Props) {
+  const { t, tk } = useI18n();
   const review = useReviewMethodItem(userId, techniqueId);
   const log = useLogReviewSession(userId, techniqueId);
   const startedAt = useRef(new Date());
@@ -44,7 +50,7 @@ export function MethodReview({ userId, techniqueId, spec, deck, onExit }: Props)
     try {
       await review.mutateAsync({ item: current, rating });
     } catch (error) {
-      toast.error(friendlyDataError(error));
+      toast.error(tk(friendlyDataError(error)) ?? "");
       return;
     }
     const knew = rating !== "again";
@@ -69,12 +75,10 @@ export function MethodReview({ userId, techniqueId, spec, deck, onExit }: Props)
     return (
       <div className="panel animate-rise space-y-4 p-6 text-center">
         <p className="text-xl font-extrabold text-foreground">
-          {stats.good} of {total} remembered on the first try.
+          {t("mw.r.result", { good: stats.good, total })}
         </p>
-        <p className="text-sm text-muted-foreground">
-          Each one is scheduled for the right moment to come back. See you then.
-        </p>
-        <Button onClick={onExit}>Back to my {spec.plural}</Button>
+        <p className="text-sm text-muted-foreground">{t("mw.r.resultText")}</p>
+        <Button onClick={onExit}>{t("mw.r.back", { plural: spec.plural })}</Button>
       </div>
     );
   }
@@ -84,7 +88,9 @@ export function MethodReview({ userId, techniqueId, spec, deck, onExit }: Props)
       <StudyProgress
         current={stats.done}
         total={total}
-        label={`${stats.done} of ${total} done${retried.has(current.id) ? " · second try" : ""}`}
+        label={`${t("mw.r.progress", { done: stats.done, total })}${
+          retried.has(current.id) ? ` · ${t("mw.r.second")}` : ""
+        }`}
       />
       <div className="panel space-y-4 p-6 text-center">
         <p className="text-sm font-semibold text-muted-foreground">{spec.reviewLead}</p>
@@ -99,9 +105,7 @@ export function MethodReview({ userId, techniqueId, spec, deck, onExit }: Props)
             ) : null}
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground">
-            Say it out loud first, then reveal the answer.
-          </p>
+          <p className="text-sm text-muted-foreground">{t("mw.r.say")}</p>
         )}
       </div>
       {revealed ? (
@@ -113,13 +117,13 @@ export function MethodReview({ userId, techniqueId, spec, deck, onExit }: Props)
               disabled={review.isPending}
               onClick={() => void rate(rating)}
             >
-              {label}
+              {t(label)}
             </Button>
           ))}
         </div>
       ) : (
         <Button className="w-full" onClick={() => setRevealed(true)}>
-          Show answer
+          {t("mw.r.show")}
         </Button>
       )}
     </div>

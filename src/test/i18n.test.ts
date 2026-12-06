@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { MESSAGES, translate, translateKnown } from "@/lib/i18n";
+import { MESSAGES, translate, translateKnown, translateLoose, translatePlural } from "@/lib/i18n";
 import { formatMoney } from "@/lib/i18n/format";
 import { matchBrowserLocale, parseLocale, regionFromLanguageTags } from "@/lib/i18n/locales";
 import {
@@ -147,17 +147,32 @@ describe("pricing configuration", () => {
   });
 });
 
+describe("content translations", () => {
+  it("es and pt translate the same content keys", async () => {
+    const { CONTENT } = await import("@/lib/i18n");
+    expect(Object.keys(CONTENT.es).sort()).toEqual(Object.keys(CONTENT.pt).sort());
+    expect(translatePlural("pt", "unit.session", 2)).toBe("2 sessões");
+    expect(translateLoose("es", "tech.chunking.name", "Chunking")).toBe("Agrupación (chunking)");
+    expect(translateLoose("pt", "tech.unknown.name", "Fallback")).toBe("Fallback");
+  });
+});
+
 describe("translations", () => {
   const en = MESSAGES.en;
-  const placeholders = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();
+  const placeholders = (s: string) => s.match(/\{\w+\}/g) ?? [];
 
-  it.each(["es", "pt"] as const)("%s has exactly the English keys and placeholders", (code) => {
-    expect(Object.keys(MESSAGES[code]).sort()).toEqual(Object.keys(en).sort());
-    for (const key of Object.keys(en) as (keyof typeof en)[]) {
-      expect(MESSAGES[code][key].trim(), key).not.toBe("");
-      expect(placeholders(MESSAGES[code][key]), key).toBe(placeholders(en[key]));
-    }
-  });
+  // A translation may leave a placeholder out (e.g. avoids a gendered noun) but never invent one.
+  it.each(["es", "pt"] as const)(
+    "%s has exactly the English keys and valid placeholders",
+    (code) => {
+      expect(Object.keys(MESSAGES[code]).sort()).toEqual(Object.keys(en).sort());
+      for (const key of Object.keys(en) as (keyof typeof en)[]) {
+        expect(MESSAGES[code][key].trim(), key).not.toBe("");
+        const allowed = placeholders(en[key]);
+        for (const ph of placeholders(MESSAGES[code][key])) expect(allowed, key).toContain(ph);
+      }
+    },
+  );
 
   it("interpolates and falls back to English", () => {
     expect(translate("es", "profile.useDevice", { zone: "UTC" })).toContain("UTC");

@@ -24,6 +24,7 @@ import {
   type MethodItemFormInput,
   type MethodItemValues,
 } from "@/lib/data/validation";
+import { useI18n } from "@/lib/i18n/preferences";
 import { checkLetters } from "@/lib/methods/checks";
 
 export type MethodDialogState = { mode: "create" } | { mode: "edit"; item: MethodItem };
@@ -40,6 +41,7 @@ const EMPTY: MethodItemFormInput = { prompt: "", answer: "", notes: "" };
 
 /** Create or edit one saved item. Labels and examples come from the method's config. */
 export function MethodItemFormDialog({ userId, techniqueId, spec, state, onClose }: Props) {
+  const { t, tk } = useI18n();
   const save = useSaveMethodItem(userId, techniqueId);
   const [formError, setFormError] = useState<string | null>(null);
   const notesId = useId();
@@ -77,10 +79,10 @@ export function MethodItemFormDialog({ userId, techniqueId, spec, state, onClose
         ...(state?.mode === "edit" ? { id: state.item.id } : {}),
         values,
       });
-      toast.success(isEdit ? "Saved" : `Added to your ${spec.plural}`);
+      toast.success(isEdit ? t("mw.f.saved") : t("mw.f.added", { plural: spec.plural }));
       onClose();
     } catch (error) {
-      setFormError(friendlyDataError(error));
+      setFormError(tk(friendlyDataError(error)) ?? null);
     }
   });
 
@@ -89,10 +91,10 @@ export function MethodItemFormDialog({ userId, techniqueId, spec, state, onClose
       <DialogContent className="max-h-[92dvh] overflow-y-auto rounded-2xl sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-xl font-extrabold">
-            {isEdit ? `Edit ${spec.noun}` : `New ${spec.noun}`}
+            {isEdit ? t("mw.f.edit", { noun: spec.noun }) : t("mw.f.new", { noun: spec.noun })}
           </DialogTitle>
           <DialogDescription>
-            Example: “{spec.example.prompt}” → “{spec.example.answer}”.
+            {t("mw.f.example", { prompt: spec.example.prompt, answer: spec.example.answer })}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit} noValidate className="space-y-4">
@@ -130,8 +132,8 @@ export function MethodItemFormDialog({ userId, techniqueId, spec, state, onClose
                 <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               )}
               {letters.ok
-                ? `Matches the letters ${letters.expected.join(" ")}.`
-                : `Your list starts with ${letters.expected.join(" ")}. Your ${spec.noun} doesn't match yet. You can still save it.`}
+                ? t("mw.f.match", { letters: letters.expected.join(" ") })
+                : t("mw.f.nomatch", { letters: letters.expected.join(" "), noun: spec.noun })}
             </p>
           ) : null}
           <div className="space-y-2">
@@ -148,15 +150,21 @@ export function MethodItemFormDialog({ userId, techniqueId, spec, state, onClose
               {...register("notes")}
             />
             {errors.notes ? (
-              <p className="text-[13px] font-semibold text-destructive">{errors.notes.message}</p>
+              <p className="text-[13px] font-semibold text-destructive">
+                {tk(errors.notes.message)}
+              </p>
             ) : null}
           </div>
           <DialogFooter className="gap-2 sm:gap-2">
             <Button type="button" variant="ghost" onClick={onClose} disabled={save.isPending}>
-              Cancel
+              {t("mw.f.cancel")}
             </Button>
             <Button type="submit" disabled={save.isPending}>
-              {save.isPending ? "Saving…" : isEdit ? "Save changes" : `Add ${spec.noun}`}
+              {save.isPending
+                ? t("mw.f.saving")
+                : isEdit
+                  ? t("mw.f.saveChanges")
+                  : t("mw.f.add", { noun: spec.noun })}
             </Button>
           </DialogFooter>
         </form>

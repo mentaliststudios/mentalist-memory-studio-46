@@ -5,6 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Technique } from "@/config/techniques";
 import { accentStyles } from "@/lib/accents";
+import { techniqueText } from "@/lib/i18n/content";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 interface MethodCardProps {
@@ -33,6 +35,8 @@ export function MethodCard({
   badge,
   className,
 }: MethodCardProps) {
+  const { t: tr, tt } = useI18n();
+  const text = techniqueText(tt, t);
   const accent = accentStyles[t.accent];
   return (
     <article
@@ -60,21 +64,21 @@ export function MethodCard({
         </span>
         <div className="flex flex-wrap justify-end gap-1.5">
           {badge ? <Badge variant="default">{badge}</Badge> : null}
-          <Badge variant={accent.badge}>{t.level}</Badge>
+          <Badge variant={accent.badge}>{text.level}</Badge>
         </div>
       </div>
 
-      <h3 className="relative mt-4 text-xl font-extrabold text-foreground">{t.name}</h3>
+      <h3 className="relative mt-4 text-xl font-extrabold text-foreground">{text.name}</h3>
       <p className="relative mt-1.5 text-sm leading-relaxed text-muted-foreground">
-        {t.description}
+        {text.description}
       </p>
 
-      {t.example ? (
+      {text.example ? (
         <div className={cn("relative mt-4 rounded-xl p-3", accent.soft)}>
           <p className="font-display text-base leading-snug font-extrabold text-foreground">
-            “{t.example.cue}”
+            “{text.example.cue}”
           </p>
-          <p className="mt-1 text-xs text-muted-foreground">{t.example.meaning}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{text.example.meaning}</p>
         </div>
       ) : null}
 
@@ -82,16 +86,19 @@ export function MethodCard({
 
       {summary && summary.saved > 0 ? (
         <p className="relative mt-4 text-[13px] font-bold text-primary">
-          {summary.saved} saved{summary.due > 0 ? ` · ${summary.due} due` : ""}
+          {summary.due > 0
+            ? tr("card.savedDue", { saved: summary.saved, due: summary.due })
+            : tr("card.saved", { saved: summary.saved })}
         </p>
       ) : null}
 
       <div className="relative mt-auto flex flex-wrap gap-2 pt-5">
         <Button variant="soft" size="sm" onClick={onTutorial} disabled={!hasLesson}>
-          <PlayCircle aria-hidden="true" /> {hasLesson ? "Tutorial" : "Tutorial soon"}
+          <PlayCircle aria-hidden="true" />{" "}
+          {hasLesson ? tr("card.tutorial") : tr("card.tutorialSoon")}
         </Button>
         <Button size="sm" onClick={onStart} disabled={!hasPractice}>
-          {hasPractice ? "Open" : "Practice soon"}
+          {hasPractice ? tr("card.open") : tr("card.practiceSoon")}
           {hasPractice ? <ArrowRight aria-hidden="true" /> : null}
         </Button>
       </div>
