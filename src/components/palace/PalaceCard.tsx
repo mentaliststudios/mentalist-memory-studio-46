@@ -23,7 +23,8 @@ import {
 import { palaceEnvironments } from "@/config/palace";
 import { friendlyDataError } from "@/lib/data/errors";
 import { useDeletePalace, type PalaceSummary } from "@/lib/data/palaces";
-import { formatShortDate, pluralize } from "@/lib/data/stats";
+import { formatShortDate } from "@/lib/data/stats";
+import { useI18n } from "@/lib/i18n/preferences";
 
 interface PalaceCardProps {
   palace: PalaceSummary;
@@ -33,6 +34,7 @@ interface PalaceCardProps {
 }
 
 export function PalaceCard({ palace, userId, timeZone, onEdit }: PalaceCardProps) {
+  const { t, tp, tt, tk } = useI18n();
   const remove = useDeletePalace(userId);
   const [confirming, setConfirming] = useState(false);
   const template = palaceEnvironments.find((env) => env.id === palace.templateKey);
@@ -40,14 +42,10 @@ export function PalaceCard({ palace, userId, timeZone, onEdit }: PalaceCardProps
   async function handleDelete() {
     try {
       await remove.mutateAsync(palace.id);
-      toast.success("Palace deleted", { description: palace.name });
+      toast.success(t("pal.deleted"), { description: palace.name });
       setConfirming(false);
     } catch (error) {
-      toast.error(
-        friendlyDataError(error, {
-          linked: "Memories are still placed in this palace. Move or delete them first.",
-        }),
-      );
+      toast.error(tk(friendlyDataError(error, { linked: t("pal.linked") })) ?? "");
     }
   }
 
@@ -68,12 +66,12 @@ export function PalaceCard({ palace, userId, timeZone, onEdit }: PalaceCardProps
             </Link>
           </h3>
           <p className="text-xs text-muted-foreground">
-            Created {formatShortDate(palace.createdAt, timeZone)}
+            {t("pal.created", { date: formatShortDate(palace.createdAt, timeZone) })}
           </p>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger
-            aria-label={`Options for ${palace.name}`}
+            aria-label={t("pal.options", { name: palace.name })}
             className="grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
           >
             <MoreHorizontal className="size-5" aria-hidden="true" />
@@ -83,13 +81,13 @@ export function PalaceCard({ palace, userId, timeZone, onEdit }: PalaceCardProps
               className="cursor-pointer gap-2 font-semibold"
               onSelect={() => onEdit(palace)}
             >
-              <Pencil className="size-4" aria-hidden="true" /> Edit
+              <Pencil className="size-4" aria-hidden="true" /> {t("pal.edit")}
             </DropdownMenuItem>
             <DropdownMenuItem
               className="cursor-pointer gap-2 font-semibold text-destructive focus:text-destructive"
               onSelect={() => setConfirming(true)}
             >
-              <Trash2 className="size-4" aria-hidden="true" /> Delete
+              <Trash2 className="size-4" aria-hidden="true" /> {t("pal.delete")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -104,15 +102,17 @@ export function PalaceCard({ palace, userId, timeZone, onEdit }: PalaceCardProps
       <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
         <Badge variant="outline" className="gap-1.5">
           <DoorOpen className="size-3.5" aria-hidden="true" />
-          {palace.roomCount ? pluralize(palace.roomCount, "room") : "No rooms yet"}
+          {palace.roomCount ? tp("unit.room", palace.roomCount) : t("pal.noRooms")}
         </Badge>
-        {template ? <Badge variant="soft">{template.name}</Badge> : null}
+        {template ? (
+          <Badge variant="soft">{tt(`env.${template.id}.name`, template.name)}</Badge>
+        ) : null}
         <Link
           to="/memory-palace/$palaceId"
           params={{ palaceId: palace.id }}
           className="ml-auto inline-flex items-center gap-1 rounded-md text-sm font-bold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          Open <ArrowRight className="size-4" aria-hidden="true" />
+          {t("pal.open")} <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </div>
 
@@ -122,13 +122,11 @@ export function PalaceCard({ palace, userId, timeZone, onEdit }: PalaceCardProps
       >
         <AlertDialogContent className="rounded-2xl">
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete “{palace.name}”?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This removes the palace with all its rooms and stops. It can't be undone.
-            </AlertDialogDescription>
+            <AlertDialogTitle>{t("pal.deleteTitle", { name: palace.name })}</AlertDialogTitle>
+            <AlertDialogDescription>{t("pal.deleteText")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={remove.isPending}>Keep it</AlertDialogCancel>
+            <AlertDialogCancel disabled={remove.isPending}>{t("common.keep")}</AlertDialogCancel>
             <AlertDialogAction
               disabled={remove.isPending}
               onClick={(event) => {
@@ -137,7 +135,7 @@ export function PalaceCard({ palace, userId, timeZone, onEdit }: PalaceCardProps
               }}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {remove.isPending ? "Deleting…" : "Delete palace"}
+              {remove.isPending ? t("common.deleting") : t("pal.deleteBtn")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

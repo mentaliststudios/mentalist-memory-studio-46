@@ -20,7 +20,7 @@ import {
   type PalaceLocation,
   type PalaceRoom,
 } from "@/lib/data/rooms";
-import { pluralize } from "@/lib/data/stats";
+import { useI18n } from "@/lib/i18n/preferences";
 
 interface RoomCardProps {
   userId: string;
@@ -33,9 +33,6 @@ interface RoomCardProps {
   onEditMemory: (room: PalaceRoom, location: PalaceLocation, memory: StopMemory) => void;
 }
 
-const LINKED_ROOM = "Memories are still placed in this room. Move or delete them first.";
-const LINKED_STOP = "A memory is still placed at this stop. Move or delete it first.";
-
 /** A room with its route of stops, numbered in the order you walk through them. */
 export function RoomCard({
   userId,
@@ -47,6 +44,7 @@ export function RoomCard({
   onAddMemory,
   onEditMemory,
 }: RoomCardProps) {
+  const { t, tp, tt, tk } = useI18n();
   const removeRoom = useDeleteRoom(userId, palaceId);
   const removeStop = useDeleteLocation(userId, palaceId);
   const removeMemory = useDeleteMemory(userId, palaceId);
@@ -57,10 +55,10 @@ export function RoomCard({
   async function handleDeleteRoom() {
     try {
       await removeRoom.mutateAsync(room.id);
-      toast.success("Room deleted", { description: room.name });
+      toast.success(t("pal.r.roomDeleted"), { description: room.name });
       setConfirmingRoom(false);
     } catch (error) {
-      toast.error(friendlyDataError(error, { linked: LINKED_ROOM }));
+      toast.error(tk(friendlyDataError(error, { linked: t("pal.r.linkedRoom") })) ?? "");
     }
   }
 
@@ -68,10 +66,10 @@ export function RoomCard({
     if (!stopToDelete) return;
     try {
       await removeStop.mutateAsync(stopToDelete.id);
-      toast.success("Stop deleted", { description: stopToDelete.name });
+      toast.success(t("pal.r.stopDeleted"), { description: stopToDelete.name });
       setStopToDelete(null);
     } catch (error) {
-      toast.error(friendlyDataError(error, { linked: LINKED_STOP }));
+      toast.error(tk(friendlyDataError(error, { linked: t("pal.r.linkedStop") })) ?? "");
     }
   }
 
@@ -79,10 +77,10 @@ export function RoomCard({
     if (!memoryToDelete) return;
     try {
       await removeMemory.mutateAsync(memoryToDelete.id);
-      toast.success("Memory deleted", { description: memoryToDelete.title });
+      toast.success(t("pal.r.memDeleted"), { description: memoryToDelete.title });
       setMemoryToDelete(null);
     } catch (error) {
-      toast.error(friendlyDataError(error));
+      toast.error(tk(friendlyDataError(error)) ?? "");
     }
   }
 
@@ -95,15 +93,17 @@ export function RoomCard({
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-lg font-extrabold text-foreground">{room.name}</h3>
           <div className="mt-1 flex flex-wrap items-center gap-2">
-            <Badge variant="soft">{roomTypeLabel(room.roomType)}</Badge>
+            <Badge variant="soft">
+              {tt(`room.${room.roomType}`, roomTypeLabel(room.roomType))}
+            </Badge>
             <span className="text-xs text-muted-foreground">
-              {room.locations.length ? pluralize(room.locations.length, "stop") : "No stops yet"}
+              {room.locations.length ? tp("unit.stop", room.locations.length) : t("pal.r.noStops")}
             </span>
           </div>
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger
-            aria-label={`Options for ${room.name}`}
+            aria-label={t("pal.options", { name: room.name })}
             className="grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
           >
             <MoreHorizontal className="size-5" aria-hidden="true" />
@@ -113,13 +113,13 @@ export function RoomCard({
               className="cursor-pointer gap-2 font-semibold"
               onSelect={() => onEditRoom(room)}
             >
-              <Pencil className="size-4" aria-hidden="true" /> Edit room
+              <Pencil className="size-4" aria-hidden="true" /> {t("pal.r.editRoom")}
             </DropdownMenuItem>
             <DropdownMenuItem
               className="cursor-pointer gap-2 font-semibold text-destructive focus:text-destructive"
               onSelect={() => setConfirmingRoom(true)}
             >
-              <Trash2 className="size-4" aria-hidden="true" /> Delete room
+              <Trash2 className="size-4" aria-hidden="true" /> {t("pal.r.deleteRoom")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -145,7 +145,7 @@ export function RoomCard({
                   <button
                     type="button"
                     onClick={() => onEditStop(room, stop)}
-                    aria-label={`Edit ${stop.name}`}
+                    aria-label={t("pal.r.editAria", { name: stop.name })}
                     className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
                   >
                     <Pencil className="size-4" aria-hidden="true" />
@@ -153,7 +153,7 @@ export function RoomCard({
                   <button
                     type="button"
                     onClick={() => setStopToDelete(stop)}
-                    aria-label={`Delete ${stop.name}`}
+                    aria-label={t("pal.r.deleteAria", { name: stop.name })}
                     className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-card hover:text-destructive"
                   >
                     <Trash2 className="size-4" aria-hidden="true" />
@@ -179,7 +179,7 @@ export function RoomCard({
                         ) : null}
                         {memory.recallPrompt ? (
                           <Badge variant="soft" className="mt-1.5">
-                            Practice question
+                            {t("pal.r.practiceQ")}
                           </Badge>
                         ) : null}
                       </div>
@@ -187,7 +187,7 @@ export function RoomCard({
                         <button
                           type="button"
                           onClick={() => onEditMemory(room, stop, memory)}
-                          aria-label={`Edit memory ${memory.title}`}
+                          aria-label={t("pal.r.editMemAria", { title: memory.title })}
                           className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-[color,background-color,transform] duration-150 hover:bg-surface-2 hover:text-foreground active:scale-95"
                         >
                           <Pencil className="size-4" aria-hidden="true" />
@@ -195,7 +195,7 @@ export function RoomCard({
                         <button
                           type="button"
                           onClick={() => setMemoryToDelete(memory)}
-                          aria-label={`Delete memory ${memory.title}`}
+                          aria-label={t("pal.r.deleteMemAria", { title: memory.title })}
                           className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-[color,background-color,transform] duration-150 hover:bg-surface-2 hover:text-destructive active:scale-95"
                         >
                           <Trash2 className="size-4" aria-hidden="true" />
@@ -211,45 +211,50 @@ export function RoomCard({
                 className="mt-2 ml-9 inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[13px] font-bold text-primary transition-[background-color,transform] duration-150 hover:bg-card active:scale-95"
               >
                 <Plus className="size-4" aria-hidden="true" />
-                {stop.memories.length ? "Add another memory" : "Place a memory"}
+                {stop.memories.length ? t("pal.r.addAnother") : t("pal.r.place")}
               </button>
             </li>
           ))}
         </ol>
       ) : (
         <p className="rounded-xl border-2 border-dashed border-border px-3 py-4 text-center text-sm text-muted-foreground">
-          Add the first stop of your route in this room.
+          {t("pal.r.firstStop")}
         </p>
       )}
 
-      <Button variant="soft" size="sm" className="mt-auto self-start" onClick={() => onAddStop(room)}>
-        <Plus aria-hidden="true" /> Add stop
+      <Button
+        variant="soft"
+        size="sm"
+        className="mt-auto self-start"
+        onClick={() => onAddStop(room)}
+      >
+        <Plus aria-hidden="true" /> {t("pal.r.addStop")}
       </Button>
 
       <ConfirmDeleteDialog
         open={confirmingRoom}
         onOpenChange={setConfirmingRoom}
-        title={`Delete “${room.name}”?`}
-        description="This removes the room with all its stops. It can't be undone."
-        confirmLabel="Delete room"
+        title={t("pal.deleteTitle", { name: room.name })}
+        description={t("pal.r.deleteRoomText")}
+        confirmLabel={t("pal.r.deleteRoom")}
         pending={removeRoom.isPending}
         onConfirm={() => void handleDeleteRoom()}
       />
       <ConfirmDeleteDialog
         open={stopToDelete !== null}
         onOpenChange={(open) => !open && setStopToDelete(null)}
-        title={`Delete “${stopToDelete?.name ?? ""}”?`}
-        description="The stop is removed from this room's route. It can't be undone."
-        confirmLabel="Delete stop"
+        title={t("pal.deleteTitle", { name: stopToDelete?.name ?? "" })}
+        description={t("pal.r.deleteStopText")}
+        confirmLabel={t("pal.r.deleteStopBtn")}
         pending={removeStop.isPending}
         onConfirm={() => void handleDeleteStop()}
       />
       <ConfirmDeleteDialog
         open={memoryToDelete !== null}
         onOpenChange={(open) => !open && setMemoryToDelete(null)}
-        title={`Delete “${memoryToDelete?.title ?? ""}”?`}
-        description="The memory is removed from this stop for good. It can't be undone."
-        confirmLabel="Delete memory"
+        title={t("pal.deleteTitle", { name: memoryToDelete?.title ?? "" })}
+        description={t("pal.r.deleteMemText")}
+        confirmLabel={t("pal.r.deleteMemBtn")}
         pending={removeMemory.isPending}
         onConfirm={() => void handleDeleteMemory()}
       />

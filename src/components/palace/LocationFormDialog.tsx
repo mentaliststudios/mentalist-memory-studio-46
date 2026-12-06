@@ -14,6 +14,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useI18n } from "@/lib/i18n/preferences";
 import { friendlyDataError } from "@/lib/data/errors";
 import {
   nextSortOrder,
@@ -45,12 +46,8 @@ const textareaClass =
   "min-h-20 w-full resize-y rounded-xl border-2 border-border bg-card px-4 py-3 text-base text-foreground transition-colors placeholder:text-muted-foreground/70 hover:border-border-strong focus-visible:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15 aria-[invalid=true]:border-destructive";
 
 /** Add a stop (landmark) to a room, or edit one. Stops are numbered in walking order. */
-export function LocationFormDialog({
-  userId,
-  palaceId,
-  state,
-  onClose,
-}: LocationFormDialogProps) {
+export function LocationFormDialog({ userId, palaceId, state, onClose }: LocationFormDialogProps) {
+  const { t, tk } = useI18n();
   const create = useCreateLocation(userId, palaceId);
   const update = useUpdateLocation(userId, palaceId);
   const [formError, setFormError] = useState<string | null>(null);
@@ -85,18 +82,18 @@ export function LocationFormDialog({
     try {
       if (state.mode === "edit") {
         await update.mutateAsync({ id: state.location.id, ...values });
-        toast.success("Stop updated");
+        toast.success(t("pal.sf.updated"));
       } else {
         await create.mutateAsync({
           ...values,
           roomId: state.room.id,
           sortOrder: nextSortOrder(state.room.locations),
         });
-        toast.success("Stop added", { description: values.name });
+        toast.success(t("pal.sf.added"), { description: values.name });
       }
       onClose();
     } catch (error) {
-      setFormError(friendlyDataError(error));
+      setFormError(tk(friendlyDataError(error)) ?? null);
     }
   });
 
@@ -105,18 +102,18 @@ export function LocationFormDialog({
       <DialogContent className="rounded-2xl sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-xl font-extrabold">
-            {isEdit ? "Edit stop" : "Add a stop"}
+            {isEdit ? t("pal.sf.edit") : t("pal.sf.add")}
           </DialogTitle>
           <DialogDescription>
-            {state ? `In ${state.room.name}. ` : ""}
-            Pick something you can picture clearly: a door, a lamp, the bed.
+            {state ? `${t("pal.sf.in", { room: state.room.name })} ` : ""}
+            {t("pal.sf.text")}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit} noValidate className="space-y-5">
           {formError ? <FormAlert tone="error">{formError}</FormAlert> : null}
           <AuthField
-            label="Name"
-            placeholder="Bedside lamp"
+            label={t("common.name")}
+            placeholder={t("pal.sf.namePh")}
             maxLength={LOCATION_NAME_MAX_LENGTH + 10}
             autoComplete="off"
             error={errors.name?.message}
@@ -124,28 +121,29 @@ export function LocationFormDialog({
           />
           <div className="space-y-2">
             <label htmlFor={descriptionId} className="text-sm font-bold text-foreground">
-              Notes <span className="font-medium text-muted-foreground">(optional)</span>
+              {t("common.notes")}{" "}
+              <span className="font-medium text-muted-foreground">{t("common.optional")}</span>
             </label>
             <textarea
               id={descriptionId}
               className={textareaClass}
-              placeholder="Left of the bed, next to the window"
+              placeholder={t("pal.sf.notesPh")}
               maxLength={LOCATION_DESCRIPTION_MAX_LENGTH + 20}
               aria-invalid={errors.description ? true : undefined}
               {...register("description")}
             />
             {errors.description ? (
               <p className="text-[13px] font-semibold text-destructive">
-                {errors.description.message}
+                {tk(errors.description.message)}
               </p>
             ) : null}
           </div>
           <DialogFooter className="gap-2 sm:gap-2">
             <Button type="button" variant="ghost" onClick={onClose} disabled={pending}>
-              Cancel
+              {t("common.cancel")}
             </Button>
             <Button type="submit" disabled={pending}>
-              {pending ? "Saving…" : isEdit ? "Save changes" : "Add stop"}
+              {pending ? t("common.saving") : isEdit ? t("common.saveChanges") : t("pal.r.addStop")}
             </Button>
           </DialogFooter>
         </form>

@@ -86,6 +86,13 @@ const KNOWN: Record<string, MessageKey> = {
   "Use at most 72 characters.": "err.passwordLong",
   "Include at least one letter.": "err.passwordLetter",
   "Include at least one number.": "err.passwordNumber",
+  "Give your palace a name.": "err.palaceName",
+  "Give the room a name.": "err.roomName",
+  "Choose a room type.": "err.roomType",
+  "Give the stop a name.": "err.stopName",
+  "Give the memory a short title.": "err.memoryTitle",
+  "Add the answer to your question.": "err.addAnswer",
+  "Add the question this answers.": "err.addQuestion",
   "Fill this in so you can find it later.": "err.fillThis",
   "Add what you want to recall.": "err.addRecall",
   "Keep it under 300 characters.": "err.under300",
@@ -100,5 +107,7 @@ const KNOWN: Record<string, MessageKey> = {
 export function translateKnown(locale: Locale, english: string | undefined): string | undefined {
   if (!english) return english;
   const key = KNOWN[english];
-  return key ? translate(locale, key) : english;
+  if (key) return translate(locale, key);
+  const under = /^Keep it under (\d+) characters\.$/.exec(english);
+  return under ? translate(locale, "err.keepUnder", { max: under[1] ?? "" }) : english;
 }
