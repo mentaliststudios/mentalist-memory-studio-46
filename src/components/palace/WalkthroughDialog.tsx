@@ -10,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useI18n } from "@/lib/i18n/preferences";
 import type { StudyStep } from "@/lib/palace/study";
 
 interface WalkthroughDialogProps {
@@ -20,14 +21,14 @@ interface WalkthroughDialogProps {
 }
 
 function Walkthrough({ steps, onClose }: { steps: StudyStep[]; onClose: () => void }) {
+  const { t } = useI18n();
   const [index, setIndex] = useState(0);
   const step = steps[index];
   if (!step) return null;
   const isFirst = index === 0;
   const isLast = index === steps.length - 1;
 
-  const go = (delta: number) =>
-    setIndex((i) => Math.min(steps.length - 1, Math.max(0, i + delta)));
+  const go = (delta: number) => setIndex((i) => Math.min(steps.length - 1, Math.max(0, i + delta)));
 
   function onKeyDown(event: KeyboardEvent) {
     if (event.key === "ArrowRight") go(1);
@@ -39,7 +40,7 @@ function Walkthrough({ steps, onClose }: { steps: StudyStep[]; onClose: () => vo
       <StudyProgress
         current={index + 1}
         total={steps.length}
-        label={`Stop ${index + 1} of ${steps.length}`}
+        label={t("pal.w.stop", { n: index + 1, total: steps.length })}
       />
       <div aria-live="polite" className="space-y-4">
         <div>
@@ -63,13 +64,13 @@ function Walkthrough({ steps, onClose }: { steps: StudyStep[]; onClose: () => vo
               </p>
               {memory.visualAssociation ? (
                 <p className="text-[15px] leading-relaxed text-foreground [overflow-wrap:anywhere]">
-                  <span className="font-bold text-primary">Picture: </span>
+                  <span className="font-bold text-primary">{t("pal.w.picture")} </span>
                   {memory.visualAssociation}
                 </p>
               ) : null}
               {memory.mnemonic ? (
                 <p className="text-[15px] leading-relaxed text-foreground [overflow-wrap:anywhere]">
-                  <span className="font-bold text-primary">Trick: </span>
+                  <span className="font-bold text-primary">{t("pal.w.trick")} </span>
                   {memory.mnemonic}
                 </p>
               ) : null}
@@ -84,13 +85,13 @@ function Walkthrough({ steps, onClose }: { steps: StudyStep[]; onClose: () => vo
       </div>
       <div className="flex items-center justify-between gap-2">
         <Button variant="ghost" onClick={() => go(-1)} disabled={isFirst}>
-          <ArrowLeft aria-hidden="true" /> Back
+          <ArrowLeft aria-hidden="true" /> {t("pal.w.back")}
         </Button>
         {isLast ? (
-          <Button onClick={onClose}>Finish walk</Button>
+          <Button onClick={onClose}>{t("pal.w.finish")}</Button>
         ) : (
           <Button onClick={() => go(1)}>
-            Next stop <ArrowRight aria-hidden="true" />
+            {t("pal.w.next")} <ArrowRight aria-hidden="true" />
           </Button>
         )}
       </div>
@@ -100,14 +101,13 @@ function Walkthrough({ steps, onClose }: { steps: StudyStep[]; onClose: () => vo
 
 /** Memorize mode: step through the stops in order and look at what is placed at each. */
 export function WalkthroughDialog({ open, steps, palaceName, onClose }: WalkthroughDialogProps) {
+  const { t } = useI18n();
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
       <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle className="text-xl font-extrabold">Walk through</DialogTitle>
-          <DialogDescription>
-            Walk {palaceName} in order. Picture each memory at its stop.
-          </DialogDescription>
+          <DialogTitle className="text-xl font-extrabold">{t("pal.d.walk")}</DialogTitle>
+          <DialogDescription>{t("pal.w.desc", { name: palaceName })}</DialogDescription>
         </DialogHeader>
         {open ? <Walkthrough steps={steps} onClose={onClose} /> : null}
       </DialogContent>

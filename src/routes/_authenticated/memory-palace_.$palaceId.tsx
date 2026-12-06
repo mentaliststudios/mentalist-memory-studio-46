@@ -8,7 +8,10 @@ import { EmptyState } from "@/components/common/EmptyState";
 import { PageHeader } from "@/components/common/PageHeader";
 import { PageError, PageLoading } from "@/components/common/PageStatus";
 import { SectionHeader } from "@/components/common/SectionHeader";
-import { LocationFormDialog, type LocationDialogState } from "@/components/palace/LocationFormDialog";
+import {
+  LocationFormDialog,
+  type LocationDialogState,
+} from "@/components/palace/LocationFormDialog";
 import { MemoryFormDialog, type MemoryDialogState } from "@/components/palace/MemoryFormDialog";
 import { RecallDialog } from "@/components/palace/RecallDialog";
 import { RoomCard } from "@/components/palace/RoomCard";
@@ -24,7 +27,7 @@ import {
   useCreateStarterRoom,
   type PalaceDetail,
 } from "@/lib/data/rooms";
-import { pluralize } from "@/lib/data/stats";
+import { useI18n } from "@/lib/i18n/preferences";
 import { buildRecallDeck, buildWalkthrough } from "@/lib/palace/study";
 
 // "memory-palace_" opts out of nesting: this page renders on its own, not inside the palace list.
@@ -40,16 +43,18 @@ export const Route = createFileRoute("/_authenticated/memory-palace_/$palaceId")
 });
 
 function BackLink() {
+  const { t } = useI18n();
   return (
     <Button asChild variant="ghost" size="sm" className="-ml-2 mb-2 w-fit">
       <Link to="/memory-palace">
-        <ArrowLeft aria-hidden="true" /> All palaces
+        <ArrowLeft aria-hidden="true" /> {t("pal.d.all")}
       </Link>
     </Button>
   );
 }
 
 function PalaceDetailPage() {
+  const { t } = useI18n();
   const { palaceId } = Route.useParams();
   const user = useSessionUser();
   const { data: palace } = useSuspenseQuery(palaceDetailQuery(user.id, palaceId));
@@ -61,11 +66,11 @@ function PalaceDetailPage() {
         <EmptyState
           icon={Castle}
           accent="blush"
-          title="Palace not found"
-          description="It may have been deleted, or it isn't part of your account."
+          title={t("pal.d.notFound")}
+          description={t("pal.d.notFoundText")}
           action={
             <Button asChild>
-              <Link to="/memory-palace">Back to your palaces</Link>
+              <Link to="/memory-palace">{t("pal.d.backTo")}</Link>
             </Button>
           }
         />
@@ -77,6 +82,7 @@ function PalaceDetailPage() {
 }
 
 function PalaceDetailContent({ userId, palace }: { userId: string; palace: PalaceDetail }) {
+  const { t, tp, tt, tk } = useI18n();
   const [roomDialog, setRoomDialog] = useState<RoomDialogState | null>(null);
   const [locationDialog, setLocationDialog] = useState<LocationDialogState | null>(null);
   const [memoryDialog, setMemoryDialog] = useState<MemoryDialogState | null>(null);
@@ -85,8 +91,7 @@ function PalaceDetailContent({ userId, palace }: { userId: string; palace: Palac
 
   const stopCount = palace.rooms.reduce((total, room) => total + room.locations.length, 0);
   const memoryCount = palace.rooms.reduce(
-    (total, room) =>
-      total + room.locations.reduce((sum, stop) => sum + stop.memories.length, 0),
+    (total, room) => total + room.locations.reduce((sum, stop) => sum + stop.memories.length, 0),
     0,
   );
   const walkthrough = buildWalkthrough(palace);
@@ -96,15 +101,17 @@ function PalaceDetailContent({ userId, palace }: { userId: string; palace: Palac
   async function handleStarter() {
     if (!starter) return;
     try {
+      // The starter names are saved as the person's own data, so they are saved in their language.
+      const roomName = tt(`room.${starter.roomType}`, starter.roomName);
       await starterRoom.mutateAsync({
-        name: starter.roomName,
+        name: roomName,
         roomType: starter.roomType,
-        stops: starter.stops,
+        stops: tt(`env.${palace.templateKey}.stops`, starter.stops.join("|")).split("|"),
         sortOrder: nextSortOrder(palace.rooms),
       });
-      toast.success("Room added with suggested stops", { description: starter.roomName });
+      toast.success(t("pal.d.starterAdded"), { description: roomName });
     } catch (error) {
-      toast.error(friendlyDataError(error));
+      toast.error(tk(friendlyDataError(error)) ?? "");
     }
   }
 
@@ -113,27 +120,24 @@ function PalaceDetailContent({ userId, palace }: { userId: string; palace: Palac
       <div>
         <BackLink />
         <PageHeader
-          eyebrow="Memory Palace"
+          eyebrow={t("pal.title")}
           title={palace.name}
           icon={Castle}
-          description={
-            palace.description ??
-            "Add rooms and walk through them in order. Each stop is a place to leave a memory."
-          }
+          description={palace.description ?? t("pal.d.defaultDesc")}
           actions={
             <div className="flex flex-wrap gap-2">
               {memoryCount ? (
                 <>
                   <Button size="lg" variant="outline" onClick={() => setStudyMode("walk")}>
-                    <Footprints aria-hidden="true" /> Walk through
+                    <Footprints aria-hidden="true" /> {t("pal.d.walk")}
                   </Button>
                   <Button size="lg" variant="outline" onClick={() => setStudyMode("recall")}>
-                    <Brain aria-hidden="true" /> Test recall
+                    <Brain aria-hidden="true" /> {t("pal.d.recall")}
                   </Button>
                 </>
               ) : null}
               <Button size="lg" onClick={() => setRoomDialog({ mode: "create" })}>
-                <Plus aria-hidden="true" /> Add room
+                <Plus aria-hidden="true" /> {t("pal.d.addRoom")}
               </Button>
             </div>
           }
@@ -143,10 +147,10 @@ function PalaceDetailContent({ userId, palace }: { userId: string; palace: Palac
       <section aria-labelledby="rooms">
         <SectionHeader
           id="rooms"
-          title="Rooms and stops"
+          title={t("pal.d.rooms")}
           description={
             palace.rooms.length
-              ? `${pluralize(palace.rooms.length, "room")} · ${pluralize(stopCount, "stop")} · ${pluralize(memoryCount, "memory", "memories")}`
+              ? `${tp("unit.room", palace.rooms.length)} · ${tp("unit.stop", stopCount)} · ${tp("unit.memory", memoryCount)}`
               : undefined
           }
         />
@@ -176,31 +180,33 @@ function PalaceDetailContent({ userId, palace }: { userId: string; palace: Palac
             </ul>
             <p className="mt-4 flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2.5 text-[13px] text-muted-foreground">
               <Info className="size-4 shrink-0 text-primary" aria-hidden="true" />
-              Place memories at your stops, then walk through them and test your recall.
+              {t("pal.d.hint")}
             </p>
           </>
         ) : (
           <EmptyState
             icon={DoorOpen}
-            title="No rooms yet"
+            title={t("pal.d.noRooms")}
             description={
               starter
-                ? `Start with a ${starter.roomName.toLowerCase()} and a ready-made route of stops, then change anything you like.`
-                : "Add your first room, then give it stops to walk through in order."
+                ? t("pal.d.starterText", {
+                    room: tt(`room.${starter.roomType}`, starter.roomName).toLowerCase(),
+                  })
+                : t("pal.d.noRoomsText")
             }
             action={
               <div className="flex flex-wrap justify-center gap-3">
                 {starter ? (
                   <Button onClick={() => void handleStarter()} disabled={starterRoom.isPending}>
                     <Sparkles aria-hidden="true" />
-                    {starterRoom.isPending ? "Adding…" : "Use suggested stops"}
+                    {starterRoom.isPending ? t("pal.d.adding") : t("pal.d.useStarter")}
                   </Button>
                 ) : null}
                 <Button
                   variant={starter ? "outline" : "default"}
                   onClick={() => setRoomDialog({ mode: "create" })}
                 >
-                  <Plus aria-hidden="true" /> Add a room
+                  <Plus aria-hidden="true" /> {t("pal.d.addARoom")}
                 </Button>
               </div>
             }
@@ -231,7 +237,7 @@ function PalaceDetailContent({ userId, palace }: { userId: string; palace: Palac
         open={studyMode === "recall"}
         userId={userId}
         deck={recallDeck}
-        description={`Walk ${palace.name} from memory. Try to answer before the answer appears.`}
+        description={t("pal.d.recallDesc", { name: palace.name })}
         onClose={() => setStudyMode(null)}
       />
       <MemoryFormDialog

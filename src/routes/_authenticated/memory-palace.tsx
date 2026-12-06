@@ -18,6 +18,8 @@ import { useSessionUser } from "@/lib/auth/use-session-user";
 import { palacesQuery } from "@/lib/data/palaces";
 import { myProfileQuery } from "@/lib/data/profile";
 import { accentStyles, type Accent } from "@/lib/accents";
+import type { MessageKey } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/memory-palace")({
@@ -46,28 +48,30 @@ export const Route = createFileRoute("/_authenticated/memory-palace")({
   component: MemoryPalacePage,
 });
 
-const steps: { title: string; description: string; icon: typeof MapPin; accent: Accent }[] = [
-  {
-    title: "Choose a place",
-    description: "Somewhere you can picture with your eyes closed — your home is perfect.",
-    icon: MapPin,
-    accent: "brand",
-  },
-  {
-    title: "Walk a route",
-    description: "Pick stops in a fixed order: the door, the lamp, the bed, the window…",
-    icon: Footprints,
-    accent: "mint",
-  },
-  {
-    title: "Place vivid images",
-    description: "Leave a strange, funny image at each stop. Walk back to recall.",
-    icon: Sparkles,
-    accent: "sun",
-  },
-];
+const steps: { title: MessageKey; description: MessageKey; icon: typeof MapPin; accent: Accent }[] =
+  [
+    {
+      title: "pal.step1.title",
+      description: "pal.step1.text",
+      icon: MapPin,
+      accent: "brand",
+    },
+    {
+      title: "pal.step2.title",
+      description: "pal.step2.text",
+      icon: Footprints,
+      accent: "mint",
+    },
+    {
+      title: "pal.step3.title",
+      description: "pal.step3.text",
+      icon: Sparkles,
+      accent: "sun",
+    },
+  ];
 
 function MemoryPalacePage() {
+  const { t, tt } = useI18n();
   const user = useSessionUser();
   const { data: palaces } = useSuspenseQuery(palacesQuery(user.id));
   const { data: profile } = useSuspenseQuery(myProfileQuery(user.id));
@@ -78,13 +82,13 @@ function MemoryPalacePage() {
   return (
     <div className="space-y-10 md:space-y-12">
       <PageHeader
-        eyebrow="Method of Loci"
-        title="Memory Palace"
+        eyebrow={t("pal.eyebrow")}
+        title={t("pal.title")}
         icon={Castle}
-        description="Your mind remembers places remarkably well. Turn familiar spaces into storage for anything you want to keep."
+        description={t("pal.desc")}
         actions={
           <Button size="lg" onClick={openCreate}>
-            <Plus aria-hidden="true" /> Create palace
+            <Plus aria-hidden="true" /> {t("pal.create")}
           </Button>
         }
       />
@@ -96,12 +100,10 @@ function MemoryPalacePage() {
             <div className="pointer-events-none absolute inset-0 bg-dots opacity-50" />
             <div className="relative">
               <h2 id="how-it-works" className="text-xl font-extrabold text-foreground md:text-2xl">
-                How it works
+                {t("pal.how")}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                The Method of Loci has been used since ancient Greece, when orators memorized entire
-                speeches by walking through imaginary buildings. Today memory champions still rely
-                on it.
+                {t("pal.howText")}
               </p>
             </div>
           </div>
@@ -121,8 +123,10 @@ function MemoryPalacePage() {
                     0{index + 1}
                   </span>
                 </div>
-                <h3 className="font-extrabold text-foreground">{step.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+                <h3 className="font-extrabold text-foreground">{t(step.title)}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {t(step.description)}
+                </p>
               </li>
             ))}
           </ol>
@@ -133,8 +137,8 @@ function MemoryPalacePage() {
       <section aria-labelledby="your-palaces">
         <SectionHeader
           id="your-palaces"
-          title="Your palaces"
-          description={palaces.length ? `${palaces.length} saved to your account` : undefined}
+          title={t("pal.yours")}
+          description={palaces.length ? t("pal.saved", { count: palaces.length }) : undefined}
         />
         {palaces.length ? (
           <>
@@ -152,17 +156,17 @@ function MemoryPalacePage() {
             </ul>
             <p className="mt-4 flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2.5 text-[13px] text-muted-foreground">
               <Info className="size-4 shrink-0 text-primary" aria-hidden="true" />
-              Open a palace to add its rooms and stops.
+              {t("pal.openHint")}
             </p>
           </>
         ) : (
           <EmptyState
             icon={Castle}
-            title="No palaces yet"
-            description="Pick a place you know by heart, plan a route, and your first palace will live here."
+            title={t("pal.none")}
+            description={t("pal.noneText")}
             action={
               <Button onClick={openCreate}>
-                <Plus aria-hidden="true" /> Create your first palace
+                <Plus aria-hidden="true" /> {t("pal.createFirst")}
               </Button>
             }
           />
@@ -171,11 +175,7 @@ function MemoryPalacePage() {
 
       {/* Environments */}
       <section aria-labelledby="environments">
-        <SectionHeader
-          id="environments"
-          title="Start from a familiar place"
-          description="Preview rooms that make great first palaces."
-        />
+        <SectionHeader id="environments" title={t("pal.start")} description={t("pal.startText")} />
         <ul className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
           {palaceEnvironments.map((env, index) => (
             <li key={env.id} className={cn(index < 2 ? "lg:col-span-3" : "lg:col-span-2")}>
@@ -191,21 +191,27 @@ function MemoryPalacePage() {
                 </IllustrationContainer>
                 <div className="flex flex-1 flex-col p-3 pt-4">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-lg font-extrabold text-foreground">{env.name}</h3>
-                    <Badge variant="outline">Suggested stops</Badge>
+                    <h3 className="text-lg font-extrabold text-foreground">
+                      {tt(`env.${env.id}.name`, env.name)}
+                    </h3>
+                    <Badge variant="outline">{t("pal.suggested")}</Badge>
                   </div>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    {env.greatFor}
+                    {tt(`env.${env.id}.greatFor`, env.greatFor)}
                   </p>
                   <Button
                     variant="soft"
                     size="sm"
                     className="mt-3 self-start"
                     onClick={() =>
-                      setDialog({ mode: "create", name: env.name, templateKey: env.id })
+                      setDialog({
+                        mode: "create",
+                        name: tt(`env.${env.id}.name`, env.name),
+                        templateKey: env.id,
+                      })
                     }
                   >
-                    <Plus aria-hidden="true" /> Use this place
+                    <Plus aria-hidden="true" /> {t("pal.usePlace")}
                   </Button>
                 </div>
               </article>
@@ -219,19 +225,17 @@ function MemoryPalacePage() {
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 id="more-templates" className="text-lg font-extrabold text-foreground">
-              More templates on the way
+              {t("pal.more")}
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Any place you know well can become a palace.
-            </p>
+            <p className="mt-1 text-sm text-muted-foreground">{t("pal.moreText")}</p>
           </div>
           <ul className="flex flex-wrap gap-2">
-            {futurePalaceTemplates.map((name) => (
+            {futurePalaceTemplates.map((name, i) => (
               <li
                 key={name}
                 className="rounded-xl border-2 border-dashed border-border-strong bg-card px-3 py-1.5 text-sm font-semibold text-muted-foreground"
               >
-                {name}
+                {tt(`future.${i}`, name)}
               </li>
             ))}
           </ul>

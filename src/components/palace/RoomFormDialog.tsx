@@ -15,6 +15,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { ROOM_TYPES } from "@/config/rooms";
+import { useI18n } from "@/lib/i18n/preferences";
 import { friendlyDataError } from "@/lib/data/errors";
 import { useCreateRoom, useUpdateRoom, type PalaceRoom } from "@/lib/data/rooms";
 import {
@@ -46,6 +47,7 @@ export function RoomFormDialog({
   state,
   onClose,
 }: RoomFormDialogProps) {
+  const { t, tt, tk } = useI18n();
   const create = useCreateRoom(userId, palaceId);
   const update = useUpdateRoom(userId, palaceId);
   const [formError, setFormError] = useState<string | null>(null);
@@ -80,14 +82,14 @@ export function RoomFormDialog({
     try {
       if (state.mode === "edit") {
         await update.mutateAsync({ id: state.room.id, ...values });
-        toast.success("Room updated");
+        toast.success(t("pal.rf.updated"));
       } else {
         await create.mutateAsync({ ...values, sortOrder: nextSortOrder });
-        toast.success("Room added", { description: values.name });
+        toast.success(t("pal.rf.added"), { description: values.name });
       }
       onClose();
     } catch (error) {
-      setFormError(friendlyDataError(error));
+      setFormError(tk(friendlyDataError(error)) ?? null);
     }
   });
 
@@ -96,19 +98,17 @@ export function RoomFormDialog({
       <DialogContent className="rounded-2xl sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-xl font-extrabold">
-            {isEdit ? "Edit room" : "Add a room"}
+            {isEdit ? t("pal.rf.edit") : t("pal.d.addARoom")}
           </DialogTitle>
           <DialogDescription>
-            {isEdit
-              ? "Change the name or type. Its stops stay as they are."
-              : "Rooms follow the order you walk through your palace."}
+            {isEdit ? t("pal.rf.editText") : t("pal.rf.addText")}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit} noValidate className="space-y-5">
           {formError ? <FormAlert tone="error">{formError}</FormAlert> : null}
           <AuthField
-            label="Name"
-            placeholder="Master bedroom"
+            label={t("common.name")}
+            placeholder={t("pal.rf.namePh")}
             maxLength={ROOM_NAME_MAX_LENGTH + 10}
             autoComplete="off"
             error={errors.name?.message}
@@ -116,7 +116,7 @@ export function RoomFormDialog({
           />
           <div className="space-y-2">
             <label htmlFor={typeId} className="text-sm font-bold text-foreground">
-              Type
+              {t("pal.rf.type")}
             </label>
             <select
               id={typeId}
@@ -126,22 +126,22 @@ export function RoomFormDialog({
             >
               {ROOM_TYPES.map((type) => (
                 <option key={type.id} value={type.id}>
-                  {type.label}
+                  {tt(`room.${type.id}`, type.label)}
                 </option>
               ))}
             </select>
             {errors.roomType ? (
               <p className="text-[13px] font-semibold text-destructive">
-                {errors.roomType.message}
+                {tk(errors.roomType.message)}
               </p>
             ) : null}
           </div>
           <DialogFooter className="gap-2 sm:gap-2">
             <Button type="button" variant="ghost" onClick={onClose} disabled={pending}>
-              Cancel
+              {t("common.cancel")}
             </Button>
             <Button type="submit" disabled={pending}>
-              {pending ? "Saving…" : isEdit ? "Save changes" : "Add room"}
+              {pending ? t("common.saving") : isEdit ? t("common.saveChanges") : t("pal.d.addRoom")}
             </Button>
           </DialogFooter>
         </form>

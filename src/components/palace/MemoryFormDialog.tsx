@@ -14,6 +14,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useI18n } from "@/lib/i18n/preferences";
 import { friendlyDataError } from "@/lib/data/errors";
 import { useCreateMemory, useUpdateMemory, type StopMemory } from "@/lib/data/memories";
 import type { PalaceLocation, PalaceRoom } from "@/lib/data/rooms";
@@ -57,6 +58,7 @@ interface TextAreaFieldProps extends Omit<ComponentProps<"textarea">, "id"> {
 }
 
 function TextAreaField({ label, hint, error, ...props }: TextAreaFieldProps) {
+  const { tk } = useI18n();
   const id = useId();
   const describedBy = [error ? `${id}-error` : null, hint ? `${id}-hint` : null]
     .filter(Boolean)
@@ -80,7 +82,7 @@ function TextAreaField({ label, hint, error, ...props }: TextAreaFieldProps) {
       ) : null}
       {error ? (
         <p id={`${id}-error`} className="text-[13px] font-semibold text-destructive">
-          {error}
+          {tk(error)}
         </p>
       ) : null}
     </div>
@@ -89,6 +91,7 @@ function TextAreaField({ label, hint, error, ...props }: TextAreaFieldProps) {
 
 /** Place a memory at a stop, or edit one. Everything except the title is optional. */
 export function MemoryFormDialog({ userId, palaceId, state, onClose }: MemoryFormDialogProps) {
+  const { t, tk } = useI18n();
   const create = useCreateMemory(userId, palaceId);
   const update = useUpdateMemory(userId, palaceId);
   const [formError, setFormError] = useState<string | null>(null);
@@ -130,14 +133,14 @@ export function MemoryFormDialog({ userId, palaceId, state, onClose }: MemoryFor
     try {
       if (state.mode === "edit") {
         await update.mutateAsync({ id: state.memory.id, ...values });
-        toast.success("Memory updated");
+        toast.success(t("pal.mf.updated"));
       } else {
         await create.mutateAsync({ ...values, locationId: state.location.id });
-        toast.success("Memory placed", { description: values.title });
+        toast.success(t("pal.mf.placed"), { description: values.title });
       }
       onClose();
     } catch (error) {
-      setFormError(friendlyDataError(error));
+      setFormError(tk(friendlyDataError(error)) ?? null);
     }
   });
 
@@ -146,60 +149,62 @@ export function MemoryFormDialog({ userId, palaceId, state, onClose }: MemoryFor
       <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-xl font-extrabold">
-            {isEdit ? "Edit memory" : "Place a memory"}
+            {isEdit ? t("pal.mf.edit") : t("pal.r.place")}
           </DialogTitle>
           <DialogDescription>
-            {state ? `At “${state.location.name}” in ${state.room.name}. ` : ""}
-            Picture it vividly at this spot. Only the title is required.
+            {state
+              ? `${t("pal.mf.at", { stop: state.location.name, room: state.room.name })} `
+              : ""}
+            {t("pal.mf.text")}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit} noValidate className="space-y-5">
           {formError ? <FormAlert tone="error">{formError}</FormAlert> : null}
           <AuthField
-            label="What do you want to remember?"
-            placeholder="Capital of Australia: Canberra"
+            label={t("pal.mf.what")}
+            placeholder={t("pal.mf.whatPh")}
             maxLength={MEMORY_TITLE_MAX_LENGTH + 10}
             autoComplete="off"
             error={errors.title?.message}
             {...register("title")}
           />
           <TextAreaField
-            label="The image in your mind"
-            hint="Make it vivid, odd, or funny. That is what makes it stick."
-            placeholder="A kangaroo in a can-can dance on the lamp"
+            label={t("pal.mf.image")}
+            hint={t("pal.mf.imageHint")}
+            placeholder={t("pal.mf.imagePh")}
             maxLength={MEMORY_TRICK_MAX_LENGTH + 20}
             error={errors.visualAssociation?.message}
             {...register("visualAssociation")}
           />
           <TextAreaField
-            label="Memory trick (optional)"
-            placeholder="Can-berra sounds like “can” plus “bear”"
+            label={t("pal.mf.trick")}
+            placeholder={t("pal.mf.trickPh")}
             maxLength={MEMORY_TRICK_MAX_LENGTH + 20}
             error={errors.mnemonic?.message}
             {...register("mnemonic")}
           />
           <TextAreaField
-            label="Full text (optional)"
-            placeholder="Paste or type the full material here"
+            label={t("pal.mf.full")}
+            placeholder={t("pal.mf.fullPh")}
             maxLength={MEMORY_SOURCE_MAX_LENGTH + 50}
             error={errors.sourceText?.message}
             {...register("sourceText")}
           />
           <fieldset className="space-y-5 rounded-xl bg-surface-2 p-4">
             <legend className="px-1 text-sm font-extrabold text-foreground">
-              Practice question (optional)
+              {t("pal.mf.pq")}
             </legend>
             <AuthField
-              label="Question"
-              placeholder="What is the capital of Australia?"
+              label={t("pal.mf.q")}
+              placeholder={t("pal.mf.qPh")}
               maxLength={MEMORY_RECALL_MAX_LENGTH + 10}
               autoComplete="off"
               error={errors.recallPrompt?.message}
               {...register("recallPrompt")}
             />
             <AuthField
-              label="Answer"
-              placeholder="Canberra"
+              label={t("pal.mf.a")}
+              placeholder={t("pal.mf.aPh")}
               maxLength={MEMORY_RECALL_MAX_LENGTH + 10}
               autoComplete="off"
               error={errors.recallAnswer?.message}
@@ -208,10 +213,14 @@ export function MemoryFormDialog({ userId, palaceId, state, onClose }: MemoryFor
           </fieldset>
           <DialogFooter className="gap-2 sm:gap-2">
             <Button type="button" variant="ghost" onClick={onClose} disabled={pending}>
-              Cancel
+              {t("common.cancel")}
             </Button>
             <Button type="submit" disabled={pending}>
-              {pending ? "Saving…" : isEdit ? "Save changes" : "Place memory"}
+              {pending
+                ? t("common.saving")
+                : isEdit
+                  ? t("common.saveChanges")
+                  : t("pal.mf.placeBtn")}
             </Button>
           </DialogFooter>
         </form>

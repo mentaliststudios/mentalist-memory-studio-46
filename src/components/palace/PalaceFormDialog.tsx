@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/dialog";
 import { friendlyDataError } from "@/lib/data/errors";
 import { useCreatePalace, useUpdatePalace, type PalaceSummary } from "@/lib/data/palaces";
+import { useI18n } from "@/lib/i18n/preferences";
 import {
   PALACE_DESCRIPTION_MAX_LENGTH,
   PALACE_NAME_MAX_LENGTH,
@@ -39,6 +40,7 @@ const textareaClass =
 
 /** Create or rename a palace. Saved to the signed-in user's account. */
 export function PalaceFormDialog({ userId, state, onClose }: PalaceFormDialogProps) {
+  const { t, tk } = useI18n();
   const create = useCreatePalace(userId);
   const update = useUpdatePalace(userId);
   const [formError, setFormError] = useState<string | null>(null);
@@ -73,14 +75,14 @@ export function PalaceFormDialog({ userId, state, onClose }: PalaceFormDialogPro
     try {
       if (state.mode === "edit") {
         await update.mutateAsync({ id: state.palace.id, ...values });
-        toast.success("Palace updated");
+        toast.success(t("pal.f.updated"));
       } else {
         await create.mutateAsync({ ...values, templateKey: state.templateKey ?? null });
-        toast.success("Palace created", { description: values.name });
+        toast.success(t("pal.f.created"), { description: values.name });
       }
       onClose();
     } catch (error) {
-      setFormError(friendlyDataError(error));
+      setFormError(tk(friendlyDataError(error)) ?? null);
     }
   });
 
@@ -89,19 +91,17 @@ export function PalaceFormDialog({ userId, state, onClose }: PalaceFormDialogPro
       <DialogContent className="rounded-2xl sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-xl font-extrabold">
-            {isEdit ? "Edit palace" : "Create a palace"}
+            {isEdit ? t("pal.f.edit") : t("pal.f.create")}
           </DialogTitle>
           <DialogDescription>
-            {isEdit
-              ? "Change the name or notes. Your rooms and stops stay as they are."
-              : "Name a place you know by heart. You'll add rooms and stops to it next."}
+            {isEdit ? t("pal.f.editText") : t("pal.f.createText")}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={onSubmit} noValidate className="space-y-5">
           {formError ? <FormAlert tone="error">{formError}</FormAlert> : null}
           <AuthField
-            label="Name"
-            placeholder="My childhood home"
+            label={t("common.name")}
+            placeholder={t("pal.f.namePh")}
             maxLength={PALACE_NAME_MAX_LENGTH + 10}
             autoComplete="off"
             error={errors.name?.message}
@@ -109,28 +109,29 @@ export function PalaceFormDialog({ userId, state, onClose }: PalaceFormDialogPro
           />
           <div className="space-y-2">
             <label htmlFor={descriptionId} className="text-sm font-bold text-foreground">
-              Notes <span className="font-medium text-muted-foreground">(optional)</span>
+              {t("common.notes")}{" "}
+              <span className="font-medium text-muted-foreground">{t("common.optional")}</span>
             </label>
             <textarea
               id={descriptionId}
               className={textareaClass}
-              placeholder="Front door → hallway → kitchen…"
+              placeholder={t("pal.f.notesPh")}
               maxLength={PALACE_DESCRIPTION_MAX_LENGTH + 20}
               aria-invalid={errors.description ? true : undefined}
               {...register("description")}
             />
             {errors.description ? (
               <p className="text-[13px] font-semibold text-destructive">
-                {errors.description.message}
+                {tk(errors.description.message)}
               </p>
             ) : null}
           </div>
           <DialogFooter className="gap-2 sm:gap-2">
             <Button type="button" variant="ghost" onClick={onClose} disabled={pending}>
-              Cancel
+              {t("common.cancel")}
             </Button>
             <Button type="submit" disabled={pending}>
-              {pending ? "Saving…" : isEdit ? "Save changes" : "Create palace"}
+              {pending ? t("common.saving") : isEdit ? t("common.saveChanges") : t("pal.create")}
             </Button>
           </DialogFooter>
         </form>
