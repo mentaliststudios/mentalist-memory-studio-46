@@ -1,6 +1,12 @@
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 
-import { translate, translateKnown, type MessageKey } from "./index";
+import {
+  translate,
+  translateKnown,
+  translateLoose,
+  translatePlural,
+  type MessageKey,
+} from "./index";
 import { parseLocale, type Locale } from "./locales";
 import { parseCountry, parseCurrency, type Currency } from "./region";
 import {
@@ -159,7 +165,19 @@ export function useI18n() {
     (english: string | undefined) => translateKnown(prefs.locale, english),
     [prefs.locale],
   );
-  return useMemo(() => ({ ...prefs, t, tk }), [prefs, t, tk]);
+  /** Plural-aware lookup: `tp("unit.session", 3)` → "3 sessions". */
+  const tp = useCallback(
+    (base: string, count: number, params?: Record<string, string | number>) =>
+      translatePlural(prefs.locale, base, count, params),
+    [prefs.locale],
+  );
+  /** Dynamic-content lookup with an English fallback (technique names, lesson text, …). */
+  const tt = useCallback(
+    (key: string, fallback: string, params?: Record<string, string | number>) =>
+      translateLoose(prefs.locale, key, fallback, params),
+    [prefs.locale],
+  );
+  return useMemo(() => ({ ...prefs, t, tk, tp, tt }), [prefs, t, tk, tp, tt]);
 }
 
 export { NO_PREFERENCES };

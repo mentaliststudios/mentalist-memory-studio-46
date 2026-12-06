@@ -34,8 +34,11 @@ import { accentStyles, type Accent } from "@/lib/accents";
 import { useSessionUser } from "@/lib/auth/use-session-user";
 import { activityQuery, type ActivitySnapshot } from "@/lib/data/activity";
 import { myProfileQuery } from "@/lib/data/profile";
-import { formatDuration, formatShortDate, pluralize, weekKeys } from "@/lib/data/stats";
+import { formatDuration, formatShortDate, weekKeys } from "@/lib/data/stats";
 import { summarizePractice } from "@/lib/data/summary";
+import { weekdayLabels } from "@/lib/i18n/format";
+import { useI18n } from "@/lib/i18n/preferences";
+import type { MessageKey } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -65,8 +68,6 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   component: DashboardPage,
 });
 
-const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-
 interface ActivityEntry {
   id: string;
   kind: "session" | "palace";
@@ -74,43 +75,52 @@ interface ActivityEntry {
   at: string;
 }
 
-function recentEntries(snapshot: ActivitySnapshot): ActivityEntry[] {
+function recentEntries(
+  snapshot: ActivitySnapshot,
+  t: (key: MessageKey, params?: Record<string, string | number>) => string,
+): ActivityEntry[] {
   const sessions = snapshot.sessions.slice(0, 5).map<ActivityEntry>((s) => ({
     id: `s-${s.id}`,
     kind: "session",
-    title: `Finished ${trainingCategories.find((c) => c.id === s.activity_key)?.name ?? techniques.find((t) => t.id === s.activity_key)?.name ?? "a training session"}`,
+    title: trainingCategories.find((c) => c.id === s.activity_key)?.name
+      ? t("dash.finished", {
+          name: trainingCategories.find((c) => c.id === s.activity_key)?.name ?? "",
+        })
+      : techniques.find((x) => x.id === s.activity_key)?.name
+        ? t("dash.finished", { name: techniques.find((x) => x.id === s.activity_key)?.name ?? "" })
+        : t("dash.finished", { name: t("dash.finishedFallback") }),
     at: s.completed_at,
   }));
   const palaces = snapshot.recentPalaces.map<ActivityEntry>((p) => ({
     id: `p-${p.id}`,
     kind: "palace",
-    title: `Created “${p.name}”`,
+    title: t("dash.created", { name: p.name }),
     at: p.created_at,
   }));
   return [...sessions, ...palaces].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 5);
 }
 
 const firstSteps: {
-  title: string;
-  description: string;
+  title: MessageKey;
+  description: MessageKey;
   to: NavigationPath;
   accent: Accent;
 }[] = [
   {
-    title: "Understand the Method of Loci",
-    description: "A two-minute idea that changes how you remember.",
+    title: "dash.step1.title",
+    description: "dash.step1.text",
     to: "/techniques",
     accent: "brand",
   },
   {
-    title: "Sketch your first Memory Palace",
-    description: "Pick a room you know by heart.",
+    title: "dash.step2.title",
+    description: "dash.step2.text",
     to: "/memory-palace",
     accent: "mint",
   },
   {
-    title: "Warm up with Visual Memory",
-    description: "A gentle first training session.",
+    title: "dash.step3.title",
+    description: "dash.step3.text",
     to: "/training",
     accent: "sun",
   },
@@ -118,12 +128,14 @@ const firstSteps: {
 
 function DashboardPage() {
   const user = useSessionUser();
+  const { t, tp, locale } = useI18n();
+  const weekDays = weekdayLabels(locale);
   const { data: profile } = useSuspenseQuery(myProfileQuery(user.id));
   const { data: activity } = useSuspenseQuery(activityQuery(user.id));
   const timeZone = profile?.timezone ?? "UTC";
   const summary = useMemo(() => summarizePractice(activity, timeZone), [activity, timeZone]);
   const week = weekKeys(summary.today);
-  const entries = recentEntries(activity);
+  const entries = recentEntries(activity, t);
   const firstName = profile?.display_name?.trim().split(/\s+/)[0] ?? null;
   const hasSessions = summary.sessionCount > 0;
 
@@ -138,26 +150,26 @@ function DashboardPage() {
         <div className="relative grid items-center gap-2 md:grid-cols-[1.15fr_1fr]">
           <div className="order-2 p-6 pt-0 md:order-1 md:p-10 md:pr-0">
             <Badge variant="outline" className="bg-card/70">
-              <Sprout aria-hidden="true" /> Welcome back{firstName ? `, ${firstName}` : ""}
+              <Sprout aria-hidden="true" />{" "}
+              {firstName ? t("dash.welcomeNamed", { name: firstName }) : t("dash.welcome")}
             </Badge>
             <h1
               id="welcome-title"
               className="mt-4 text-3xl leading-[1.05] font-extrabold text-foreground sm:text-4xl lg:text-5xl"
             >
-              Ready to make your memory <span className="text-primary">stronger?</span>
+              {t("dash.heroA")} <span className="text-primary">{t("dash.heroB")}</span>
             </h1>
             <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
-              Make your memory extraordinary — one vivid image, one familiar room, one small session
-              at a time.
+              {t("dash.heroText")}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild size="lg">
                 <Link to="/memory-palace">
-                  <Castle aria-hidden="true" /> Build a palace
+                  <Castle aria-hidden="true" /> {t("dash.buildPalace")}
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link to="/training">Start training</Link>
+                <Link to="/training">{t("dash.startTraining")}</Link>
               </Button>
             </div>
           </div>
@@ -169,27 +181,27 @@ function DashboardPage() {
 
       {/* Quick actions */}
       <section aria-labelledby="quick-actions">
-        <SectionHeader id="quick-actions" title="Jump right in" />
+        <SectionHeader id="quick-actions" title={t("dash.jump")} />
         <div className="stagger grid gap-3 sm:grid-cols-3 sm:gap-4">
           <QuickAction
             to="/memory-palace"
             icon={Castle}
-            title="Create a Memory Palace"
-            description="Turn a familiar place into storage for anything."
+            title={t("dash.qa.palace.title")}
+            description={t("dash.qa.palace.text")}
             accent="brand"
           />
           <QuickAction
             to="/training"
             icon={Target}
-            title="Start Memory Training"
-            description="Short, focused exercises for your recall."
+            title={t("dash.qa.training.title")}
+            description={t("dash.qa.training.text")}
             accent="mint"
           />
           <QuickAction
             to="/techniques"
             icon={Lightbulb}
-            title="Explore Techniques"
-            description="Learn the methods memory champions use."
+            title={t("dash.qa.techniques.title")}
+            description={t("dash.qa.techniques.text")}
             accent="sun"
           />
         </div>
@@ -210,28 +222,30 @@ function DashboardPage() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-extrabold tracking-[0.14em] text-sun-foreground uppercase">
-                Daily practice
+                {t("dash.daily")}
               </p>
               <h2
                 id="daily-practice"
                 className="mt-1 text-xl font-extrabold text-foreground md:text-2xl"
               >
-                A little every day goes a long way
+                {t("dash.dailyTitle")}
               </h2>
               <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-                Five focused minutes a day beats an hour once a week. Each day you practice will
-                light up below.
+                {t("dash.dailyText")}
               </p>
             </div>
             <ProgressIndicator
               variant="ring"
               value={null}
-              label="Today's practice"
+              label={t("dash.todayPractice")}
               className="hidden sm:grid"
             />
           </div>
 
-          <ol className="mt-6 grid grid-cols-7 gap-1.5 sm:gap-3" aria-label="This week's practice">
+          <ol
+            className="mt-6 grid grid-cols-7 gap-1.5 sm:gap-3"
+            aria-label={t("dash.weekPractice")}
+          >
             {weekDays.map((day, index) => {
               const key = week[index] ?? "";
               const count = summary.practiceDays.get(key) ?? 0;
@@ -246,8 +260,8 @@ function DashboardPage() {
                         : "border-dashed border-border bg-background",
                       isToday && !count && "border-primary/50",
                     )}
-                    aria-label={`${day}${isToday ? " (today)" : ""}: ${
-                      count ? pluralize(count, "session") : "no practice recorded"
+                    aria-label={`${day}${isToday ? ` (${t("dash.todaySuffix")})` : ""}: ${
+                      count ? tp("unit.session", count) : t("dash.noPractice")
                     }`}
                   >
                     <Flame
@@ -270,47 +284,45 @@ function DashboardPage() {
 
           <p className="mt-5 flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2.5 text-[13px] text-muted-foreground">
             <Sprout className="size-4 shrink-0 text-primary" aria-hidden="true" />
-            {hasSessions
-              ? "Days light up when you finish a training session."
-              : "Daily goals and streaks will start counting once you save your practice."}
+            {hasSessions ? t("dash.daysLight") : t("dash.daysLightEmpty")}
           </p>
         </section>
 
         <section aria-labelledby="practice-overview" className="lg:col-span-2">
           <h2 id="practice-overview" className="sr-only">
-            Practice overview
+            {t("dash.overview")}
           </h2>
           <div className="grid h-full grid-cols-2 gap-3 sm:gap-4">
             <StatPlaceholder
               icon={Play}
-              label="Sessions"
-              hint="Shows after your first session"
+              label={t("dash.stat.sessions")}
+              hint={t("dash.stat.sessionsHint")}
               value={hasSessions ? String(summary.sessionCount) : null}
-              valueHint="Completed sessions"
+              valueHint={t("dash.stat.sessionsValue")}
               accent="brand"
             />
             <StatPlaceholder
               icon={RotateCcw}
-              label="Reviews"
-              hint="Items due for review appear here"
+              label={t("dash.stat.reviews")}
+              hint={t("dash.stat.reviewsHint")}
               value={activity.scheduledItemCount ? String(activity.reviewsDue) : null}
-              valueHint="Due now"
+              valueHint={t("dash.stat.reviewsValue")}
               accent="mint"
             />
             <StatPlaceholder
               icon={Clock}
-              label="Training time"
-              hint="Tracked while you train"
+              label={t("dash.stat.time")}
+              hint={t("dash.stat.timeHint")}
               value={summary.totalSeconds > 0 ? formatDuration(summary.totalSeconds) : null}
-              valueHint="All completed sessions"
+              valueHint={t("dash.stat.timeValue")}
               accent="sun"
             />
             <StatPlaceholder
               icon={Flame}
-              label="Streak"
-              hint="Begins with day one"
-              value={hasSessions ? pluralize(summary.currentStreak, "day") : null}
-              valueHint={`Best: ${pluralize(summary.longestStreak, "day")}`}
+              label={t("dash.stat.streak")}
+              hint={t("dash.stat.streakHint")}
+              value={hasSessions ? tp("unit.day", summary.currentStreak) : null}
+              valueHint={t("dash.stat.streakBest", { best: tp("unit.day", summary.longestStreak) })}
               accent="blush"
             />
           </div>
@@ -322,8 +334,8 @@ function DashboardPage() {
         <section aria-labelledby="start-here" className="panel p-5 md:p-6 lg:col-span-3">
           <SectionHeader
             id="start-here"
-            title="Your first steps"
-            description="New to memory training? Follow this path."
+            title={t("dash.steps")}
+            description={t("dash.stepsText")}
           />
           <ol className="relative space-y-3">
             <span
@@ -346,10 +358,12 @@ function DashboardPage() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2 font-bold text-foreground">
-                      {step.title}
-                      {index === 0 && <Badge variant="soft">Start here</Badge>}
+                      {t(step.title)}
+                      {index === 0 && <Badge variant="soft">{t("dash.startHere")}</Badge>}
                     </span>
-                    <span className="block text-sm text-muted-foreground">{step.description}</span>
+                    <span className="block text-sm text-muted-foreground">
+                      {t(step.description)}
+                    </span>
                   </span>
                   <ArrowRight
                     className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary"
@@ -362,7 +376,7 @@ function DashboardPage() {
         </section>
 
         <section aria-labelledby="recent-activity" className="lg:col-span-2">
-          <SectionHeader id="recent-activity" title="Recent activity" />
+          <SectionHeader id="recent-activity" title={t("dash.recent")} />
           {entries.length ? (
             <ul className="panel divide-y divide-border p-2">
               {entries.map((entry) => (
@@ -392,11 +406,11 @@ function DashboardPage() {
             <EmptyState
               icon={Sprout}
               accent="mint"
-              title="No memories created yet."
-              description="Start your first practice session and your journey will appear here."
+              title={t("dash.noMemories")}
+              description={t("dash.noMemoriesText")}
               action={
                 <Button asChild variant="soft">
-                  <Link to="/training">Start practicing</Link>
+                  <Link to="/training">{t("dash.startPracticing")}</Link>
                 </Button>
               }
             />

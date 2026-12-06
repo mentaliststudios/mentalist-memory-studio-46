@@ -37,3 +37,10 @@ export function currencySymbol(currency: Currency, locale: Locale, country: stri
     .find((p) => p.type === "currency");
   return part?.value ?? currency;
 }
+
+/** Short weekday names, Monday first, in the active language ("Mon" / "lun" / "seg"). */
+export function weekdayLabels(locale: Locale): string[] {
+  const fmt = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" });
+  // 2024-01-01 was a Monday.
+  return Array.from({ length: 7 }, (_, i) => fmt.format(new Date(Date.UTC(2024, 0, 1 + i))));
+}

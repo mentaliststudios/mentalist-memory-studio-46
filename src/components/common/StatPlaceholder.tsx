@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 
 import { accentStyles, type Accent } from "@/lib/accents";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 interface StatPlaceholderProps {
@@ -26,6 +27,7 @@ export function StatPlaceholder({
   accent = "brand",
   className,
 }: StatPlaceholderProps) {
+  const { t } = useI18n();
   const hasValue = value !== null;
   return (
     <div className={cn("panel flex flex-col gap-3 p-4", className)}>
@@ -43,7 +45,7 @@ export function StatPlaceholder({
             "font-display text-3xl font-extrabold",
             hasValue ? "text-foreground" : "text-border-strong",
           )}
-          aria-label={hasValue ? `${label}: ${value}` : `${label}: no data yet`}
+          aria-label={hasValue ? `${label}: ${value}` : `${label}: ${t("common.noDataLower")}`}
         >
           {hasValue ? value : "—"}
         </p>
