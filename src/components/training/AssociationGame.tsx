@@ -12,6 +12,8 @@ import {
   type TrainingLevel,
   type TrainingResult,
 } from "@/lib/training/exercises";
+import { useI18n } from "@/lib/i18n/preferences";
+import { pairPool } from "@/lib/i18n/content";
 import { cn } from "@/lib/utils";
 
 type Phase = "ready" | "study" | "recall" | "result";
@@ -24,10 +26,11 @@ export function AssociationGame({
   level: TrainingLevel;
   onFinish: (result: TrainingResult) => void;
 }) {
+  const { t, tt } = useI18n();
   const cfg = ASSOCIATION_LEVELS[level];
   const [round, setRound] = useState(0);
   const [sets, setSets] = useState(() =>
-    Array.from({ length: cfg.rounds }, () => pickPairs(cfg.pairs)),
+    Array.from({ length: cfg.rounds }, () => pickPairs(cfg.pairs, Math.random, pairPool(tt))),
   );
   const [phase, setPhase] = useState<Phase>("ready");
   const [answers, setAnswers] = useState<string[]>([]);
@@ -63,15 +66,15 @@ export function AssociationGame({
       <StudyProgress
         current={round + 1}
         total={cfg.rounds}
-        label={`Round ${round + 1} of ${cfg.rounds} · ${cfg.pairs} pairs`}
+        label={t("tr.roundPairs", { n: round + 1, total: cfg.rounds, count: cfg.pairs })}
       />
       <div className="rounded-2xl bg-surface-2 p-4">
         {phase === "ready" ? (
           <div className="space-y-3 text-center">
             <p className="text-sm font-semibold text-foreground">
-              {cfg.pairs} pairs, {cfg.studyMs / 1000} seconds. Link each pair in a vivid picture.
+              {t("tr.a.ready", { count: cfg.pairs, sec: cfg.studyMs / 1000 })}
             </p>
-            <Button onClick={() => setPhase("study")}>Show the pairs</Button>
+            <Button onClick={() => setPhase("study")}>{t("tr.a.show")}</Button>
           </div>
         ) : null}
         {phase === "study" ? (
@@ -116,18 +119,18 @@ export function AssociationGame({
                       hits[i] ? "text-primary" : "text-destructive",
                     )}
                   >
-                    {hits[i] ? "Correct" : `It was: ${p.partner}`}
+                    {hits[i] ? t("tr.a.correct") : t("tr.a.was", { partner: p.partner })}
                   </p>
                 ) : null}
               </div>
             ))}
             {phase === "recall" ? (
               <Button type="submit" className="w-full">
-                Check
+                {t("tr.check")}
               </Button>
             ) : (
               <p aria-live="polite" className="text-sm font-bold text-foreground">
-                {correct} of {pairs.length} pairs recalled.
+                {t("tr.a.result", { correct, total: pairs.length })}
               </p>
             )}
           </form>
@@ -135,7 +138,9 @@ export function AssociationGame({
       </div>
       {phase === "result" ? (
         <div className="flex justify-end">
-          <Button onClick={next}>{round === cfg.rounds - 1 ? "See results" : "Next round"}</Button>
+          <Button onClick={next}>
+            {round === cfg.rounds - 1 ? t("tr.seeResults") : t("tr.nextRound")}
+          </Button>
         </div>
       ) : null}
     </div>

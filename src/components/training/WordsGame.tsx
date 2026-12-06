@@ -13,6 +13,8 @@ import {
   type TrainingLevel,
   type TrainingResult,
 } from "@/lib/training/exercises";
+import { useI18n } from "@/lib/i18n/preferences";
+import { wordPool } from "@/lib/i18n/content";
 import { cn } from "@/lib/utils";
 
 type Phase = "ready" | "study" | "recall" | "result";
@@ -25,10 +27,11 @@ export function WordsGame({
   level: TrainingLevel;
   onFinish: (result: TrainingResult) => void;
 }) {
+  const { t, tt } = useI18n();
   const cfg = WORD_LEVELS[level];
   const [round, setRound] = useState(0);
   const [lists, setLists] = useState(() =>
-    Array.from({ length: cfg.rounds }, () => pickWords(cfg.count)),
+    Array.from({ length: cfg.rounds }, () => pickWords(cfg.count, Math.random, wordPool(tt))),
   );
   const [phase, setPhase] = useState<Phase>("ready");
   const [text, setText] = useState("");
@@ -66,16 +69,18 @@ export function WordsGame({
       <StudyProgress
         current={round + 1}
         total={cfg.rounds}
-        label={`Round ${round + 1} of ${cfg.rounds} · ${cfg.count} words`}
+        label={t("tr.roundWords", { n: round + 1, total: cfg.rounds, count: cfg.count })}
       />
       <div className="grid min-h-40 place-items-center rounded-2xl bg-surface-2 p-4">
         {phase === "ready" ? (
           <div className="space-y-3 text-center">
             <p className="text-sm font-semibold text-foreground">
-              {cfg.count} words, {cfg.studyMs / 1000} seconds to study.
-              {cfg.backward ? " You will write them last to first." : ""}
+              {t(cfg.backward ? "tr.w.readyBack" : "tr.w.readyFwd", {
+                count: cfg.count,
+                sec: cfg.studyMs / 1000,
+              })}
             </p>
-            <Button onClick={() => setPhase("study")}>Show the words</Button>
+            <Button onClick={() => setPhase("study")}>{t("tr.w.show")}</Button>
           </div>
         ) : null}
         {phase === "study" ? (
@@ -97,9 +102,7 @@ export function WordsGame({
         {phase === "recall" ? (
           <form onSubmit={check} className="w-full space-y-3">
             <label htmlFor="recalled-words" className="text-sm font-bold text-foreground">
-              {cfg.backward
-                ? "Write the words from last to first, separated by spaces or commas."
-                : "Write every word you remember, in any order."}
+              {cfg.backward ? t("tr.w.writeBack") : t("tr.w.writeFwd")}
             </label>
             <Textarea
               id="recalled-words"
@@ -112,7 +115,7 @@ export function WordsGame({
               className="rounded-xl border-2 border-border bg-card px-4 py-3"
             />
             <Button type="submit" className="w-full" disabled={!text.trim()}>
-              Check
+              {t("tr.check")}
             </Button>
           </form>
         ) : null}
@@ -135,14 +138,19 @@ export function WordsGame({
               })}
             </ol>
             <p aria-live="polite" className="text-sm font-bold text-foreground">
-              {score.correct} of {score.total} {cfg.backward ? "in the right place" : "recalled"}.
+              {t(cfg.backward ? "tr.w.resultBack" : "tr.w.resultFwd", {
+                correct: score.correct,
+                total: score.total,
+              })}
             </p>
           </div>
         ) : null}
       </div>
       {phase === "result" ? (
         <div className="flex justify-end">
-          <Button onClick={next}>{round === cfg.rounds - 1 ? "See results" : "Next round"}</Button>
+          <Button onClick={next}>
+            {round === cfg.rounds - 1 ? t("tr.seeResults") : t("tr.nextRound")}
+          </Button>
         </div>
       ) : null}
     </div>

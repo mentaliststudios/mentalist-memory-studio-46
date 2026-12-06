@@ -11,6 +11,7 @@ import {
   type TrainingLevel,
   type TrainingResult,
 } from "@/lib/training/exercises";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 type Phase = "ready" | "show" | "recall" | "result";
@@ -22,6 +23,7 @@ interface GameProps {
 
 /** A grid flashes some squares; tap the ones you saw. Wrong taps cancel right ones. */
 export function VisualGame({ level, onFinish }: GameProps) {
+  const { t } = useI18n();
   const cfg = VISUAL_LEVELS[level];
   const [round, setRound] = useState(0);
   const [targets, setTargets] = useState(() =>
@@ -61,21 +63,21 @@ export function VisualGame({ level, onFinish }: GameProps) {
       <StudyProgress
         current={round + 1}
         total={cfg.rounds}
-        label={`Round ${round + 1} of ${cfg.rounds}`}
+        label={t("tr.round", { n: round + 1, total: cfg.rounds })}
       />
       <div className="grid place-items-center gap-4 rounded-2xl bg-surface-2 p-4">
         {phase === "ready" ? (
           <div className="space-y-3 text-center">
             <p className="text-sm font-semibold text-foreground">
-              {cfg.lit} squares light up for {cfg.viewMs / 1000} seconds.
+              {t("tr.v.ready", { lit: cfg.lit, sec: cfg.viewMs / 1000 })}
             </p>
-            <Button onClick={() => setPhase("show")}>Show the grid</Button>
+            <Button onClick={() => setPhase("show")}>{t("tr.v.show")}</Button>
           </div>
         ) : (
           <>
             <div
               role="group"
-              aria-label="Memory grid"
+              aria-label={t("tr.v.grid")}
               className="grid gap-2"
               style={{ gridTemplateColumns: `repeat(${cfg.size}, minmax(0, 1fr))` }}
             >
@@ -90,9 +92,10 @@ export function VisualGame({ level, onFinish }: GameProps) {
                     type="button"
                     disabled={phase !== "recall"}
                     aria-pressed={phase === "recall" ? isPicked : undefined}
-                    aria-label={`Row ${Math.floor(cell / cfg.size) + 1}, column ${(cell % cfg.size) + 1}${
-                      phase !== "recall" && lit ? ", lit" : ""
-                    }`}
+                    aria-label={t(phase !== "recall" && lit ? "tr.v.cellLit" : "tr.v.cell", {
+                      row: Math.floor(cell / cfg.size) + 1,
+                      col: (cell % cfg.size) + 1,
+                    })}
                     onClick={() => toggle(cell)}
                     className={cn(
                       "size-12 rounded-xl border-2 transition-colors duration-150 sm:size-14",
@@ -107,13 +110,18 @@ export function VisualGame({ level, onFinish }: GameProps) {
             {phase === "show" ? <Countdown ms={cfg.viewMs} /> : null}
             {phase === "recall" ? (
               <p className="text-sm font-semibold text-foreground">
-                Tap the squares you saw ({picked.length} of {cfg.lit} chosen).
+                {t("tr.v.tap", { n: picked.length, total: cfg.lit })}
               </p>
             ) : null}
             {phase === "result" ? (
               <p aria-live="polite" className="text-sm font-bold text-foreground">
-                {score.hits} of {score.total} found
-                {score.falseAlarms ? `, ${score.falseAlarms} wrong` : ""}.
+                {score.falseAlarms
+                  ? t("tr.v.foundWrong", {
+                      hits: score.hits,
+                      total: score.total,
+                      wrong: score.falseAlarms,
+                    })
+                  : t("tr.v.found", { hits: score.hits, total: score.total })}
               </p>
             ) : null}
           </>
@@ -122,11 +130,13 @@ export function VisualGame({ level, onFinish }: GameProps) {
       <div className="flex justify-end">
         {phase === "recall" ? (
           <Button onClick={check} disabled={picked.length === 0}>
-            Check
+            {t("tr.check")}
           </Button>
         ) : null}
         {phase === "result" ? (
-          <Button onClick={next}>{round === cfg.rounds - 1 ? "See results" : "Next round"}</Button>
+          <Button onClick={next}>
+            {round === cfg.rounds - 1 ? t("tr.seeResults") : t("tr.nextRound")}
+          </Button>
         ) : null}
       </div>
     </div>

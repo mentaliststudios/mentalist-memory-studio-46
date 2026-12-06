@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { AuthField } from "@/components/auth/AuthField";
 import { StudyProgress } from "@/components/palace/StudyProgress";
 import { Button } from "@/components/ui/button";
+import { useI18n } from "@/lib/i18n/preferences";
 import {
   combine,
   makeSequence,
@@ -22,6 +23,7 @@ export function SequenceGame({
   level: TrainingLevel;
   onFinish: (result: TrainingResult) => void;
 }) {
+  const { t } = useI18n();
   const cfg = SEQUENCE_LEVELS[level];
   const [round, setRound] = useState(0);
   const [sequences, setSequences] = useState(() => cfg.lengths.map((n) => makeSequence(n)));
@@ -64,16 +66,19 @@ export function SequenceGame({
       <StudyProgress
         current={round + 1}
         total={cfg.lengths.length}
-        label={`Round ${round + 1} of ${cfg.lengths.length} · ${sequence.length} digits`}
+        label={t("tr.roundDigits", {
+          n: round + 1,
+          total: cfg.lengths.length,
+          count: sequence.length,
+        })}
       />
       <div className="grid min-h-40 place-items-center rounded-2xl bg-surface-2 p-4 text-center">
         {phase === "ready" ? (
           <div className="space-y-3">
             <p className="text-sm font-semibold text-foreground">
-              {sequence.length} digits, one at a time.
-              {cfg.reverse ? " Type them backwards." : " Type them in order."}
+              {t(cfg.reverse ? "tr.s.readyRev" : "tr.s.readyFwd", { count: sequence.length })}
             </p>
-            <Button onClick={() => setPhase("show")}>Start</Button>
+            <Button onClick={() => setPhase("show")}>{t("tr.s.start")}</Button>
           </div>
         ) : null}
         {phase === "show" ? (
@@ -88,7 +93,7 @@ export function SequenceGame({
         {phase === "recall" ? (
           <form onSubmit={check} className="w-full max-w-xs space-y-3 text-left">
             <AuthField
-              label={cfg.reverse ? "Type the digits backwards" : "Type the digits in order"}
+              label={cfg.reverse ? t("tr.s.typeRev") : t("tr.s.typeFwd")}
               value={answer}
               onChange={(event) => setAnswer(event.target.value)}
               inputMode="numeric"
@@ -97,7 +102,7 @@ export function SequenceGame({
               maxLength={sequence.length + 4}
             />
             <Button type="submit" className="w-full" disabled={!answer.trim()}>
-              Check
+              {t("tr.check")}
             </Button>
           </form>
         ) : null}
@@ -105,14 +110,14 @@ export function SequenceGame({
           <div className="animate-rise space-y-2">
             <p
               className="font-display text-3xl font-extrabold tracking-[0.12em] text-foreground"
-              aria-label={`Correct answer: ${result.expected}`}
+              aria-label={t("tr.s.correctAria", { answer: result.expected })}
             >
               {result.expected}
             </p>
             <p aria-live="polite" className="text-sm font-bold text-foreground">
               {result.exact
-                ? "Perfect."
-                : `${result.correct} of ${result.total} digits in the right place.`}
+                ? t("tr.s.perfect")
+                : t("tr.s.partial", { correct: result.correct, total: result.total })}
             </p>
           </div>
         ) : null}
@@ -120,7 +125,7 @@ export function SequenceGame({
       {phase === "result" ? (
         <div className="flex justify-end">
           <Button onClick={next}>
-            {round === cfg.lengths.length - 1 ? "See results" : "Next round"}
+            {round === cfg.lengths.length - 1 ? t("tr.seeResults") : t("tr.nextRound")}
           </Button>
         </div>
       ) : null}
