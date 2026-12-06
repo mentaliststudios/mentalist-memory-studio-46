@@ -14,6 +14,7 @@ import { practices } from "@/config/practices";
 import { techniques, type TechniqueGroup } from "@/config/techniques";
 import { useSessionUser } from "@/lib/auth/use-session-user";
 import { methodSummaryQuery } from "@/lib/data/methodItems";
+import { useI18n } from "@/lib/i18n/preferences";
 import { isIntroSkipped, setIntroSkipped } from "@/lib/lessons/intro";
 
 export const Route = createFileRoute("/_authenticated/techniques")({
@@ -40,6 +41,7 @@ function byGroup(group: TechniqueGroup) {
 }
 
 function TechniquesPage() {
+  const { t: tr } = useI18n();
   const navigate = useNavigate();
   const user = useSessionUser();
   const { data: summary = {} } = useQuery(methodSummaryQuery(user.id));
@@ -79,23 +81,23 @@ function TechniquesPage() {
   return (
     <div className="space-y-10 md:space-y-12">
       <PageHeader
-        eyebrow="Library"
-        title="Memory Techniques"
+        eyebrow={tr("lib.eyebrow")}
+        title={tr("lib.title")}
         icon={Lightbulb}
         accent="sun"
-        description="Each method has its own space: save what you create, review it on a schedule, and practice."
+        description={tr("lib.desc")}
       />
 
       <section aria-labelledby="foundations">
         <SectionHeader
           id="foundations"
-          title="Foundations"
-          description="The core ideas everything else builds on."
+          title={tr("lib.foundations")}
+          description={tr("lib.foundationsText")}
         />
         <div className="stagger grid gap-4 lg:grid-cols-5">
           {featured &&
             card(featured, {
-              badge: "Most powerful",
+              badge: tr("lib.mostPowerful"),
               className: "lg:col-span-3 lg:row-span-2",
               visual: (
                 <IllustrationContainer className="min-h-48">
@@ -110,22 +112,14 @@ function TechniquesPage() {
       </section>
 
       <section aria-labelledby="word-tricks">
-        <SectionHeader
-          id="word-tricks"
-          title="Tricks for words and lists"
-          description="Turn letters into sentences, words and little rhymes."
-        />
+        <SectionHeader id="word-tricks" title={tr("lib.words")} description={tr("lib.wordsText")} />
         <div className="stagger grid gap-4 md:grid-cols-3">
           {byGroup("words").map((t) => card(t))}
         </div>
       </section>
 
       <section aria-labelledby="numbers">
-        <SectionHeader
-          id="numbers"
-          title="Numbers and structure"
-          description="Make long strings of digits feel short and meaningful."
-        />
+        <SectionHeader id="numbers" title={tr("lib.numbers")} description={tr("lib.numbersText")} />
         <div className="stagger grid gap-4 lg:grid-cols-2">
           {byGroup("numbers").map((t) => card(t))}
         </div>
@@ -136,9 +130,8 @@ function TechniquesPage() {
           <BookOpen className="size-5" aria-hidden="true" />
         </span>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          <span className="font-bold text-foreground">Tip:</span> techniques combine beautifully.
-          Use chunking to split a number, the Major System to turn each chunk into an image, and a
-          Memory Palace to store them in order.
+          <span className="font-bold text-foreground">{tr("lib.tipLabel")}</span>{" "}
+          {tr("lib.tipText")}
         </p>
       </aside>
 

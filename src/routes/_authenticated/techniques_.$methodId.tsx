@@ -18,6 +18,8 @@ import { practices } from "@/config/practices";
 import { techniques } from "@/config/techniques";
 import { useSessionUser } from "@/lib/auth/use-session-user";
 import { isDue, methodItemsQuery, type MethodItem } from "@/lib/data/methodItems";
+import { spaceText, techniqueText } from "@/lib/i18n/content";
+import { useI18n } from "@/lib/i18n/preferences";
 
 // "techniques_" opts out of nesting: this page renders on its own, not inside the library.
 export const Route = createFileRoute("/_authenticated/techniques_/$methodId")({
@@ -35,10 +37,12 @@ export const Route = createFileRoute("/_authenticated/techniques_/$methodId")({
 
 function MethodPage() {
   const { methodId } = Route.useParams();
+  const { t: tr, tp, tt } = useI18n();
   const user = useSessionUser();
   const { data: items } = useSuspenseQuery(methodItemsQuery(user.id, methodId));
   const technique = techniques.find((t) => t.id === methodId);
-  const spec = methodSpaces[methodId];
+  const rawSpec = methodSpaces[methodId];
+  const spec = rawSpec ? spaceText(tt, methodId, rawSpec) : undefined;
   const [tab, setTab] = useState("collection");
   const [lessonOpen, setLessonOpen] = useState(false);
   const [practiceOpen, setPracticeOpen] = useState(false);
@@ -46,6 +50,7 @@ function MethodPage() {
   const [deck, setDeck] = useState<MethodItem[] | null>(null);
 
   if (!technique || !spec) return null;
+  const text = techniqueText(tt, technique);
   const due = items.filter((i) => isDue(i));
 
   const startReview = (all: boolean) => {
@@ -58,15 +63,15 @@ function MethodPage() {
       <div>
         <Button asChild variant="ghost" size="sm" className="-ml-2 mb-2 w-fit">
           <Link to="/techniques">
-            <ArrowLeft aria-hidden="true" /> All methods
+            <ArrowLeft aria-hidden="true" /> {tr("mw.all")}
           </Link>
         </Button>
         <PageHeader
-          eyebrow="Method"
-          title={technique.name}
+          eyebrow={tr("mw.eyebrow")}
+          title={text.name}
           icon={technique.icon}
           accent={technique.accent}
-          description={technique.description}
+          description={text.description}
         />
       </div>
 
@@ -78,10 +83,13 @@ function MethodPage() {
         }}
       >
         <TabsList className="h-auto w-full flex-wrap justify-start gap-1">
-          <TabsTrigger value="collection">My {spec.plural}</TabsTrigger>
-          <TabsTrigger value="review">Review{due.length ? ` (${due.length})` : ""}</TabsTrigger>
-          <TabsTrigger value="practice">Practice</TabsTrigger>
-          <TabsTrigger value="learn">Learn</TabsTrigger>
+          <TabsTrigger value="collection">{tr("mw.tab.mine", { plural: spec.plural })}</TabsTrigger>
+          <TabsTrigger value="review">
+            {tr("mw.tab.review")}
+            {due.length ? ` (${due.length})` : ""}
+          </TabsTrigger>
+          <TabsTrigger value="practice">{tr("mw.tab.practice")}</TabsTrigger>
+          <TabsTrigger value="learn">{tr("mw.tab.learn")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="collection" className="mt-5">
@@ -110,25 +118,29 @@ function MethodPage() {
           ) : items.length === 0 ? (
             <EmptyState
               icon={technique.icon}
-              title="Nothing to review yet"
-              description={`Add a ${spec.noun} first. Reviews bring each one back right before you would forget it.`}
-              action={<Button onClick={() => setTab("collection")}>Go to my {spec.plural}</Button>}
+              title={tr("mw.nothing")}
+              description={tr("mw.nothingText", { noun: spec.noun })}
+              action={
+                <Button onClick={() => setTab("collection")}>
+                  {tr("mw.goTo", { plural: spec.plural })}
+                </Button>
+              }
             />
           ) : due.length > 0 ? (
             <EmptyState
               icon={technique.icon}
-              title={`${due.length} ${due.length === 1 ? spec.noun : spec.plural} due`}
-              description="Try to recall each one before you reveal it, then rate yourself honestly."
-              action={<Button onClick={() => startReview(false)}>Start review</Button>}
+              title={tp("mw.dueTitle", due.length, { noun: spec.noun, plural: spec.plural })}
+              description={tr("mw.dueText")}
+              action={<Button onClick={() => startReview(false)}>{tr("mw.startReview")}</Button>}
             />
           ) : (
             <EmptyState
               icon={technique.icon}
-              title="All caught up"
-              description="Nothing is due right now. You can still review early, but the gaps are what build the memory."
+              title={tr("mw.caughtUp")}
+              description={tr("mw.caughtUpText")}
               action={
                 <Button variant="soft" onClick={() => startReview(true)}>
-                  Review everything anyway
+                  {tr("mw.reviewAnyway")}
                 </Button>
               }
             />
@@ -137,24 +149,23 @@ function MethodPage() {
 
         <TabsContent value="practice" className="mt-5">
           <div className="panel space-y-3 p-5">
-            <h2 className="text-lg font-extrabold text-foreground">Guided practice</h2>
+            <h2 className="text-lg font-extrabold text-foreground">{tr("mw.guided")}</h2>
             <p className="text-sm text-muted-foreground">
-              Short rounds with ready-made material to build the skill. For your own {spec.plural},
-              use Review.
+              {tr("mw.guidedText", { plural: spec.plural })}
             </p>
             <Button onClick={() => setPracticeOpen(true)} disabled={!(methodId in practices)}>
-              Start practice
+              {tr("mw.startPractice")}
             </Button>
           </div>
         </TabsContent>
 
         <TabsContent value="learn" className="mt-5">
           <div className="panel space-y-3 p-5">
-            <h2 className="text-lg font-extrabold text-foreground">How it works</h2>
-            {technique.example ? (
+            <h2 className="text-lg font-extrabold text-foreground">{tr("mw.how")}</h2>
+            {text.example ? (
               <p className="text-sm text-muted-foreground">
-                <span className="font-bold text-foreground">“{technique.example.cue}”</span>{" "}
-                {technique.example.meaning}
+                <span className="font-bold text-foreground">“{text.example.cue}”</span>{" "}
+                {text.example.meaning}
               </p>
             ) : null}
             <Button
@@ -162,7 +173,7 @@ function MethodPage() {
               onClick={() => setLessonOpen(true)}
               disabled={!(methodId in lessons)}
             >
-              <PlayCircle aria-hidden="true" /> Watch the tutorial
+              <PlayCircle aria-hidden="true" /> {tr("mw.watch")}
             </Button>
           </div>
         </TabsContent>

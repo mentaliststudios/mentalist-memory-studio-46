@@ -78,6 +78,7 @@ interface ActivityEntry {
 function recentEntries(
   snapshot: ActivitySnapshot,
   t: (key: MessageKey, params?: Record<string, string | number>) => string,
+  tt: (key: string, fallback: string) => string,
 ): ActivityEntry[] {
   const sessions = snapshot.sessions.slice(0, 5).map<ActivityEntry>((s) => ({
     id: `s-${s.id}`,
@@ -86,8 +87,13 @@ function recentEntries(
       ? t("dash.finished", {
           name: trainingCategories.find((c) => c.id === s.activity_key)?.name ?? "",
         })
-      : techniques.find((x) => x.id === s.activity_key)?.name
-        ? t("dash.finished", { name: techniques.find((x) => x.id === s.activity_key)?.name ?? "" })
+      : techniques.find((x) => x.id === s.activity_key)
+        ? t("dash.finished", {
+            name: tt(
+              `tech.${s.activity_key}.name`,
+              techniques.find((x) => x.id === s.activity_key)?.name ?? "",
+            ),
+          })
         : t("dash.finished", { name: t("dash.finishedFallback") }),
     at: s.completed_at,
   }));
@@ -128,14 +134,14 @@ const firstSteps: {
 
 function DashboardPage() {
   const user = useSessionUser();
-  const { t, tp, locale } = useI18n();
+  const { t, tt, tp, locale } = useI18n();
   const weekDays = weekdayLabels(locale);
   const { data: profile } = useSuspenseQuery(myProfileQuery(user.id));
   const { data: activity } = useSuspenseQuery(activityQuery(user.id));
   const timeZone = profile?.timezone ?? "UTC";
   const summary = useMemo(() => summarizePractice(activity, timeZone), [activity, timeZone]);
   const week = weekKeys(summary.today);
-  const entries = recentEntries(activity, t);
+  const entries = recentEntries(activity, t, tt);
   const firstName = profile?.display_name?.trim().split(/\s+/)[0] ?? null;
   const hasSessions = summary.sessionCount > 0;
 

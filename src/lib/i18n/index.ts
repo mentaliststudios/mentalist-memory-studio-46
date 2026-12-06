@@ -1,6 +1,8 @@
 import { en, type MessageKey, type Messages } from "./messages/en";
 import { es } from "./messages/es";
 import { pt } from "./messages/pt";
+import { contentES } from "./messages/content.es";
+import { contentPT } from "./messages/content.pt";
 import type { Locale } from "./locales";
 
 export type { MessageKey };
@@ -21,6 +23,13 @@ export function translate(
   );
 }
 
+/** App content translations (English is the config itself, so it has no entries). */
+export const CONTENT: Record<Locale, Record<string, string>> = {
+  en: {},
+  es: contentES,
+  pt: contentPT,
+};
+
 /** Looks up a key that is not statically known (dynamic content); returns `fallback` when missing. */
 export function translateLoose(
   locale: Locale,
@@ -28,7 +37,8 @@ export function translateLoose(
   fallback: string,
   params?: Record<string, string | number>,
 ): string {
-  const template = (MESSAGES[locale] as Record<string, string>)[key] ?? fallback;
+  const template =
+    CONTENT[locale][key] ?? (MESSAGES[locale] as Record<string, string>)[key] ?? fallback;
   if (!params) return template;
   return template.replace(/\{(\w+)\}/g, (whole, name: string) =>
     name in params ? String(params[name]) : whole,
@@ -76,6 +86,15 @@ const KNOWN: Record<string, MessageKey> = {
   "Use at most 72 characters.": "err.passwordLong",
   "Include at least one letter.": "err.passwordLetter",
   "Include at least one number.": "err.passwordNumber",
+  "Fill this in so you can find it later.": "err.fillThis",
+  "Add what you want to recall.": "err.addRecall",
+  "Keep it under 300 characters.": "err.under300",
+  "Your session has ended. Please sign in again.": "err.session",
+  "You don't have access to that.": "err.permission",
+  "We couldn't find that item. It may have been deleted.": "err.notFound",
+  "That already exists.": "err.duplicate",
+  "Some details aren't valid. Check them and try again.": "err.invalid",
+  "This is still linked to other items, so it can't be removed yet.": "err.linked",
 };
 
 export function translateKnown(locale: Locale, english: string | undefined): string | undefined {

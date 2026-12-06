@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import type { MethodSpace } from "@/config/methodSpaces";
 import { friendlyDataError } from "@/lib/data/errors";
 import { isDue, useDeleteMethodItem, type MethodItem } from "@/lib/data/methodItems";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -25,6 +26,7 @@ interface Props {
 
 /** The person's own saved items for this method: add, edit, delete. */
 export function MethodCollection({ userId, techniqueId, spec, items, icon }: Props) {
+  const { t, tp, tk } = useI18n();
   const [dialog, setDialog] = useState<MethodDialogState | null>(null);
   const [toDelete, setToDelete] = useState<MethodItem | null>(null);
   const remove = useDeleteMethodItem(userId, techniqueId);
@@ -33,10 +35,10 @@ export function MethodCollection({ userId, techniqueId, spec, items, icon }: Pro
     if (!toDelete) return;
     try {
       await remove.mutateAsync(toDelete.id);
-      toast.success("Deleted");
+      toast.success(t("mw.c.deleted"));
       setToDelete(null);
     } catch (error) {
-      toast.error(friendlyDataError(error));
+      toast.error(tk(friendlyDataError(error)) ?? "");
     }
   };
 
@@ -45,11 +47,11 @@ export function MethodCollection({ userId, techniqueId, spec, items, icon }: Pro
       {items.length === 0 ? (
         <EmptyState
           icon={icon}
-          title={`Your ${spec.plural} live here`}
+          title={t("mw.c.live", { plural: spec.plural })}
           description={spec.emptyText}
           action={
             <Button onClick={() => setDialog({ mode: "create" })}>
-              <Plus aria-hidden="true" /> Add your first {spec.noun}
+              <Plus aria-hidden="true" /> {t("mw.c.addFirst", { noun: spec.noun })}
             </Button>
           }
         />
@@ -57,10 +59,10 @@ export function MethodCollection({ userId, techniqueId, spec, items, icon }: Pro
         <>
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm font-semibold text-muted-foreground">
-              {items.length} {items.length === 1 ? spec.noun : spec.plural}
+              {tp("mw.c.count", items.length, { noun: spec.noun, plural: spec.plural })}
             </p>
             <Button onClick={() => setDialog({ mode: "create" })}>
-              <Plus aria-hidden="true" /> New {spec.noun}
+              <Plus aria-hidden="true" /> {t("mw.c.new", { noun: spec.noun })}
             </Button>
           </div>
           <ul className="stagger space-y-3">
@@ -72,12 +74,12 @@ export function MethodCollection({ userId, techniqueId, spec, items, icon }: Pro
                   </p>
                   <div className="flex shrink-0 items-center gap-1">
                     <Badge variant={isDue(item) ? "default" : "outline"}>
-                      {isDue(item) ? "Due" : "Scheduled"}
+                      {isDue(item) ? t("mw.c.due") : t("mw.c.scheduled")}
                     </Badge>
                     <Button
                       variant="ghost"
                       size="icon"
-                      aria-label={`Edit ${spec.noun}: ${item.prompt}`}
+                      aria-label={t("mw.c.editAria", { noun: spec.noun, prompt: item.prompt })}
                       onClick={() => setDialog({ mode: "edit", item })}
                     >
                       <Pencil aria-hidden="true" />
@@ -85,7 +87,7 @@ export function MethodCollection({ userId, techniqueId, spec, items, icon }: Pro
                     <Button
                       variant="ghost"
                       size="icon"
-                      aria-label={`Delete ${spec.noun}: ${item.prompt}`}
+                      aria-label={t("mw.c.deleteAria", { noun: spec.noun, prompt: item.prompt })}
                       onClick={() => setToDelete(item)}
                     >
                       <Trash2 aria-hidden="true" />
@@ -112,9 +114,9 @@ export function MethodCollection({ userId, techniqueId, spec, items, icon }: Pro
       <ConfirmDeleteDialog
         open={toDelete !== null}
         onOpenChange={(open) => !open && !remove.isPending && setToDelete(null)}
-        title={`Delete this ${spec.noun}?`}
-        description="It will be removed from your collection and from review. This can't be undone."
-        confirmLabel="Delete"
+        title={t("mw.c.deleteTitle", { noun: spec.noun })}
+        description={t("mw.c.deleteText")}
+        confirmLabel={t("mw.c.delete")}
         pending={remove.isPending}
         onConfirm={() => void confirmDelete()}
       />
