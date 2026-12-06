@@ -159,4 +159,30 @@ export const contentPT: Record<string, string> = {
   "future.1": "O trajeto diário",
   "future.2": "Seu parque favorito",
   "future.3": "Uma cidade que você ama",
+  "level.Advanced": "Avançado",
+  "train.visual.name": "Memória visual",
+  "train.visual.description": "Lembre posições, cores e formas depois de uma olhada rápida.",
+  "train.visual.skill0": "Lembrança espacial",
+  "train.visual.skill1": "Atenção ao detalhe",
+  "train.sequence.name": "Memória de sequências",
+  "train.sequence.description":
+    "Segure uma ordem na mente — dígitos, passos e padrões — e reproduza-a.",
+  "train.sequence.skill0": "Ordenação",
+  "train.sequence.skill1": "Memória de trabalho",
+  "train.words.name": "Memória de palavras",
+  "train.words.description":
+    "Estude uma lista de palavras e depois lembre quantas puder, de frente para trás e de trás para frente.",
+  "train.words.skill0": "Lembrança verbal",
+  "train.words.skill1": "Imaginação visual",
+  "train.association.name": "Desafio de associações",
+  "train.association.description":
+    "Una ideias sem relação com um elo vívido e reconstrua as conexões de memória.",
+  "train.association.skill0": "Associar",
+  "train.association.skill1": "Criatividade",
+  "pool.words":
+    "lanterna|violino|bordo|cometa|porto|travesseiro|âncora|botão|prado|vela|pimenta|escada|mármore|orquídea|sela|trovão|noz|falcão|cobertor|bússola|golfinho|pena|geleira|martelo|ilha|selva|chaleira|limão|ímã|agulha|ostra|lápis|quartzo|fita|aranha|túnel|veludo|janela|iogurte|zíper",
+  "pool.pairs":
+    "Canguru~Relógio de bolso|Colher~Trovão|Farol~Banana|Piano~Geleira|Cachecol~Foguete|Cacto~Violino|Âncora~Panqueca|Telescópio~Sanduíche|Bicicleta~Vulcão|Travesseiro~Dragão|Bússola~Limão|Escada~Polvo",
+  "art.words": "lanterna|violino|bordo|cometa|porto",
+  "art.pair": "Canguru|Relógio de bolso",
 };

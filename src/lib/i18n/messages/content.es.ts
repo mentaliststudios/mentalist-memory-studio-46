@@ -159,4 +159,30 @@ export const contentES: Record<string, string> = {
   "future.1": "El trayecto diario",
   "future.2": "Tu parque favorito",
   "future.3": "Una ciudad que amas",
+  "level.Advanced": "Avanzado",
+  "train.visual.name": "Memoria visual",
+  "train.visual.description": "Recuerda posiciones, colores y formas después de un vistazo rápido.",
+  "train.visual.skill0": "Recuerdo espacial",
+  "train.visual.skill1": "Atención al detalle",
+  "train.sequence.name": "Memoria de secuencias",
+  "train.sequence.description":
+    "Retén un orden en la mente —dígitos, pasos y patrones— y repítelo.",
+  "train.sequence.skill0": "Ordenar",
+  "train.sequence.skill1": "Memoria de trabajo",
+  "train.words.name": "Memoria de palabras",
+  "train.words.description":
+    "Estudia una lista de palabras y luego recuerda tantas como puedas, hacia delante y hacia atrás.",
+  "train.words.skill0": "Recuerdo verbal",
+  "train.words.skill1": "Imaginería",
+  "train.association.name": "Reto de asociaciones",
+  "train.association.description":
+    "Une ideas sin relación con un vínculo vívido y reconstruye las conexiones de memoria.",
+  "train.association.skill0": "Vincular",
+  "train.association.skill1": "Creatividad",
+  "pool.words":
+    "linterna|violín|arce|cometa|puerto|almohada|ancla|botón|prado|vela|pimienta|escalera|mármol|orquídea|montura|trueno|nuez|halcón|manta|brújula|delfín|pluma|glaciar|martillo|isla|selva|tetera|limón|imán|aguja|ostra|lápiz|cuarzo|cinta|araña|túnel|terciopelo|ventana|yogur|cremallera",
+  "pool.pairs":
+    "Canguro~Reloj de bolsillo|Cuchara~Trueno|Faro~Plátano|Piano~Glaciar|Bufanda~Cohete|Cactus~Violín|Ancla~Tortita|Telescopio~Sándwich|Bicicleta~Volcán|Almohada~Dragón|Brújula~Limón|Escalera~Pulpo",
+  "art.words": "linterna|violín|arce|cometa|puerto",
+  "art.pair": "Canguro|Reloj de bolsillo",
 };

@@ -1,5 +1,7 @@
 import type { MethodSpace } from "@/config/methodSpaces";
 import type { Technique } from "@/config/techniques";
+import type { TrainingCategory } from "@/config/training";
+import { ASSOCIATION_POOL, WORD_POOL, type Pair } from "@/lib/training/exercises";
 
 type Lookup = (key: string, fallback: string) => string;
 
@@ -41,4 +43,27 @@ export function spaceText(tt: Lookup, id: string, s: MethodSpace): MethodSpace {
       ...(notes ? { notes: f("exampleNotes", notes) } : {}),
     },
   };
+}
+
+/** A training category's texts in the active language. */
+export function trainingText(tt: Lookup, c: TrainingCategory) {
+  return {
+    name: tt(`train.${c.id}.name`, c.name),
+    description: tt(`train.${c.id}.description`, c.description),
+    skills: c.skills.map((skill, i) => tt(`train.${c.id}.skill${i}`, skill)),
+  };
+}
+
+/** The word list for the active language (English when no translation exists). */
+export function wordPool(tt: Lookup): string[] {
+  return tt("pool.words", WORD_POOL.join("|")).split("|");
+}
+
+/** Cue/partner pairs for the active language. */
+export function pairPool(tt: Lookup): Pair[] {
+  const raw = tt("pool.pairs", ASSOCIATION_POOL.map((p) => `${p.cue}~${p.partner}`).join("|"));
+  return raw.split("|").map((item) => {
+    const [cue = "", partner = ""] = item.split("~");
+    return { cue, partner };
+  });
 }

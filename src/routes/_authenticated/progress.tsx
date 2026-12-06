@@ -30,14 +30,11 @@ import { accentStyles, type Accent } from "@/lib/accents";
 import { useSessionUser } from "@/lib/auth/use-session-user";
 import { activityQuery } from "@/lib/data/activity";
 import { myProfileQuery } from "@/lib/data/profile";
-import {
-  calendarKeys,
-  formatDuration,
-  formatShortDate,
-  intensity,
-  pluralize,
-} from "@/lib/data/stats";
+import { calendarKeys, formatDuration, formatShortDate, intensity } from "@/lib/data/stats";
 import { summarizePractice } from "@/lib/data/summary";
+import type { MessageKey } from "@/lib/i18n";
+import { techniqueText, trainingText } from "@/lib/i18n/content";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/progress")({
@@ -71,22 +68,23 @@ const legendShades = ["bg-surface-2", "bg-rose", "bg-primary-glow", "bg-primary"
 
 type MilestoneId = "first-session" | "first-palace" | "streak-3" | "technique-explorer";
 
-const milestones: { id: MilestoneId; title: string; icon: typeof Star; accent: Accent }[] = [
-  { id: "first-session", title: "First session", icon: Star, accent: "brand" },
-  { id: "first-palace", title: "First palace", icon: Castle, accent: "mint" },
-  { id: "streak-3", title: "3-day streak", icon: Flame, accent: "sun" },
+const milestones: { id: MilestoneId; title: MessageKey; icon: typeof Star; accent: Accent }[] = [
+  { id: "first-session", title: "pg.m.first-session", icon: Star, accent: "brand" },
+  { id: "first-palace", title: "pg.m.first-palace", icon: Castle, accent: "mint" },
+  { id: "streak-3", title: "pg.m.streak-3", icon: Flame, accent: "sun" },
   // No saved data tracks technique lessons yet, so this one stays locked for now.
-  { id: "technique-explorer", title: "Technique explorer", icon: Medal, accent: "blush" },
+  { id: "technique-explorer", title: "pg.m.technique-explorer", icon: Medal, accent: "blush" },
 ];
 
-const ratingLabels: Record<string, string> = {
-  again: "Forgot",
-  hard: "Hard",
-  good: "Good",
-  easy: "Easy",
+const ratingLabels: Record<string, MessageKey> = {
+  again: "mw.r.again",
+  hard: "mw.r.hard",
+  good: "mw.r.good",
+  easy: "mw.r.easy",
 };
 
 function ProgressPage() {
+  const { t, tp, tt } = useI18n();
   const user = useSessionUser();
   const { data: profile } = useSuspenseQuery(myProfileQuery(user.id));
   const { data: activity } = useSuspenseQuery(activityQuery(user.id));
@@ -106,48 +104,48 @@ function ProgressPage() {
   return (
     <div className="space-y-10 md:space-y-12">
       <PageHeader
-        eyebrow="Your journey"
-        title="Progress"
+        eyebrow={t("pg.eyebrow")}
+        title={t("pg.title")}
         icon={TrendingUp}
         accent="blush"
-        description="Real statistics appear here as you practice — nothing is filled in for you."
+        description={t("pg.desc")}
       />
 
       <section aria-labelledby="at-a-glance">
         <h2 id="at-a-glance" className="sr-only">
-          At a glance
+          {t("pg.glance")}
         </h2>
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <StatPlaceholder
             icon={Flame}
-            label="Streak"
-            hint="Starts with your first day of practice"
-            value={hasSessions ? pluralize(summary.currentStreak, "day") : null}
-            valueHint={`Best: ${pluralize(summary.longestStreak, "day")}`}
+            label={t("dash.stat.streak")}
+            hint={t("pg.streakHint")}
+            value={hasSessions ? tp("unit.day", summary.currentStreak) : null}
+            valueHint={t("dash.stat.streakBest", { best: tp("unit.day", summary.longestStreak) })}
             accent="sun"
           />
           <StatPlaceholder
             icon={Play}
-            label="Training sessions"
-            hint="Counted when you finish a session"
+            label={t("pg.sessions")}
+            hint={t("pg.sessionsHint")}
             value={hasSessions ? String(summary.sessionCount) : null}
-            valueHint="Completed"
+            valueHint={t("pg.completed")}
             accent="brand"
           />
           <StatPlaceholder
             icon={Clock}
-            label="Training time"
-            hint="Measured while you train"
+            label={t("dash.stat.time")}
+            hint={t("pg.timeHint")}
             value={summary.totalSeconds > 0 ? formatDuration(summary.totalSeconds) : null}
-            valueHint="Across completed sessions"
+            valueHint={t("pg.timeValue")}
             accent="mint"
           />
           <StatPlaceholder
             icon={RotateCcw}
-            label="Reviews"
-            hint="Logged as you recall items"
+            label={t("dash.stat.reviews")}
+            hint={t("pg.reviewsHint")}
             value={activity.reviewEventCount ? String(activity.reviewEventCount) : null}
-            valueHint="Recall attempts logged"
+            valueHint={t("pg.reviewsValue")}
             accent="blush"
           />
         </div>
@@ -158,17 +156,18 @@ function ProgressPage() {
         <section aria-labelledby="frequency" className="panel p-5 md:p-6 lg:col-span-3">
           <SectionHeader
             id="frequency"
-            title="Practice frequency"
-            description={`The last ${WEEKS} weeks. Days color in as you practice.`}
+            title={t("pg.freq")}
+            description={t("pg.freqText", { weeks: WEEKS })}
           />
           <div
             className="overflow-hidden"
             role="img"
-            aria-label={`Practice calendar for the last ${WEEKS} weeks: ${
-              activeDays
-                ? `practiced on ${pluralize(activeDays, "day")}`
-                : "no practice recorded yet"
-            }`}
+            aria-label={t("pg.calAria", {
+              weeks: WEEKS,
+              status: activeDays
+                ? t("pg.calActive", { days: tp("unit.day", activeDays) })
+                : t("pg.calNone"),
+            })}
           >
             <div
               className="grid max-w-[26rem] grid-flow-col grid-rows-7 gap-1 sm:gap-1.5"
@@ -194,32 +193,28 @@ function ProgressPage() {
             <span className="flex items-center gap-1.5">
               <CalendarDays className="size-4" aria-hidden="true" />
               {activeDays
-                ? `${pluralize(activeDays, "practice day")} in the last ${WEEKS} weeks`
-                : "No practice recorded yet"}
+                ? t("pg.daysIn", { days: tp("unit.practiceDay", activeDays), weeks: WEEKS })
+                : t("pg.none")}
             </span>
             <span className="flex items-center gap-1.5" aria-hidden="true">
-              Less
+              {t("pg.less")}
               {legendShades.map((s) => (
                 <span key={s} className={cn("size-3 rounded-sm", s)} />
               ))}
-              More
+              {t("pg.more")}
             </span>
           </div>
         </section>
 
         {/* Accuracy */}
         <section aria-labelledby="accuracy" className="panel p-5 md:p-6 lg:col-span-2">
-          <SectionHeader
-            id="accuracy"
-            title="Accuracy by exercise"
-            description="Your recall rate for each skill."
-          />
+          <SectionHeader id="accuracy" title={t("pg.acc")} description={t("pg.accText")} />
           <div className="space-y-5">
             {trainingCategories.map((c) => (
               <ProgressIndicator
                 key={c.id}
                 value={summary.accuracy.get(c.id) ?? null}
-                label={c.name}
+                label={trainingText(tt, c).name}
               />
             ))}
           </div>
@@ -228,14 +223,17 @@ function ProgressPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <section aria-labelledby="history">
-          <SectionHeader id="history" title="Practice history" />
+          <SectionHeader id="history" title={t("pg.history")} />
           {hasSessions ? (
             <ul className="panel divide-y divide-border p-2">
               {activity.sessions.slice(0, 8).map((s) => {
-                const name =
-                  trainingCategories.find((c) => c.id === s.activity_key)?.name ??
-                  techniques.find((t) => t.id === s.activity_key)?.name ??
-                  "Training session";
+                const category = trainingCategories.find((c) => c.id === s.activity_key);
+                const technique = techniques.find((x) => x.id === s.activity_key);
+                const name = category
+                  ? trainingText(tt, category).name
+                  : technique
+                    ? techniqueText(tt, technique).name
+                    : t("pg.sessionFallback");
                 return (
                   <li key={s.id} className="flex items-center gap-3 p-3">
                     <span
@@ -253,7 +251,7 @@ function ProgressPage() {
                       <span className="block text-xs text-muted-foreground">
                         {formatDuration(s.duration_seconds)}
                         {s.total_items && s.correct_items !== null
-                          ? ` · ${s.correct_items}/${s.total_items} correct`
+                          ? ` · ${t("pg.correct", { c: s.correct_items, t: s.total_items })}`
                           : ""}
                       </span>
                     </span>
@@ -267,30 +265,34 @@ function ProgressPage() {
           ) : (
             <EmptyState
               icon={History}
-              title="Your story starts here"
-              description="Every session you complete will be listed here, with what you practiced and how it went."
+              title={t("pg.story")}
+              description={t("pg.storyText")}
               action={
                 <Button asChild variant="soft">
-                  <Link to="/training">Go to training</Link>
+                  <Link to="/training">{t("pg.goTraining")}</Link>
                 </Button>
               }
             />
           )}
         </section>
         <section aria-labelledby="reviews">
-          <SectionHeader id="reviews" title="Review activity" />
+          <SectionHeader id="reviews" title={t("pg.reviewAct")} />
           {activity.scheduledItemCount || activity.reviewEventCount ? (
             <div className="panel space-y-3 p-5">
               <p className="text-sm font-bold text-foreground">
-                {pluralize(activity.reviewsDue, "item")} due now ·{" "}
-                {pluralize(activity.reviewEventCount, "review")} logged
+                {t("pg.dueLogged", {
+                  due: tp("unit.item", activity.reviewsDue),
+                  logged: tp("unit.review", activity.reviewEventCount),
+                })}
               </p>
               {activity.recentReviews.length ? (
                 <ul className="divide-y divide-border">
                   {activity.recentReviews.map((r) => (
                     <li key={r.id} className="flex items-center justify-between py-2 text-sm">
                       <span className="font-semibold text-foreground">
-                        {ratingLabels[r.rating] ?? r.rating}
+                        {ratingLabels[r.rating]
+                          ? t(ratingLabels[r.rating] as MessageKey)
+                          : r.rating}
                       </span>
                       <span className="text-xs text-muted-foreground">
                         {formatShortDate(r.reviewed_at, timeZone)}
@@ -304,8 +306,8 @@ function ProgressPage() {
             <EmptyState
               icon={RotateCcw}
               accent="mint"
-              title="Nothing to review yet"
-              description="Once you memorize something, Mentalist will help you revisit it at the right moments."
+              title={t("mw.nothing")}
+              description={t("pg.nothingText")}
             />
           )}
         </section>
@@ -315,11 +317,11 @@ function ProgressPage() {
       <section aria-labelledby="milestones" className="rounded-3xl bg-surface-2 p-5 md:p-6">
         <SectionHeader
           id="milestones"
-          title="Milestones to unlock"
+          title={t("pg.miles")}
           description={
             earnedCount
-              ? `${earnedCount} of ${milestones.length} earned from your saved activity.`
-              : "A preview of what's ahead — nothing has been earned yet."
+              ? t("pg.milesEarned", { earned: earnedCount, total: milestones.length })
+              : t("pg.milesNone")
           }
           action={<Award className="size-6 text-primary" aria-hidden="true" />}
         />
@@ -347,14 +349,14 @@ function ProgressPage() {
                     </span>
                   )}
                 </span>
-                <span className="mt-3 text-sm font-bold text-foreground">{m.title}</span>
+                <span className="mt-3 text-sm font-bold text-foreground">{t(m.title)}</span>
                 <span
                   className={cn(
                     "text-xs",
                     earned ? "font-bold text-primary" : "text-muted-foreground",
                   )}
                 >
-                  {earned ? "Earned" : "Locked"}
+                  {earned ? t("pg.earned") : t("pg.locked")}
                 </span>
               </li>
             );

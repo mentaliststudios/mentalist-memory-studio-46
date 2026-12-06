@@ -14,6 +14,8 @@ import {
   type TrainingCategoryId,
 } from "@/config/training";
 import { accentStyles } from "@/lib/accents";
+import { trainingText } from "@/lib/i18n/content";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/training")({
@@ -36,10 +38,10 @@ export const Route = createFileRoute("/_authenticated/training")({
 });
 
 const howItWorks = [
-  { icon: MousePointerClick, label: "Pick a skill" },
-  { icon: Gauge, label: "Choose a level" },
-  { icon: Trophy, label: "Beat your own best" },
-];
+  { icon: MousePointerClick, label: "tr.how.pick" },
+  { icon: Gauge, label: "tr.how.level" },
+  { icon: Trophy, label: "tr.how.beat" },
+] as const;
 
 /* Decorative mini visuals — each category gets its own identity. */
 function VisualMemoryArt() {
@@ -83,13 +85,10 @@ function SequenceArt() {
 }
 
 function WordsArt() {
-  const words = [
-    { w: "lantern", c: "-rotate-3" },
-    { w: "violin", c: "rotate-2" },
-    { w: "maple", c: "rotate-1" },
-    { w: "comet", c: "-rotate-2" },
-    { w: "harbor", c: "rotate-3" },
-  ];
+  const { tt } = useI18n();
+  const tilt = ["-rotate-3", "rotate-2", "rotate-1", "-rotate-2", "rotate-3"];
+  const names = tt("art.words", "lantern|violin|maple|comet|harbor").split("|");
+  const words = names.map((w, i) => ({ w, c: tilt[i % tilt.length] ?? "" }));
   return (
     <div className="flex h-full flex-wrap content-center items-center justify-center gap-2 p-5">
       {words.map(({ w, c }) => (
@@ -108,10 +107,12 @@ function WordsArt() {
 }
 
 function AssociationArt() {
+  const { tt } = useI18n();
+  const [cue = "", partner = ""] = tt("art.pair", "Kangaroo|Pocket watch").split("|");
   return (
     <div className="flex h-full items-center justify-center gap-2 p-5">
       <span className="rounded-xl bg-card px-3 py-2 text-sm font-bold text-blush-foreground shadow-soft">
-        Kangaroo
+        {cue}
       </span>
       <span className="h-0.5 w-6 rounded-full bg-blush-foreground/40 sm:w-10" />
       <span className="grid size-9 place-items-center rounded-full bg-blush-foreground text-primary-foreground">
@@ -119,7 +120,7 @@ function AssociationArt() {
       </span>
       <span className="h-0.5 w-6 rounded-full bg-blush-foreground/40 sm:w-10" />
       <span className="rounded-xl bg-card px-3 py-2 text-sm font-bold text-blush-foreground shadow-soft">
-        Pocket watch
+        {partner}
       </span>
     </div>
   );
@@ -139,6 +140,8 @@ function TrainingCard({
   category: TrainingCategory;
   onStart: (id: TrainingCategoryId) => void;
 }) {
+  const { t, tt } = useI18n();
+  const text = trainingText(tt, category);
   const Art = art[category.id];
   const styles = accentStyles[category.accent];
   return (
@@ -151,11 +154,11 @@ function TrainingCard({
           <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", styles.icon)}>
             <category.icon className="size-5" aria-hidden="true" />
           </span>
-          <h2 className="text-xl font-extrabold text-foreground">{category.name}</h2>
+          <h2 className="text-xl font-extrabold text-foreground">{text.name}</h2>
         </div>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{category.description}</p>
-        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Skills trained">
-          {category.skills.map((s) => (
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text.description}</p>
+        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t("tr.skillsAria")}>
+          {text.skills.map((s) => (
             <li key={s}>
               <Badge variant="outline">{s}</Badge>
             </li>
@@ -164,7 +167,7 @@ function TrainingCard({
 
         <div className="mt-5 rounded-xl bg-background p-3">
           <p className="text-[11px] font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
-            Levels
+            {t("tr.levels")}
           </p>
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {difficultyLevels.map((level) => (
@@ -172,18 +175,16 @@ function TrainingCard({
                 key={level}
                 className="flex items-center gap-1 rounded-lg border border-border bg-card px-2 py-1 text-xs font-bold text-muted-foreground"
               >
-                <span>{level}</span>
+                <span>{tt(`level.${level}`, level)}</span>
               </li>
             ))}
           </ul>
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-          <span className="text-xs font-semibold text-muted-foreground">
-            Saved to your progress
-          </span>
+          <span className="text-xs font-semibold text-muted-foreground">{t("tr.saved")}</span>
           <Button variant="soft" onClick={() => onStart(category.id)}>
-            Train <ArrowRight aria-hidden="true" />
+            {t("tr.train")} <ArrowRight aria-hidden="true" />
           </Button>
         </div>
       </div>
@@ -192,23 +193,24 @@ function TrainingCard({
 }
 
 function TrainingPage() {
+  const { t } = useI18n();
   const [active, setActive] = useState<TrainingCategoryId | null>(null);
   return (
     <div className="space-y-10 md:space-y-12">
       <PageHeader
-        eyebrow="Training hub"
-        title="Memory Training"
+        eyebrow={t("tr.eyebrow")}
+        title={t("tr.title")}
         icon={Target}
         accent="mint"
-        description="Short, focused workouts for different memory skills. Pick one and make it a habit."
+        description={t("tr.desc")}
       />
 
-      <ol className="flex flex-wrap items-center gap-2 sm:gap-3" aria-label="How training works">
+      <ol className="flex flex-wrap items-center gap-2 sm:gap-3" aria-label={t("tr.howAria")}>
         {howItWorks.map((step, i) => (
           <li key={step.label} className="flex items-center gap-2 sm:gap-3">
             <span className="flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-sm font-bold text-foreground">
               <step.icon className="size-4 text-primary" aria-hidden="true" />
-              {step.label}
+              {t(step.label)}
             </span>
             {i < howItWorks.length - 1 && (
               <ArrowRight

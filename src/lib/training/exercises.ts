@@ -120,8 +120,12 @@ export const WORD_LEVELS: Record<
   Advanced: { count: 8, studyMs: 20000, backward: true, rounds: 2 },
 };
 
-export function pickWords(count: number, random: Random = Math.random): string[] {
-  return shuffle(WORD_POOL, random).slice(0, count);
+export function pickWords(
+  count: number,
+  random: Random = Math.random,
+  pool: readonly string[] = WORD_POOL,
+): string[] {
+  return shuffle(pool, random).slice(0, count);
 }
 
 export function parseWords(text: string): string[] {
@@ -182,8 +186,12 @@ export const ASSOCIATION_LEVELS: Record<
   Advanced: { pairs: 8, studyMs: 30000, rounds: 2 },
 };
 
-export function pickPairs(count: number, random: Random = Math.random): Pair[] {
-  return shuffle(ASSOCIATION_POOL, random).slice(0, count);
+export function pickPairs(
+  count: number,
+  random: Random = Math.random,
+  pool: readonly Pair[] = ASSOCIATION_POOL,
+): Pair[] {
+  return shuffle(pool, random).slice(0, count);
 }
 
 /** Sums round results into one session result. */
