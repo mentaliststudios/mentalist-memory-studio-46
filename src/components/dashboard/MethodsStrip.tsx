@@ -5,16 +5,18 @@ import { Badge } from "@/components/ui/badge";
 import { lessons } from "@/config/lessons";
 import { techniques } from "@/config/techniques";
 import { accentStyles } from "@/lib/accents";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 /** Swipeable row of the memory methods, with a clear "lesson ready" or "soon" state. */
 export function MethodsStrip() {
+  const { t: tr } = useI18n();
   return (
     <section aria-labelledby="methods-strip">
       <SectionHeader
         id="methods-strip"
-        title="Memory methods"
-        description="The techniques memory champions use."
+        title={tr("dash.methods")}
+        description={tr("dash.methodsText")}
       />
       <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
         {techniques.map((t) => {
@@ -38,7 +40,7 @@ export function MethodsStrip() {
                   {t.name}
                 </span>
                 <Badge variant={ready ? "default" : "outline"} className="mt-auto self-start">
-                  {ready ? "Lesson ready" : "Soon"}
+                  {ready ? tr("dash.lessonReady") : tr("dash.soon")}
                 </Badge>
               </Link>
             </li>

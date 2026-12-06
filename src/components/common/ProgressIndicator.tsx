@@ -1,3 +1,4 @@
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 interface ProgressIndicatorProps {
@@ -13,12 +14,13 @@ export function ProgressIndicator({
   value,
   label,
   variant = "bar",
-  emptyLabel = "No data yet",
+  emptyLabel,
   className,
 }: ProgressIndicatorProps) {
+  const { t } = useI18n();
   const hasValue = value !== null;
   const clamped = hasValue ? Math.min(100, Math.max(0, value)) : 0;
-  const valueText = hasValue ? `${Math.round(clamped)}%` : emptyLabel;
+  const valueText = hasValue ? `${Math.round(clamped)}%` : (emptyLabel ?? t("common.noData"));
 
   if (variant === "ring") {
     const r = 26;

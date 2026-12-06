@@ -21,6 +21,31 @@ export function translate(
   );
 }
 
+/** Looks up a key that is not statically known (dynamic content); returns `fallback` when missing. */
+export function translateLoose(
+  locale: Locale,
+  key: string,
+  fallback: string,
+  params?: Record<string, string | number>,
+): string {
+  const template = (MESSAGES[locale] as Record<string, string>)[key] ?? fallback;
+  if (!params) return template;
+  return template.replace(/\{(\w+)\}/g, (whole, name: string) =>
+    name in params ? String(params[name]) : whole,
+  );
+}
+
+/** Picks `<base>.one` or `<base>.other` by the language's plural rule; `{count}` is filled in. */
+export function translatePlural(
+  locale: Locale,
+  base: string,
+  count: number,
+  params?: Record<string, string | number>,
+): string {
+  const form = new Intl.PluralRules(locale).select(count) === "one" ? "one" : "other";
+  return translateLoose(locale, `${base}.${form}`, `${count}`, { count, ...params });
+}
+
 /**
  * Existing validators and the auth-error mapper produce English sentences. This maps those exact
  * sentences to message keys so they can be shown in the user's language without rewriting the
