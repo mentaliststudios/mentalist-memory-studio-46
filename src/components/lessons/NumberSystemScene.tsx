@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import type { SceneProps } from "@/components/lessons/PalaceScene";
 import { DIGIT_SOUNDS } from "@/lib/lessons/majorSystem";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 const PAIRS = [
@@ -13,6 +14,7 @@ const STEP_MS = 1200;
 
 /** The Number Systems lesson picture: digits become sounds, sounds become pictures, pictures form a chain. */
 export function NumberSystemScene({ stage, playing }: SceneProps) {
+  const { tt } = useI18n();
   const [lit, setLit] = useState(0);
 
   useEffect(() => {
@@ -34,7 +36,7 @@ export function NumberSystemScene({ stage, playing }: SceneProps) {
         <div className="animate-rise text-center">
           <p className="font-display text-6xl font-extrabold text-foreground">32</p>
           <p className="mt-2 text-sm font-semibold text-muted-foreground">
-            No picture. Nothing to hold on to.
+            {tt("sc.noPicture", "No picture. Nothing to hold on to.")}
           </p>
         </div>
       )}

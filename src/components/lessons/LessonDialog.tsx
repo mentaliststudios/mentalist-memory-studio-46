@@ -14,6 +14,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { lessonText } from "@/lib/i18n/content";
+import { useI18n } from "@/lib/i18n/preferences";
 import { lessons } from "@/config/lessons";
 import { ArrowRight } from "lucide-react";
 import { useState, type ComponentType } from "react";
@@ -39,17 +41,19 @@ interface LessonDialogProps {
 }
 
 export function LessonDialog({ techniqueId, onClose, onContinue }: LessonDialogProps) {
+  const { t, tt } = useI18n();
   const [dontShowAgain, setDontShowAgain] = useState(false);
-  const lesson = techniqueId ? lessons[techniqueId] : undefined;
+  const raw = techniqueId ? lessons[techniqueId] : undefined;
+  const lesson = raw ? lessonText(tt, raw) : undefined;
   const Scene = techniqueId ? scenes[techniqueId] : undefined;
   return (
     <Dialog open={lesson !== undefined} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-h-[92dvh] overflow-y-auto rounded-2xl sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle className="text-xl font-extrabold">{lesson?.title} lesson</DialogTitle>
-          <DialogDescription>
-            A short, step-by-step lesson. Pause or move at your own pace.
-          </DialogDescription>
+          <DialogTitle className="text-xl font-extrabold">
+            {lesson ? t("lesson.dialogTitle", { name: lesson.title }) : ""}
+          </DialogTitle>
+          <DialogDescription>{t("lesson.dialogText")}</DialogDescription>
         </DialogHeader>
         {lesson && Scene ? <LessonPlayer lesson={lesson} Scene={Scene} /> : null}
         {onContinue ? (
@@ -61,10 +65,10 @@ export function LessonDialog({ techniqueId, onClose, onContinue }: LessonDialogP
                 checked={dontShowAgain}
                 onChange={(event) => setDontShowAgain(event.target.checked)}
               />
-              Don’t show this tutorial again
+              {t("lesson.dontShow")}
             </label>
             <Button onClick={() => onContinue(dontShowAgain)}>
-              Continue to practice <ArrowRight aria-hidden="true" />
+              {t("lesson.continue")} <ArrowRight aria-hidden="true" />
             </Button>
           </div>
         ) : null}

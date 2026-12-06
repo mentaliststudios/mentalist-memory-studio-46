@@ -1,15 +1,17 @@
 import { useEffect, useState } from "react";
 
 import type { SceneProps } from "@/components/lessons/PalaceScene";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 const ANSWER = "Canberra";
 const TYPE_STEP_MS = 140;
-const RATINGS = ["Forgot", "Hard", "Good", "Easy"];
+const RATINGS = ["again", "hard", "good", "easy"] as const;
 const GAPS = ["10 min", "1 day", "3 days", "a week+"];
 
 /** The Active Recall lesson picture: reread vs recall, a flashcard, honest rating, growing gaps. */
 export function RecallScene({ stage, playing }: SceneProps) {
+  const { t, tt } = useI18n();
   const [typed, setTyped] = useState(0);
 
   useEffect(() => {
@@ -51,9 +53,11 @@ export function RecallScene({ stage, playing }: SceneProps) {
       {stage >= 1 && stage <= 2 && (
         <div className="animate-rise w-full max-w-xs rounded-2xl border border-border bg-card p-5 text-center shadow-card">
           <p className="text-[11px] font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
-            Question
+            {tt("sc.question", "Question")}
           </p>
-          <p className="mt-1 text-lg font-extrabold text-foreground">Capital of Australia?</p>
+          <p className="mt-1 text-lg font-extrabold text-foreground">
+            {tt("sc.capitalQ", "Capital of Australia?")}
+          </p>
           <div className="relative mt-4 h-12">
             <p
               className={cn(
@@ -61,7 +65,7 @@ export function RecallScene({ stage, playing }: SceneProps) {
                 stage === 1 ? "opacity-100" : "opacity-0",
               )}
             >
-              {typedText || "Your answer…"}
+              {typedText || tt("sc.yourAnswer", "Your answer…")}
             </p>
             <p
               className={cn(
@@ -83,12 +87,12 @@ export function RecallScene({ stage, playing }: SceneProps) {
                 key={rating}
                 className={cn(
                   "rounded-lg px-2 py-1 text-[11px] font-bold",
-                  rating === "Good"
+                  rating === "good"
                     ? "bg-primary text-primary-foreground"
                     : "bg-surface-2 text-muted-foreground",
                 )}
               >
-                {rating}
+                {t(`mw.r.${rating}`)}
               </span>
             ))}
           </div>
@@ -98,7 +102,7 @@ export function RecallScene({ stage, playing }: SceneProps) {
       {stage >= 3 && (
         <div className="animate-rise w-full max-w-sm text-center">
           <p className="mb-3 text-xs font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
-            Next review comes back later each time
+            {tt("sc.next", "Next review comes back later each time")}
           </p>
           <ol className="flex items-center justify-center gap-1.5">
             {GAPS.map((gap, i) => (
@@ -107,7 +111,7 @@ export function RecallScene({ stage, playing }: SceneProps) {
                   className="animate-pop rounded-xl border-2 border-primary bg-card px-2.5 py-2 text-xs font-extrabold text-foreground"
                   style={{ animationDelay: `${i * 180}ms` }}
                 >
-                  {gap}
+                  {tt(`sc.gap.${i}`, gap)}
                 </span>
                 {i < GAPS.length - 1 && <span className="text-primary">→</span>}
               </li>

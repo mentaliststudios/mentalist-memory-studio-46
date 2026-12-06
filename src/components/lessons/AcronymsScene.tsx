@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import type { SceneProps } from "@/components/lessons/PalaceScene";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 const ITEMS = ["Huron", "Ontario", "Michigan", "Erie", "Superior"];
@@ -8,6 +9,7 @@ const STEP_MS = 1100;
 
 /** The Acronyms lesson picture: a list, its first letters, one word, then unpacking it again. */
 export function AcronymsScene({ stage, playing }: SceneProps) {
+  const { tt } = useI18n();
   const [lit, setLit] = useState(0);
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export function AcronymsScene({ stage, playing }: SceneProps) {
       aria-hidden="true"
     >
       <p className="text-[11px] font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
-        The Great Lakes
+        {tt("sc.lakes", "The Great Lakes")}
       </p>
       <ol className="flex flex-wrap justify-center gap-2">
         {ITEMS.map((item, i) => {
@@ -63,7 +65,9 @@ export function AcronymsScene({ stage, playing }: SceneProps) {
           </p>
         ) : (
           <p className="animate-rise text-sm font-semibold text-muted-foreground">
-            {initialsShown ? "Five first letters…" : "Five names to hold in your head"}
+            {initialsShown
+              ? tt("sc.fiveLetters", "Five first letters…")
+              : tt("sc.fiveNames", "Five names to hold in your head")}
           </p>
         )}
       </div>

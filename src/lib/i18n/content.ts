@@ -1,4 +1,6 @@
 import type { MethodSpace } from "@/config/methodSpaces";
+import type { Lesson, PracticeRound } from "@/config/lessons";
+import type { Practice } from "@/config/practices";
 import type { Technique } from "@/config/techniques";
 import type { TrainingCategory } from "@/config/training";
 import { ASSOCIATION_POOL, WORD_POOL, type Pair } from "@/lib/training/exercises";
@@ -66,4 +68,56 @@ export function pairPool(tt: Lookup): Pair[] {
     const [cue = "", partner = ""] = item.split("~");
     return { cue, partner };
   });
+}
+
+/** Splits a "|"-joined list stored in a content key; falls back to the English list. */
+const list = (tt: Lookup, key: string, fallback: readonly string[]) =>
+  tt(key, fallback.join("|")).split("|");
+
+function localizeRound(tt: Lookup, base: string, round: PracticeRound): PracticeRound {
+  const prompt = tt(`${base}.prompt`, round.prompt);
+  const placeholder = tt(`${base}.placeholder`, round.placeholder);
+  return "letters" in round
+    ? { prompt, placeholder, letters: list(tt, `${base}.letters`, round.letters) }
+    : {
+        ...round,
+        prompt,
+        placeholder,
+        items: list(tt, `${base}.items`, round.items),
+      };
+}
+
+/** A lesson with its title, step texts, button label and "try it now" round in the active language. */
+export function lessonText(tt: Lookup, lesson: Lesson): Lesson {
+  const id = lesson.techniqueId;
+  return {
+    ...lesson,
+    title: tt(`lesson.${id}.title`, lesson.title),
+    steps: lesson.steps.map((step, i) => ({
+      ...step,
+      title: tt(`lesson.${id}.s${i}.title`, step.title),
+      caption: tt(`lesson.${id}.s${i}.caption`, step.caption),
+    })),
+    ...(lesson.cta
+      ? { cta: { ...lesson.cta, label: tt(`lesson.${id}.cta`, lesson.cta.label) } }
+      : {}),
+    ...(lesson.practice
+      ? { practice: localizeRound(tt, `lesson.${id}.practice`, lesson.practice) }
+      : {}),
+  };
+}
+
+/** A method's practice (route description, noun, rounds) in the active language. */
+export function practiceText(tt: Lookup, id: string, practice: Practice): Practice {
+  if (practice.kind === "route") {
+    return { ...practice, description: tt(`rp.${id}.description`, practice.description) };
+  }
+  if (practice.kind === "rounds") {
+    return {
+      ...practice,
+      noun: tt(`rp.${id}.noun`, practice.noun),
+      rounds: practice.rounds.map((round, i) => localizeRound(tt, `rp.${id}.${i}`, round)),
+    };
+  }
+  return practice;
 }

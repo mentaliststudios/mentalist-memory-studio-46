@@ -4,6 +4,7 @@ import { RoundPractice, roundSummary } from "@/components/lessons/RoundPractice"
 import { StudyProgress } from "@/components/palace/StudyProgress";
 import { Button } from "@/components/ui/button";
 import type { PracticeRound } from "@/config/lessons";
+import { useI18n } from "@/lib/i18n/preferences";
 
 interface PracticeRoundsProps {
   rounds: PracticeRound[];
@@ -14,6 +15,7 @@ interface PracticeRoundsProps {
 
 /** Runs a method's practice: one round at a time, each must be solved, then a summary. */
 export function PracticeRounds({ rounds, noun, onClose }: PracticeRoundsProps) {
+  const { t } = useI18n();
   const [index, setIndex] = useState(0);
   const [solved, setSolved] = useState(false);
   const [phrases, setPhrases] = useState<string[]>([]);
@@ -43,7 +45,7 @@ export function PracticeRounds({ rounds, noun, onClose }: PracticeRoundsProps) {
     return (
       <div className="animate-rise space-y-4">
         <p className="text-lg font-extrabold text-foreground">
-          Done! You built {phrases.length} {noun}.
+          {t("prac.done", { count: phrases.length, noun })}
         </p>
         <ul className="space-y-2">
           {rounds.map((r, i) => (
@@ -53,13 +55,11 @@ export function PracticeRounds({ rounds, noun, onClose }: PracticeRoundsProps) {
             </li>
           ))}
         </ul>
-        <p className="text-sm text-muted-foreground">
-          Say them out loud, then try again tomorrow without looking.
-        </p>
+        <p className="text-sm text-muted-foreground">{t("prac.sayAloud")}</p>
         <div className="flex flex-wrap gap-2">
-          <Button onClick={onClose}>Done</Button>
+          <Button onClick={onClose}>{t("pal.rc.done")}</Button>
           <Button variant="soft" onClick={restart}>
-            Practice again
+            {t("prac.again")}
           </Button>
         </div>
       </div>
@@ -71,12 +71,12 @@ export function PracticeRounds({ rounds, noun, onClose }: PracticeRoundsProps) {
       <StudyProgress
         current={index + 1}
         total={rounds.length}
-        label={`Round ${index + 1} of ${rounds.length}`}
+        label={t("prac.round", { n: index + 1, total: rounds.length })}
       />
       <RoundPractice key={index} round={round} onResult={handleResult} />
       <div className="flex justify-end">
         <Button onClick={next} disabled={!solved}>
-          {isLast ? "Finish" : "Next round"}
+          {isLast ? t("prac.finish") : t("tr.nextRound")}
         </Button>
       </div>
     </div>

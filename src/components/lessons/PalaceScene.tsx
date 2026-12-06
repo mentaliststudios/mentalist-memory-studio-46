@@ -1,6 +1,7 @@
 import { Apple, Egg, Fish, Milk, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 export interface SceneProps {
@@ -39,6 +40,7 @@ const RECALL_STEP_MS = 1500;
 
 /** The Memory Palace lesson picture: a floor plan, a route, images at the stops, and a walk-through. */
 export function PalaceScene({ stage, playing }: SceneProps) {
+  const { tt } = useI18n();
   const [recallIndex, setRecallIndex] = useState(0);
 
   useEffect(() => {
@@ -83,7 +85,7 @@ export function PalaceScene({ stage, playing }: SceneProps) {
             y={room.y + 16}
             className="fill-muted-foreground text-[9px] font-bold"
           >
-            {room.name}
+            {tt(`sc.room.${i}`, room.name)}
           </text>
         </g>
       ))}
@@ -147,8 +149,20 @@ export function PalaceScene({ stage, playing }: SceneProps) {
                 transitionDelay: stage === 2 ? `${i * 350}ms` : "0ms",
               }}
             >
-              <circle cx={stop.x + 24} cy={stop.y - 18} r={15} className="fill-surface-2 stroke-primary" strokeWidth={1.5} />
-              <Icon x={stop.x + 14} y={stop.y - 28} width={20} height={20} className="text-primary" />
+              <circle
+                cx={stop.x + 24}
+                cy={stop.y - 18}
+                r={15}
+                className="fill-surface-2 stroke-primary"
+                strokeWidth={1.5}
+              />
+              <Icon
+                x={stop.x + 14}
+                y={stop.y - 28}
+                width={20}
+                height={20}
+                className="text-primary"
+              />
             </g>
             <text
               x={stop.x + 24}
@@ -159,7 +173,7 @@ export function PalaceScene({ stage, playing }: SceneProps) {
                 labelShown(i) ? "opacity-100" : "opacity-0",
               )}
             >
-              {label}
+              {tt(`sc.item.${i}`, label)}
             </text>
           </g>
         );

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import type { SceneProps } from "@/components/lessons/PalaceScene";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 const CHAIN = [
@@ -14,6 +15,7 @@ const PICTURE = ["🥫", "🦘", "🐻"];
 
 /** The Visual Association lesson picture: a fact becomes a sound-alike, then a vivid image, then a chain. */
 export function AssociationScene({ stage, playing }: SceneProps) {
+  const { tt } = useI18n();
   const [lit, setLit] = useState(0);
 
   useEffect(() => {
@@ -36,7 +38,7 @@ export function AssociationScene({ stage, playing }: SceneProps) {
     >
       <div className="rounded-2xl border border-border bg-card px-6 py-3 text-center shadow-card">
         <p className="text-[11px] font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
-          Capital of Australia
+          {tt("sc.capital", "Capital of Australia")}
         </p>
         <p className="font-display text-3xl font-extrabold text-foreground sm:text-4xl">
           <span className={cn("transition-colors duration-500", stage >= 1 && "text-primary")}>
@@ -49,7 +51,7 @@ export function AssociationScene({ stage, playing }: SceneProps) {
       <div className="flex h-24 items-center justify-center">
         {stage === 0 && (
           <p className="animate-rise text-center text-sm font-semibold text-muted-foreground">
-            Hard to picture… 🤔
+            {tt("sc.hard", "Hard to picture… 🤔")}
           </p>
         )}
         {stage === 1 && (
@@ -86,9 +88,11 @@ export function AssociationScene({ stage, playing }: SceneProps) {
                         : "scale-95 border-border opacity-40",
                     )}
                   >
-                    <span className="text-base font-extrabold text-foreground">{node.label}</span>
+                    <span className="text-base font-extrabold text-foreground">
+                      {i === 0 ? tt("sc.australia", node.label) : node.label}
+                    </span>
                     <span className="text-[10px] font-semibold text-muted-foreground">
-                      {node.note}
+                      {tt(`sc.chain.${i}`, node.note)}
                     </span>
                   </span>
                   {i < CHAIN.length - 1 && <span className="text-primary">→</span>}
