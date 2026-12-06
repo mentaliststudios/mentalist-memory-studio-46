@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AuthField } from "@/components/auth/AuthField";
 import type { PhrasePractice as PhrasePracticeData } from "@/config/lessons";
 import { checkPhrase } from "@/lib/lessons/phrase";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 const chipStyle = {
@@ -20,6 +21,7 @@ export function PhrasePractice({
   practice: PhrasePracticeData;
   onResult?: (phrase: string, complete: boolean) => void;
 }) {
+  const { t } = useI18n();
   const [phrase, setPhrase] = useState("");
   const result = useMemo(() => checkPhrase(phrase, practice.letters), [phrase, practice.letters]);
   const typed = phrase.trim().length > 0;
@@ -31,7 +33,7 @@ export function PhrasePractice({
   return (
     <div className="space-y-4 rounded-2xl bg-surface-2 p-4">
       <p className="text-sm font-semibold text-foreground">{practice.prompt}</p>
-      <ul className="flex flex-wrap gap-2" aria-label="Letters to use, in order">
+      <ul className="flex flex-wrap gap-2" aria-label={t("prac.lettersAria")}>
         {practice.letters.map((letter, i) => (
           <li
             key={i}
@@ -45,16 +47,16 @@ export function PhrasePractice({
         ))}
       </ul>
       <AuthField
-        label="Your phrase"
+        label={t("prac.yourPhrase")}
         value={phrase}
         onChange={(event) => setPhrase(event.target.value)}
         placeholder={practice.placeholder}
         maxLength={120}
         autoComplete="off"
-        hint="One word per letter, in order. Make it vivid or funny."
+        hint={t("prac.phraseHint")}
         error={
           result.extraWords > 0
-            ? `Use exactly ${practice.letters.length} words (${result.extraWords} too many).`
+            ? t("prac.exactWords", { count: practice.letters.length, extra: result.extraWords })
             : undefined
         }
       />
@@ -62,12 +64,10 @@ export function PhrasePractice({
         {result.complete ? (
           <span className="animate-pop inline-flex items-center gap-1.5 text-primary">
             <Check className="size-4" aria-hidden="true" />
-            It works. Say it out loud three times, then try it again tomorrow.
+            {t("prac.works3")}
           </span>
         ) : typed && result.states.includes("wrong") ? (
-          <span className="text-muted-foreground">
-            Check the red letters: the word must start with it.
-          </span>
+          <span className="text-muted-foreground">{t("prac.redLetters")}</span>
         ) : null}
       </p>
     </div>

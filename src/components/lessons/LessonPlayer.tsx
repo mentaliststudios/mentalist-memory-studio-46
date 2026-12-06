@@ -7,6 +7,7 @@ import type { SceneProps } from "@/components/lessons/PalaceScene";
 import { StudyProgress } from "@/components/palace/StudyProgress";
 import { Button } from "@/components/ui/button";
 import type { Lesson } from "@/config/lessons";
+import { useI18n } from "@/lib/i18n/preferences";
 
 interface LessonPlayerProps {
   lesson: Lesson;
@@ -15,6 +16,7 @@ interface LessonPlayerProps {
 
 /** Plays a lesson step by step. It advances on its own and can be paused, stepped and replayed. */
 export function LessonPlayer({ lesson, Scene }: LessonPlayerProps) {
+  const { t } = useI18n();
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(
     () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -49,7 +51,7 @@ export function LessonPlayer({ lesson, Scene }: LessonPlayerProps) {
       <StudyProgress
         current={index + 1}
         total={lesson.steps.length}
-        label={`Step ${index + 1} of ${lesson.steps.length}`}
+        label={t("lesson.step", { n: index + 1, total: lesson.steps.length })}
       />
       <div aria-live="polite" className="min-h-28 space-y-1.5">
         <h3 className="text-xl font-extrabold text-foreground">{step.title}</h3>
@@ -60,7 +62,7 @@ export function LessonPlayer({ lesson, Scene }: LessonPlayerProps) {
           <Button
             variant="ghost"
             size="icon"
-            aria-label="Previous step"
+            aria-label={t("lesson.prev")}
             onClick={() => go(-1)}
             disabled={index === 0}
           >
@@ -70,7 +72,7 @@ export function LessonPlayer({ lesson, Scene }: LessonPlayerProps) {
             <Button
               variant="ghost"
               size="icon"
-              aria-label="Replay lesson"
+              aria-label={t("lesson.replay")}
               onClick={() => {
                 setIndex(0);
                 setPlaying(true);
@@ -82,7 +84,7 @@ export function LessonPlayer({ lesson, Scene }: LessonPlayerProps) {
             <Button
               variant="ghost"
               size="icon"
-              aria-label={playing ? "Pause lesson" : "Play lesson"}
+              aria-label={playing ? t("lesson.pause") : t("lesson.play")}
               onClick={() => setPlaying((p) => !p)}
             >
               {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
@@ -91,7 +93,7 @@ export function LessonPlayer({ lesson, Scene }: LessonPlayerProps) {
           <Button
             variant="ghost"
             size="icon"
-            aria-label="Next step"
+            aria-label={t("lesson.next")}
             onClick={() => go(1)}
             disabled={isLast}
           >

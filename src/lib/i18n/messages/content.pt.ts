@@ -185,4 +185,227 @@ export const contentPT: Record<string, string> = {
     "Canguru~Relógio de bolso|Colher~Trovão|Farol~Banana|Piano~Geleira|Cachecol~Foguete|Cacto~Violino|Âncora~Panqueca|Telescópio~Sanduíche|Bicicleta~Vulcão|Travesseiro~Dragão|Bússola~Limão|Escada~Polvo",
   "art.words": "lanterna|violino|bordo|cometa|porto",
   "art.pair": "Canguru|Relógio de bolso",
+  "lesson.memory-palace.title": "Palácio da Memória",
+  "lesson.memory-palace.cta": "Construir meu palácio",
+  "lesson.memory-palace.s0.title": "Escolha um lugar que você conhece",
+  "lesson.memory-palace.s0.caption":
+    "Comece com um lugar que você conhece de cor, como a sua casa. Você poderia percorrê-lo de olhos fechados, e é exatamente esse o ponto.",
+  "lesson.memory-palace.s1.title": "Escolha um trajeto",
+  "lesson.memory-palace.s1.caption":
+    "Defina um único caminho: a entrada, a sala, a cozinha, o quarto. Cada ponto do trajeto é uma parada.",
+  "lesson.memory-palace.s2.title": "Coloque uma imagem vívida em cada parada",
+  "lesson.memory-palace.s2.caption":
+    "Agora coloque em cada parada o que você quer lembrar. Digamos que você precisa comprar leite, ovos, maçãs e peixe. Faça cada imagem grande, estranha e engraçada: uma caixa de leite gigante bloqueando a porta, ovos quicando pelo sofá.",
+  "lesson.memory-palace.s3.title": "Percorra de novo para lembrar",
+  "lesson.memory-palace.s3.caption":
+    "Para lembrar a lista, percorra o trajeto na mente. Em cada parada a imagem espera por você: leite, ovos, maçãs, peixe. Em ordem e sem esforço.",
+  "lesson.memory-palace.s4.title": "Agora crie o seu",
+  "lesson.memory-palace.s4.caption":
+    "Crie seu próprio palácio, coloque algumas memórias nas paradas e teste sua lembrança. A revisão espaçada traz cada uma de volta logo antes de você esquecer.",
+  "lesson.visual-association.title": "Associação visual",
+  "lesson.visual-association.cta": "Colocar uma memória",
+  "lesson.visual-association.s0.title": "Transforme fatos em imagens",
+  "lesson.visual-association.s0.caption":
+    "Seu cérebro guarda imagens muito melhor que palavras abstratas. Pegue um fato como “a capital da Austrália é Canberra”. Um nome sozinho escorrega, então vamos dar a ele uma imagem.",
+  "lesson.visual-association.s1.title": "Ouça uma palavra parecida",
+  "lesson.visual-association.s1.caption":
+    "Ouça a palavra procurando algo que você consiga ver. “Canberra” soa como “can” mais “bear” (lata e urso). As duas dá para imaginar, e isso é tudo de que você precisa.",
+  "lesson.visual-association.s2.title": "Faça grande, estranha e viva",
+  "lesson.visual-association.s2.caption":
+    "Agora monte uma cena: um canguru, pela Austrália, dançando can-can em cima de uma lata gigante enquanto um urso aplaude. Exagere, acrescente movimento e emoção. Quanto mais estranha a imagem, mais forte a memória.",
+  "lesson.visual-association.s3.title": "Siga a corrente de volta",
+  "lesson.visual-association.s3.caption":
+    "Mais tarde, a pista traz tudo de volta. Austrália, canguru, lata e urso, Canberra. Você não memoriza uma palavra: reproduz uma cena que você mesmo criou.",
+  "lesson.visual-association.s4.title": "Experimente com seus próprios fatos",
+  "lesson.visual-association.s4.caption":
+    "Escolha algo que você quer lembrar, ache uma palavra parecida e imagine uma cena maluca. Coloque-a em uma parada do seu palácio e teste sua lembrança.",
+  "lesson.active-recall.title": "Recordação ativa",
+  "lesson.active-recall.cta": "Ir para meus palácios",
+  "lesson.active-recall.s0.title": "Tirar da cabeça vence reler",
+  "lesson.active-recall.s0.caption":
+    "Reler parece fácil, e é por isso que nos engana. Tirar uma resposta da própria cabeça custa mais, e esse esforço é exatamente o que fortalece a memória.",
+  "lesson.active-recall.s1.title": "Responda antes de olhar",
+  "lesson.active-recall.s1.caption":
+    "Pegue uma pergunta como “Qual é a capital da Austrália?” e tente responder primeiro, mesmo sem ter certeza. Diga ou digite. A tentativa é o treino.",
+  "lesson.active-recall.s2.title": "Confira e seja honesto",
+  "lesson.active-recall.s2.caption":
+    "Agora revele a resposta e avalie-se com honestidade: esqueci, difícil, bom ou fácil. Uma nota generosa só esconde o que você ainda precisa praticar.",
+  "lesson.active-recall.s3.title": "O que você erra volta mais cedo",
+  "lesson.active-recall.s3.caption":
+    "O que você esqueceu volta em minutos. O que você sabia volta depois de um dia, depois alguns dias, depois uma semana ou mais. Cada acerto ganha um intervalo maior: você revisa menos e lembra mais.",
+  "lesson.active-recall.s4.title": "Teste suas próprias memórias",
+  "lesson.active-recall.s4.caption":
+    "Adicione uma pergunta e uma resposta a qualquer memória do seu palácio. O Mentalist vai te perguntar e agendar cada revisão na hora certa.",
+  "lesson.mnemonics.title": "Mnemônicos",
+  "lesson.mnemonics.cta": "Ir para meus palácios",
+  "lesson.mnemonics.s0.title": "Torne os fatos secos mais amigáveis",
+  "lesson.mnemonics.s0.caption":
+    "Algumas coisas não têm imagem nem significado, como as notas E, G, B, D, F nas linhas da clave de sol. Cinco letras soltas se embaralham fácil.",
+  "lesson.mnemonics.s1.title": "Frases, rimas e histórias",
+  "lesson.mnemonics.s1.caption":
+    "Um mnemônico envolve os fatos em algo que o seu cérebro adora. Pode ser uma frase com as mesmas iniciais, uma rima ou uma história minúscula. “Every Good Boy Does Fine” são as cinco notas, em ordem.",
+  "lesson.mnemonics.s2.title": "O seu vence o emprestado",
+  "lesson.mnemonics.s2.caption":
+    "Um mnemônico bobo ou pessoal gruda melhor que um famoso. “Every Gorilla Barks During Fireworks” é estranho, então é memorável. Use suas próprias piadas, nomes e lugares.",
+  "lesson.mnemonics.s3.title": "Diga e depois teste",
+  "lesson.mnemonics.s3.caption":
+    "Diga seu mnemônico em voz alta algumas vezes e se teste no dia seguinte. Adicione-o a uma memória do seu palácio e a revisão espaçada o traz de volta na hora certa.",
+  "lesson.mnemonics.s4.title": "Agora é com você",
+  "lesson.mnemonics.s4.caption":
+    "Estas são as linhas da clave de fá: G, B, D, F, A. Escreva uma frase com uma palavra para cada letra, em ordem.",
+  "lesson.acronyms.title": "Acrônimos",
+  "lesson.acronyms.cta": "Ir para meus palácios",
+  "lesson.acronyms.s0.title": "Comprima uma lista em uma palavra",
+  "lesson.acronyms.s0.caption":
+    "Uma lista longa é difícil de segurar. Um acrônimo a comprime em uma palavra curta, como HOMES para os Grandes Lagos: Huron, Ontario, Michigan, Erie, Superior.",
+  "lesson.acronyms.s1.title": "Pegue a primeira letra de cada item",
+  "lesson.acronyms.s1.caption":
+    "Tire a primeira letra de cada item. Essas letras são as suas pistas, e cada uma aponta direto para o seu item.",
+  "lesson.acronyms.s2.title": "Faça uma palavra que dê para dizer",
+  "lesson.acronyms.s2.caption":
+    "Organize as letras em algo fácil de falar. Às vezes a ordem já funciona, como HOMES. Às vezes você acrescenta espaços, como ROY G BIV, ou reorganiza as letras para achar uma palavra de verdade.",
+  "lesson.acronyms.s3.title": "Desempacote depois",
+  "lesson.acronyms.s3.caption":
+    "Para lembrar a lista, diga a palavra e desempacote letra por letra: H, Huron. O, Ontario. M, Michigan. A palavra é a chave e as letras abrem a lista.",
+  "lesson.acronyms.s4.title": "Agora é com você",
+  "lesson.acronyms.s4.caption":
+    "Monte um acrônimo com esta lista. Digite as primeiras letras em ordem; espaços são bem-vindos.",
+  "lesson.first-letter.title": "Método da primeira letra",
+  "lesson.first-letter.cta": "Ir para meus palácios",
+  "lesson.first-letter.s0.title": "Quando a ordem importa",
+  "lesson.first-letter.s0.caption":
+    "Algumas listas precisam ser lembradas em ordem, como os planetas a partir do Sol. Nem sempre dá para formar uma palavra com as primeiras letras, mas uma frase sempre dá.",
+  "lesson.first-letter.s1.title": "Guarde cada primeira letra",
+  "lesson.first-letter.s1.caption":
+    "Pegue a primeira letra de cada item, em ordem: M, V, E, M, J, S, U, N (em inglês). Cada letra vai iniciar exatamente uma palavra da sua frase.",
+  "lesson.first-letter.s2.title": "Monte uma frase",
+  "lesson.first-letter.s2.caption":
+    "Escreva uma frase com uma palavra por letra: My Very Educated Mother Just Served Us Nachos. A frase carrega a ordem para você.",
+  "lesson.first-letter.s3.title": "Percorra a frase",
+  "lesson.first-letter.s3.caption":
+    "Para lembrar, diga a frase devagar. My, Mercury. Very, Venus. Educated, Earth. Cada palavra abre o próximo item, na ordem certa.",
+  "lesson.first-letter.s4.title": "Agora é com você",
+  "lesson.first-letter.s4.caption":
+    "Escreva uma frase para os pontos cardeais, no sentido horário: N, L, S, O. Uma palavra por letra, em ordem.",
+  "lesson.chunking.title": "Agrupamento (chunking)",
+  "lesson.chunking.cta": "Ir para meus palácios",
+  "lesson.chunking.s0.title": "Sua memória de curto prazo é pequena",
+  "lesson.chunking.s0.caption":
+    "Só conseguimos segurar um punhado de itens ao mesmo tempo, de quatro a sete, mais ou menos. Um telefone de dez dígitos soltos é mais que isso, por isso ele escapa.",
+  "lesson.chunking.s1.title": "Agrupe os dígitos",
+  "lesson.chunking.s1.caption":
+    "Divida o número em grupos: 415, 555, 0199. Dez dígitos viram três partes, e três partes cabem com facilidade.",
+  "lesson.chunking.s2.title": "Use grupos que você já conhece",
+  "lesson.chunking.s2.caption":
+    "Escolha agrupamentos que façam sentido para você: um DDD, um ano, um aniversário, um padrão. Quanto mais familiar o grupo, mais leve ele parece.",
+  "lesson.chunking.s3.title": "Lembre um grupo de cada vez",
+  "lesson.chunking.s3.caption":
+    "Para lembrar, diga os grupos um após o outro: quatro-um-cinco, cinco-cinco-cinco, zero-um-nove-nove. Você lembra três coisas, não dez.",
+  "lesson.chunking.s4.title": "Agora é com você",
+  "lesson.chunking.s4.caption":
+    "Quatro rodadas curtas. Veja os dígitos por alguns segundos, digite-os e compare como é com e sem grupos.",
+  "lesson.number-systems.title": "Sistemas de memorização de números",
+  "lesson.number-systems.cta": "Ir para meus palácios",
+  "lesson.number-systems.s0.title": "Números não têm imagem",
+  "lesson.number-systems.s0.caption":
+    "Um número como 32 é abstrato. Seu cérebro guarda imagens muito melhor que dígitos, então o truque é transformar números em imagens.",
+  "lesson.number-systems.s1.title": "Dê um som a cada dígito",
+  "lesson.number-systems.s1.caption":
+    "O Sistema Maior dá a cada dígito um som de consoante: o 1 é T ou D, o 2 é N, o 3 é M, o 4 é R, e assim por diante. As vogais são livres, então você pode colocá-las onde quiser.",
+  "lesson.number-systems.s2.title": "Acrescente vogais para formar uma palavra",
+  "lesson.number-systems.s2.caption":
+    "Pegue o 32: o 3 é M e o 2 é N. Acrescente uma vogal e você tem MooN (lua, em inglês). Agora o 32 é uma imagem que você consegue ver: uma lua.",
+  "lesson.number-systems.s3.title": "Encadeie as imagens",
+  "lesson.number-systems.s3.caption":
+    "Um número longo vira uma corrente de imagens: 32 lua, 14 porta, 79 boné. Coloque-as ao longo do seu Palácio da Memória e percorra o trajeto para ler o número de volta.",
+  "lesson.number-systems.s4.title": "Agora é com você",
+  "lesson.number-systems.s4.caption":
+    "Um quiz curto sobre os sons e as palavras. Sem pressa: em algumas rodadas a tabela começa a parecer automática.",
+  "lesson.mnemonics.practice.prompt": "Faça uma frase para as linhas da clave de fá:",
+  "lesson.mnemonics.practice.placeholder": "Gatos Brancos Dormem Felizes Aqui",
+  "lesson.acronyms.practice.prompt": "Faça um acrônimo com os passos para manter a calma:",
+  "lesson.acronyms.practice.items": "Sorria|Tranquilize-se|Observe|Planeje",
+  "lesson.first-letter.practice.prompt":
+    "Faça uma frase para os pontos cardeais, no sentido horário:",
+  "lesson.first-letter.practice.letters": "N|L|S|O",
+  "lesson.first-letter.practice.placeholder": "Nunca Leio Sem Óculos",
+  "rp.memory-palace.description": "Construa um palácio e coloque suas memórias nas paradas.",
+  "rp.mnemonics.noun": "mnemônicos",
+  "rp.acronyms.noun": "acrônimos",
+  "rp.first-letter.noun": "frases",
+  "rp.mnemonics.0.prompt": "Espaços da clave de sol: F, A, C, E. Faça uma frase.",
+  "rp.mnemonics.0.placeholder": "Festas Alegres Cheias de Estrelas",
+  "rp.mnemonics.1.prompt": "Espaços da clave de fá: A, C, E, G. Faça uma frase.",
+  "rp.mnemonics.1.placeholder": "Alguns Cães Escalam Gigantes",
+  "rp.mnemonics.2.prompt":
+    "Os Grandes Lagos (Huron, Ontario, Michigan, Erie, Superior): H, O, M, E, S.",
+  "rp.mnemonics.2.placeholder": "Hoje Observo Muitas Estrelas Sozinhas",
+  "rp.mnemonics.3.prompt": "Ordem das operações (em inglês): P, E, M, D, A, S. Faça uma frase.",
+  "rp.mnemonics.3.placeholder": "Pedro Escreveu Muitos Desenhos Antes Sair",
+  "rp.acronyms.0.prompt": "Passos de uma boa rotina: forme o acrônimo em ordem.",
+  "rp.acronyms.0.items": "Planejar|Agir|Conferir|Avaliar",
+  "rp.acronyms.0.placeholder": "P A C A",
+  "rp.acronyms.1.prompt":
+    "Valores da equipe. Reorganize as primeiras letras para formar uma palavra.",
+  "rp.acronyms.1.items": "Honestidade|Otimismo|Empatia|Respeito",
+  "rp.acronyms.1.placeholder": "HERO",
+  "rp.acronyms.2.prompt": "Lista de aquecimento, em ordem.",
+  "rp.acronyms.2.items": "Alongar|Hidratar|Comer|Descansar|Preparar",
+  "rp.acronyms.2.placeholder": "A H C D P",
+  "rp.acronyms.3.prompt": "Metas do grupo. Reorganize as primeiras letras para formar uma palavra.",
+  "rp.acronyms.3.items": "Memória|Energia|Treino|Atenção",
+  "rp.acronyms.3.placeholder": "META",
+  "rp.first-letter.0.prompt":
+    "Cores do arco-íris, em ordem: Vermelho, Laranja, Amarelo, Verde, Azul, Anil, Violeta.",
+  "rp.first-letter.0.placeholder": "Vovó Lava Aveludadas Vestes Azuis Aos Vizinhos",
+  "rp.first-letter.1.prompt": "Taxonomia: Reino, Filo, Classe, Ordem, Família, Gênero, Espécie.",
+  "rp.first-letter.1.placeholder": "Rãs Fazem Cócegas Os Fantasmas Gigantes Eternos",
+  "rp.first-letter.2.prompt":
+    "Camadas da atmosfera: Troposfera, Estratosfera, Mesosfera, Termosfera, Exosfera.",
+  "rp.first-letter.2.placeholder": "Tatus Enormes Mordem Tigelas Escuras",
+  "rp.first-letter.3.prompt": "Fases da mitose: Prófase, Metáfase, Anáfase, Telófase.",
+  "rp.first-letter.3.placeholder": "Pássaros Mágicos Acariciam Tigres",
+  "rp.first-letter.0.letters": "V|L|A|V|A|A|V",
+  "rp.first-letter.2.letters": "T|E|M|T|E",
+  "sc.chain.0": "a pista",
+  "sc.chain.1": "a imagem",
+  "sc.chain.2": "lata + urso",
+  "sc.chain.3": "a resposta",
+  "sc.australia": "Austrália",
+  "sc.capital": "Capital da Austrália",
+  "sc.capitalQ": "Capital da Austrália?",
+  "sc.hard": "Difícil de imaginar… 🤔",
+  "sc.question": "Pergunta",
+  "sc.yourAnswer": "Sua resposta…",
+  "sc.next": "A próxima revisão volta mais tarde a cada vez",
+  "sc.gap.0": "10 min",
+  "sc.gap.1": "1 dia",
+  "sc.gap.2": "3 dias",
+  "sc.gap.3": "1 semana+",
+  "sc.notes": "Notas nas linhas da pauta",
+  "sc.form.0": "Frase",
+  "sc.form.1": "Rima",
+  "sc.form.2": "História",
+  "sc.loose": "Cinco letras soltas. Fáceis de confundir.",
+  "sc.yours": "O seu vence o emprestado:",
+  "sc.sayTest": "🗣️ Diga em voz alta → 📅 teste amanhã",
+  "sc.lakes": "Os Grandes Lagos",
+  "sc.fiveLetters": "Cinco primeiras letras…",
+  "sc.fiveNames": "Cinco nomes para segurar na cabeça",
+  "sc.grp.0": "DDD",
+  "sc.grp.1": "Prefixo",
+  "sc.grp.2": "Linha",
+  "sc.ch.0": "Dez dígitos soltos. É muita coisa para segurar.",
+  "sc.ch.1": "Três grupos. Bem mais fácil.",
+  "sc.ch.2": "Procure grupos que você já conhece.",
+  "sc.ch.3": "Lembre um grupo de cada vez.",
+  "sc.noPicture": "Sem imagem. Nada em que se apoiar.",
+  "sc.room.0": "Entrada",
+  "sc.room.1": "Sala",
+  "sc.room.2": "Cozinha",
+  "sc.room.3": "Quarto",
+  "sc.item.0": "Leite",
+  "sc.item.1": "Ovos",
+  "sc.item.2": "Maçãs",
+  "sc.item.3": "Peixe",
 };

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import type { SceneProps } from "@/components/lessons/PalaceScene";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 const TILES = [
@@ -15,6 +16,7 @@ const FORM_STEP_MS = 1400;
 
 /** The Mnemonics lesson picture: bare letters become a phrase, in a few forms, then get rehearsed. */
 export function MnemonicsScene({ stage, playing }: SceneProps) {
+  const { tt } = useI18n();
   const [form, setForm] = useState(0);
 
   useEffect(() => {
@@ -35,7 +37,7 @@ export function MnemonicsScene({ stage, playing }: SceneProps) {
       aria-hidden="true"
     >
       <p className="text-[11px] font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
-        Notes on the staff lines
+        {tt("sc.notes", "Notes on the staff lines")}
       </p>
       <ol className="flex items-start justify-center gap-2">
         {TILES.map((tile, i) => (
@@ -66,7 +68,7 @@ export function MnemonicsScene({ stage, playing }: SceneProps) {
       <div className="flex h-10 items-center justify-center">
         {stage === 0 && (
           <p className="animate-rise text-sm font-semibold text-muted-foreground">
-            Five loose letters. Easy to mix up.
+            {tt("sc.loose", "Five loose letters. Easy to mix up.")}
           </p>
         )}
         {stage === 1 && (
@@ -81,19 +83,19 @@ export function MnemonicsScene({ stage, playing }: SceneProps) {
                     : "bg-card text-muted-foreground",
                 )}
               >
-                {name}
+                {tt(`sc.form.${i}`, name)}
               </li>
             ))}
           </ul>
         )}
         {stage === 2 && (
           <p className="animate-rise text-sm font-bold text-foreground">
-            Yours beats borrowed: “Every Gorilla Barks During Fireworks” 🦍
+            {tt("sc.yours", "Yours beats borrowed:")} “Every Gorilla Barks During Fireworks” 🦍
           </p>
         )}
         {stage >= 3 && (
           <p className="animate-rise text-sm font-bold text-foreground">
-            🗣️ Say it aloud → 📅 test it tomorrow
+            {tt("sc.sayTest", "🗣️ Say it aloud → 📅 test it tomorrow")}
           </p>
         )}
       </div>

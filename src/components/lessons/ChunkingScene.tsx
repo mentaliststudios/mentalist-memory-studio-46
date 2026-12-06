@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import type { SceneProps } from "@/components/lessons/PalaceScene";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 const GROUPS = [
@@ -12,6 +13,7 @@ const STEP_MS = 1200;
 
 /** The Chunking lesson picture: ten loose digits regroup into three chunks, then get recalled. */
 export function ChunkingScene({ stage, playing }: SceneProps) {
+  const { tt } = useI18n();
   const [lit, setLit] = useState(0);
 
   useEffect(() => {
@@ -64,17 +66,17 @@ export function ChunkingScene({ stage, playing }: SceneProps) {
                   stage >= 2 ? "opacity-100" : "opacity-0",
                 )}
               >
-                {group.label}
+                {tt(`sc.grp.${g}`, group.label)}
               </span>
             </div>
           );
         })}
       </div>
       <p className="animate-rise text-sm font-semibold text-muted-foreground" key={stage}>
-        {stage === 0 && "Ten separate digits. That is a lot to hold."}
-        {stage === 1 && "Three chunks. Much easier."}
-        {stage === 2 && "Look for groups you already know."}
-        {stage >= 3 && "Recall one chunk at a time."}
+        {stage === 0 && tt("sc.ch.0", "Ten separate digits. That is a lot to hold.")}
+        {stage === 1 && tt("sc.ch.1", "Three chunks. Much easier.")}
+        {stage === 2 && tt("sc.ch.2", "Look for groups you already know.")}
+        {stage >= 3 && tt("sc.ch.3", "Recall one chunk at a time.")}
       </p>
     </div>
   );
