@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth/AuthProvider";
 import { AppSplash } from "@/components/layout/AppSplash";
+import { TitleTranslator } from "@/components/layout/TitleTranslator";
 import { useI18n } from "@/lib/i18n/preferences";
 import { THEME_INIT_SCRIPT } from "@/lib/theme/theme";
 import appCss from "../styles.css?url";
@@ -145,6 +146,7 @@ function RootComponent() {
         <Outlet />
       </AuthProvider>
       <AppSplash />
+      <TitleTranslator />
       <Toaster position="top-center" />
     </QueryClientProvider>
   );
