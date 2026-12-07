@@ -14,6 +14,7 @@ import {
   Target,
 } from "lucide-react";
 
+import { StreakHero } from "@/components/dashboard/StreakHero";
 import { ContinuePalace } from "@/components/dashboard/ContinuePalace";
 import { MemoryTip } from "@/components/dashboard/MemoryTip";
 import { MethodsStrip } from "@/components/dashboard/MethodsStrip";
@@ -147,6 +148,21 @@ function DashboardPage() {
 
   return (
     <div className="space-y-10 md:space-y-12">
+      <StreakHero
+        current={summary.currentStreak}
+        longest={summary.longestStreak}
+        practicedToday={summary.practiceDays.has(summary.today)}
+        hasSessions={hasSessions}
+        week={weekDays.map((label, index) => {
+          const key = week[index] ?? "";
+          return {
+            label,
+            count: summary.practiceDays.get(key) ?? 0,
+            isToday: key === summary.today,
+          };
+        })}
+      />
+
       {/* Welcome */}
       <section
         aria-labelledby="welcome-title"

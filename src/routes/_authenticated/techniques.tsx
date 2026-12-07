@@ -8,6 +8,7 @@ import { LessonDialog } from "@/components/lessons/LessonDialog";
 import { PageHeader } from "@/components/common/PageHeader";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { PalaceHero } from "@/components/art/PalaceHero";
+import { MethodsPanel } from "@/components/techniques/MethodsPanel";
 import { MethodCard } from "@/components/techniques/MethodCard";
 import { lessons } from "@/config/lessons";
 import { practices } from "@/config/practices";
@@ -87,6 +88,8 @@ function TechniquesPage() {
         accent="sun"
         description={tr("lib.desc")}
       />
+
+      <MethodsPanel onOpen={start} />
 
       <section aria-labelledby="foundations">
         <SectionHeader
