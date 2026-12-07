@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import logoMark from "@/assets/logo-mark.webp";
+import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
 /** The Mentalist "M" mark. It glows softly in the dark theme. */
@@ -22,11 +23,12 @@ export function BrandGlyph({ className }: { className?: string }) {
 }
 
 export function BrandMark({ compactOnTablet = false }: { compactOnTablet?: boolean }) {
+  const { t } = useI18n();
   return (
     <Link
       to="/dashboard"
       className="flex items-center gap-2.5 rounded-xl focus-visible:outline-offset-4"
-      aria-label="Mentalist — go to dashboard"
+      aria-label={t("sys.brandAria")}
     >
       <BrandGlyph />
       <span

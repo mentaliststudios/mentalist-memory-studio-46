@@ -432,4 +432,8 @@ export const contentPT: Record<string, string> = {
   "ms.sound.8": "F, V",
   "ms.sound.9": "P, B",
   "ms.words": "mar:34|dedo:11|copo:79|rato:41|sol:05|gato:71|lupa:59|fogo:87|nave:28|mesa:30",
+  "asst.prompt.0": "Ajude-me a memorizar os planetas.",
+  "asst.prompt.1": "Crie um mnemônico para esta informação.",
+  "asst.prompt.2": "Transforme este texto em associações memoráveis.",
+  "asst.prompt.3": "Ajude-me a construir um Palácio da Memória.",
 };

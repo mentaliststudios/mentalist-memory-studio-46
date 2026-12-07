@@ -674,6 +674,38 @@ export const en = {
   "prac.ch.perfect": "Perfect.",
   "prac.ch.placed": "{correct} of {total} digits in the right place.",
   "prac.ch.nextRound": "Next round",
+  "asst.eyebrow": "Assistant",
+  "asst.title": "AI Memory Assistant",
+  "asst.description": "Turn information into memorable associations.",
+  "asst.badge": "In preparation",
+  "asst.noteStrong": "The assistant is being prepared.",
+  "asst.noteBody":
+    " You can explore the interface now — it won't generate answers until it launches in a later phase.",
+  "asst.heading": "What would you like to remember?",
+  "asst.sub":
+    "Pick a suggestion or describe what you're learning — a list, a definition, a speech, a formula.",
+  "asst.label": "Message the memory assistant",
+  "asst.placeholder": "Paste text or describe what you want to memorize…",
+  "asst.send": "Send message",
+  "asst.preview": "Preview only — messages aren't sent or stored.",
+  "asst.toastTitle": "The assistant isn't answering yet",
+  "asst.toastBody":
+    "Your message wasn't sent anywhere. Answer generation arrives in a future phase.",
+  "sys.opening": "Opening your memory space…",
+  "sys.loading": "Loading…",
+  "sys.loadFail": "We couldn't load this page",
+  "sys.tryAgain": "Try again",
+  "sys.notFoundTitle": "Page not found",
+  "sys.notFoundText": "The page you're looking for doesn't exist or has been moved.",
+  "sys.goHome": "Go home",
+  "sys.errorTitle": "This page didn't load",
+  "sys.errorText": "Something went wrong on our end. You can try refreshing or head back home.",
+  "sys.mainNav": "Main navigation",
+  "sys.brandAria": "Mentalist — go to dashboard",
+  "sys.loadingBrand": "Loading Mentalist",
+  "sys.tipTitle": "Memory tip",
+  "sys.tipText":
+    "The stranger the image, the stronger the memory. Exaggerate, animate, make it funny.",
 } as const;
 
 export type MessageKey = keyof typeof en;

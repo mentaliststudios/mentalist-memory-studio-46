@@ -1,19 +1,21 @@
 import { Lightbulb } from "lucide-react";
 
 import { primaryNavigation } from "@/config/navigation";
+import { useI18n } from "@/lib/i18n/preferences";
 import { AccountMenu } from "./AccountMenu";
 import { BrandMark } from "./BrandMark";
 import { NavigationItem } from "./NavigationItem";
 
 /** Desktop sidebar (lg+) that collapses to an icon rail on tablets (md). Hidden on phones. */
 export function ApplicationSidebar() {
+  const { t } = useI18n();
   return (
     <aside className="sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-sidebar-border bg-sidebar px-3 py-6 md:flex md:w-[5.5rem] lg:w-64 lg:px-4">
       <div className="flex justify-center px-1 lg:justify-start lg:px-2">
         <BrandMark compactOnTablet />
       </div>
 
-      <nav aria-label="Main navigation" className="mt-8 flex-1">
+      <nav aria-label={t("sys.mainNav")} className="mt-8 flex-1">
         <ul className="space-y-1.5">
           {primaryNavigation.map((item) => (
             <li key={item.to}>
@@ -28,11 +30,9 @@ export function ApplicationSidebar() {
           <span className="grid size-7 place-items-center rounded-lg bg-sun text-sun-foreground">
             <Lightbulb className="size-4" aria-hidden="true" />
           </span>
-          Memory tip
+          {t("sys.tipTitle")}
         </div>
-        <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-          The stranger the image, the stronger the memory. Exaggerate, animate, make it funny.
-        </p>
+        <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{t("sys.tipText")}</p>
       </div>
 
       <div className="mt-4 border-t border-sidebar-border pt-4">

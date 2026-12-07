@@ -6,12 +6,14 @@ import { EmptyState } from "@/components/common/EmptyState";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { friendlyDataError } from "@/lib/data/errors";
+import { useI18n } from "@/lib/i18n/preferences";
 
 /** Shown while a page's saved data loads. */
 export function PageLoading() {
+  const { t } = useI18n();
   return (
     <div className="space-y-8" role="status" aria-live="polite">
-      <span className="sr-only">Loading…</span>
+      <span className="sr-only">{t("sys.loading")}</span>
       <div className="space-y-3">
         <Skeleton className="h-4 w-28 rounded-lg" />
         <Skeleton className="h-9 w-64 max-w-full rounded-xl" />
@@ -29,14 +31,15 @@ export function PageLoading() {
 
 /** Shown when a page's saved data couldn't be loaded; retry re-runs the page's loader. */
 export function PageError({ error, reset }: ErrorComponentProps) {
+  const { t, tk } = useI18n();
   const router = useRouter();
   const queryReset = useQueryErrorResetBoundary();
   return (
     <EmptyState
       icon={CloudOff}
       accent="blush"
-      title="We couldn't load this page"
-      description={friendlyDataError(error)}
+      title={t("sys.loadFail")}
+      description={tk(friendlyDataError(error))}
       action={
         <Button
           onClick={() => {
@@ -45,7 +48,7 @@ export function PageError({ error, reset }: ErrorComponentProps) {
             void router.invalidate();
           }}
         >
-          Try again
+          {t("sys.tryAgain")}
         </Button>
       }
     />

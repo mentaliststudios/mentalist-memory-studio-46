@@ -685,4 +685,37 @@ export const pt: Messages = {
   "prac.ch.perfect": "Perfeito.",
   "prac.ch.placed": "{correct} de {total} dígitos no lugar certo.",
   "prac.ch.nextRound": "Próxima rodada",
+  "asst.eyebrow": "Assistente",
+  "asst.title": "Assistente de memória com IA",
+  "asst.description": "Transforme informações em associações memoráveis.",
+  "asst.badge": "Em preparação",
+  "asst.noteStrong": "O assistente está em preparação.",
+  "asst.noteBody":
+    " Você já pode explorar a interface, mas ele não gerará respostas até ser lançado numa fase posterior.",
+  "asst.heading": "O que você quer lembrar?",
+  "asst.sub":
+    "Escolha uma sugestão ou descreva o que está aprendendo: uma lista, uma definição, um discurso, uma fórmula.",
+  "asst.label": "Escreva para o assistente de memória",
+  "asst.placeholder": "Cole um texto ou descreva o que quer memorizar…",
+  "asst.send": "Enviar mensagem",
+  "asst.preview": "Apenas prévia: as mensagens não são enviadas nem guardadas.",
+  "asst.toastTitle": "O assistente ainda não responde",
+  "asst.toastBody":
+    "Sua mensagem não foi enviada a lugar nenhum. A geração de respostas chegará numa fase futura.",
+  "sys.opening": "Abrindo seu espaço de memória…",
+  "sys.loading": "Carregando…",
+  "sys.loadFail": "Não conseguimos carregar esta página",
+  "sys.tryAgain": "Tentar de novo",
+  "sys.notFoundTitle": "Página não encontrada",
+  "sys.notFoundText": "A página que você procura não existe ou foi movida.",
+  "sys.goHome": "Ir para o início",
+  "sys.errorTitle": "Esta página não carregou",
+  "sys.errorText":
+    "Algo deu errado do nosso lado. Você pode atualizar a página ou voltar ao início.",
+  "sys.mainNav": "Navegação principal",
+  "sys.brandAria": "Mentalist — ir ao painel",
+  "sys.loadingBrand": "Carregando Mentalist",
+  "sys.tipTitle": "Dica de memória",
+  "sys.tipText":
+    "Quanto mais estranha a imagem, mais forte a memória. Exagere, dê vida, faça engraçado.",
 };
