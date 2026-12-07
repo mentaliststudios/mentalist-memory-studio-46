@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MESSAGES, translate, translateKnown, translateLoose, translatePlural } from "@/lib/i18n";
+import { majorSystemText, practicePairs, recallFacts } from "@/lib/i18n/content";
+import { PAIR_POOL } from "@/lib/lessons/association";
+import { majorDigits } from "@/lib/lessons/majorSystem";
+import { RECALL_FACTS } from "@/lib/lessons/recall";
 import { formatMoney } from "@/lib/i18n/format";
 import { matchBrowserLocale, parseLocale, regionFromLanguageTags } from "@/lib/i18n/locales";
 import {
@@ -154,6 +158,29 @@ describe("content translations", () => {
     expect(translatePlural("pt", "unit.session", 2)).toBe("2 sessões");
     expect(translateLoose("es", "tech.chunking.name", "Chunking")).toBe("Agrupación (chunking)");
     expect(translateLoose("pt", "tech.unknown.name", "Fallback")).toBe("Fallback");
+  });
+});
+
+describe("custom practice content", () => {
+  it.each(["es", "pt"] as const)("%s has complete, consistent practice content", (code) => {
+    const tt = (key: string, fallback: string) => translateLoose(code, key, fallback);
+    const pairs = practicePairs(tt);
+    expect(pairs).toHaveLength(PAIR_POOL.length);
+    for (const pair of pairs) expect(pair.cue && pair.partner).toBeTruthy();
+    const facts = recallFacts(tt);
+    expect(facts).toHaveLength(RECALL_FACTS.length);
+    for (const fact of facts) expect(fact.question && fact.answer).toBeTruthy();
+    const { sounds, words } = majorSystemText(tt);
+    expect(Object.keys(sounds)).toHaveLength(10);
+    expect(words.length).toBeGreaterThanOrEqual(6);
+    // Digits must match the sounds the word really has, or the quiz would teach the wrong number.
+    for (const { word, digits } of words) expect(majorDigits(word), word).toBe(digits);
+  });
+
+  it("falls back to English when a language has no translation", () => {
+    const tt = (key: string, fallback: string) => translateLoose("en", `x.${key}`, fallback);
+    expect(practicePairs(tt)).toEqual(PAIR_POOL);
+    expect(recallFacts(tt)[4]?.accept).toEqual(["Cervantes"]);
   });
 });
 

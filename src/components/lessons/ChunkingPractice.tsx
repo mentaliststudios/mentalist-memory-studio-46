@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { AuthField } from "@/components/auth/AuthField";
 import { StudyProgress } from "@/components/palace/StudyProgress";
 import { Button } from "@/components/ui/button";
+import { useI18n } from "@/lib/i18n/preferences";
 import { CHUNK_PLAN, chunkDigits, compareDigits, makeDigits } from "@/lib/lessons/chunking";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +17,7 @@ const stateStyle = {
 
 /** Look at digits for a few seconds, then type them back. Grouped rounds show why chunking helps. */
 export function ChunkingPractice({ onClose }: { onClose: () => void }) {
+  const { t } = useI18n();
   const [digits, setDigits] = useState(() => CHUNK_PLAN.map((r) => makeDigits(r.length)));
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>("ready");
@@ -41,15 +43,14 @@ export function ChunkingPractice({ onClose }: { onClose: () => void }) {
     };
     return (
       <div className="animate-rise space-y-4">
-        <p className="text-lg font-extrabold text-foreground">Done!</p>
+        <p className="text-lg font-extrabold text-foreground">{t("prac.ch.done")}</p>
         <p className="text-sm text-muted-foreground">
-          Digits recalled without groups:{" "}
-          <strong className="text-foreground">{share(false)}%</strong>. With groups:{" "}
-          <strong className="text-foreground">{share(true)}%</strong>. Longer strings are harder, so
-          groups matter even more as numbers grow.
+          {t("prac.ch.noGroups")} <strong className="text-foreground">{share(false)}%</strong>.{" "}
+          {t("prac.ch.withGroups")} <strong className="text-foreground">{share(true)}%</strong>.{" "}
+          {t("prac.ch.tail")}
         </p>
         <div className="flex flex-wrap gap-2">
-          <Button onClick={onClose}>Done</Button>
+          <Button onClick={onClose}>{t("prac.close")}</Button>
           <Button
             variant="soft"
             onClick={() => {
@@ -59,7 +60,7 @@ export function ChunkingPractice({ onClose }: { onClose: () => void }) {
               setPhase("ready");
             }}
           >
-            Practice again
+            {t("prac.again")}
           </Button>
         </div>
       </div>
@@ -90,24 +91,27 @@ export function ChunkingPractice({ onClose }: { onClose: () => void }) {
       <StudyProgress
         current={index + 1}
         total={CHUNK_PLAN.length}
-        label={`Round ${index + 1} of ${CHUNK_PLAN.length} · ${plan.sizes ? "in groups" : "one long run"}`}
+        label={`${t("prac.round", { n: index + 1, total: CHUNK_PLAN.length })} · ${t(plan.sizes ? "prac.ch.inGroups" : "prac.ch.oneRun")}`}
       />
 
       <div className="grid min-h-40 place-items-center rounded-2xl bg-surface-2 p-4 text-center">
         {phase === "ready" && (
           <div className="space-y-3">
             <p className="text-sm font-semibold text-foreground">
-              {plan.length} digits, {plan.viewMs / 1000} seconds
-              {plan.sizes ? `, split into ${plan.sizes.length} groups` : ", all in one run"}.
+              {t(plan.sizes ? "prac.ch.readyGroups" : "prac.ch.readyRun", {
+                length: plan.length,
+                seconds: plan.viewMs / 1000,
+                groups: plan.sizes?.length ?? 1,
+              })}
             </p>
-            <Button onClick={() => setPhase("show")}>Show the digits</Button>
+            <Button onClick={() => setPhase("show")}>{t("prac.ch.show")}</Button>
           </div>
         )}
         {phase === "show" && (
           <div className="w-full space-y-4">
             <p
               className="font-display text-4xl font-extrabold tracking-[0.12em] text-foreground sm:text-5xl"
-              aria-label={`Digits: ${groups.join(" ")}`}
+              aria-label={t("prac.ch.digitsAria", { digits: groups.join(" ") })}
             >
               {groups.join(" ")}
             </p>
@@ -122,7 +126,7 @@ export function ChunkingPractice({ onClose }: { onClose: () => void }) {
         {phase === "recall" && (
           <form onSubmit={submit} className="w-full max-w-xs space-y-3 text-left">
             <AuthField
-              label="Type the digits you remember"
+              label={t("prac.ch.type")}
               value={answer}
               onChange={(event) => setAnswer(event.target.value)}
               inputMode="numeric"
@@ -131,7 +135,7 @@ export function ChunkingPractice({ onClose }: { onClose: () => void }) {
               maxLength={plan.length + 4}
             />
             <Button type="submit" className="w-full">
-              Check
+              {t("prac.check")}
             </Button>
           </form>
         )}
@@ -139,7 +143,7 @@ export function ChunkingPractice({ onClose }: { onClose: () => void }) {
           <div className="animate-rise space-y-2">
             <p
               className="font-display text-3xl font-extrabold tracking-[0.12em]"
-              aria-label={`Correct digits: ${target}`}
+              aria-label={t("prac.ch.correctAria", { digits: target })}
             >
               {[...target].map((digit, i) => (
                 <span key={i} className={cn(stateStyle[check.states[i] ?? "missing"])}>
@@ -149,8 +153,8 @@ export function ChunkingPractice({ onClose }: { onClose: () => void }) {
             </p>
             <p aria-live="polite" className="text-sm font-bold text-foreground">
               {check.exact
-                ? "Perfect."
-                : `${check.correct} of ${plan.length} digits in the right place.`}
+                ? t("prac.ch.perfect")
+                : t("prac.ch.placed", { correct: check.correct, total: plan.length })}
             </p>
           </div>
         )}
@@ -159,7 +163,7 @@ export function ChunkingPractice({ onClose }: { onClose: () => void }) {
       {phase === "result" && (
         <div className="flex justify-end">
           <Button onClick={next}>
-            {index === CHUNK_PLAN.length - 1 ? "See results" : "Next round"}
+            {index === CHUNK_PLAN.length - 1 ? t("prac.seeResults") : t("prac.ch.nextRound")}
           </Button>
         </div>
       )}

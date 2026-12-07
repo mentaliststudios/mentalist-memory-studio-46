@@ -3,12 +3,26 @@ import { useMemo, useState } from "react";
 
 import { StudyProgress } from "@/components/palace/StudyProgress";
 import { Button } from "@/components/ui/button";
+import { majorSystemText } from "@/lib/i18n/content";
+import { useI18n } from "@/lib/i18n/preferences";
 import { buildQuiz } from "@/lib/lessons/majorSystem";
 import { cn } from "@/lib/utils";
 
 /** A short quiz on the Major System: sounds for digits, numbers for words, words for numbers. */
 export function MajorSystemPractice({ onClose }: { onClose: () => void }) {
-  const quiz = useMemo(() => buildQuiz(), []);
+  const { t, tt } = useI18n();
+  const quiz = useMemo(() => {
+    const { sounds, words } = majorSystemText(tt);
+    return buildQuiz({
+      sounds,
+      words,
+      prompts: {
+        sound: (digit) => t("prac.ms.soundPrompt", { digit }),
+        number: (word) => t("prac.ms.numberPrompt", { word }),
+        word: (digits) => t("prac.ms.wordPrompt", { digits }),
+      },
+    });
+  }, [t, tt]);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState(0);
@@ -20,14 +34,11 @@ export function MajorSystemPractice({ onClose }: { onClose: () => void }) {
     return (
       <div className="animate-rise space-y-4">
         <p className="text-lg font-extrabold text-foreground">
-          {score} of {quiz.length} correct.
+          {t("prac.ms.score", { score, total: quiz.length })}
         </p>
-        <p className="text-sm text-muted-foreground">
-          Keep the table nearby: 0 S · 1 T · 2 N · 3 M · 4 R · 5 L · 6 J · 7 K · 8 F · 9 P. A few
-          rounds and it becomes automatic.
-        </p>
+        <p className="text-sm text-muted-foreground">{t("prac.ms.tip")}</p>
         <div className="flex flex-wrap gap-2">
-          <Button onClick={onClose}>Done</Button>
+          <Button onClick={onClose}>{t("prac.close")}</Button>
           <Button
             variant="soft"
             onClick={() => {
@@ -37,7 +48,7 @@ export function MajorSystemPractice({ onClose }: { onClose: () => void }) {
               setRound((r) => r + 1);
             }}
           >
-            Practice again
+            {t("prac.again")}
           </Button>
         </div>
       </div>
@@ -60,7 +71,7 @@ export function MajorSystemPractice({ onClose }: { onClose: () => void }) {
       <StudyProgress
         current={index + 1}
         total={quiz.length}
-        label={`Question ${index + 1} of ${quiz.length}`}
+        label={t("prac.ms.question", { n: index + 1, total: quiz.length })}
       />
       <p className="text-lg font-extrabold text-foreground">{question.prompt}</p>
       <ul className="grid gap-2 sm:grid-cols-2">
@@ -90,12 +101,14 @@ export function MajorSystemPractice({ onClose }: { onClose: () => void }) {
       </ul>
       <p aria-live="polite" className="min-h-6 text-sm font-semibold text-muted-foreground">
         {answered
-          ? `${picked === question.answer ? "Correct. " : "Not quite. "}${question.explain}`
+          ? `${t(picked === question.answer ? "prac.ms.correct" : "prac.ms.wrong")} ${question.explain}`
           : ""}
       </p>
       {answered ? (
         <div className="flex justify-end">
-          <Button onClick={next}>{index === quiz.length - 1 ? "See results" : "Next"}</Button>
+          <Button onClick={next}>
+            {index === quiz.length - 1 ? t("prac.seeResults") : t("prac.next")}
+          </Button>
         </div>
       ) : null}
     </div>
