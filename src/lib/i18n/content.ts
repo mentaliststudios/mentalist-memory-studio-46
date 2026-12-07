@@ -3,6 +3,9 @@ import type { Lesson, PracticeRound } from "@/config/lessons";
 import type { Practice } from "@/config/practices";
 import type { Technique } from "@/config/techniques";
 import type { TrainingCategory } from "@/config/training";
+import { PAIR_POOL, type WordPair } from "@/lib/lessons/association";
+import { DIGIT_SOUNDS, WORDS } from "@/lib/lessons/majorSystem";
+import { RECALL_FACTS, type RecallFact } from "@/lib/lessons/recall";
 import { ASSOCIATION_POOL, WORD_POOL, type Pair } from "@/lib/training/exercises";
 
 type Lookup = (key: string, fallback: string) => string;
@@ -120,4 +123,38 @@ export function practiceText(tt: Lookup, id: string, practice: Practice): Practi
     };
   }
   return practice;
+}
+
+/** Word pairs for the Visual Association practice in the active language. */
+export function practicePairs(tt: Lookup): WordPair[] {
+  const raw = tt("ap.pairs", PAIR_POOL.map((p) => `${p.cue}~${p.partner}`).join("|"));
+  return raw.split("|").map((item) => {
+    const [cue = "", partner = ""] = item.split("~");
+    return { cue, partner };
+  });
+}
+
+/** Questions and answers for the Active Recall practice in the active language. */
+export function recallFacts(tt: Lookup): RecallFact[] {
+  return RECALL_FACTS.map((fact, i) => {
+    const accept = tt(`rf.${i}.accept`, (fact.accept ?? []).join("|"));
+    return {
+      question: tt(`rf.${i}.q`, fact.question),
+      answer: tt(`rf.${i}.a`, fact.answer),
+      ...(accept ? { accept: accept.split("|") } : {}),
+    };
+  });
+}
+
+/** Digit sounds and example words for the Major System quiz in the active language. */
+export function majorSystemText(tt: Lookup) {
+  const sounds = Object.fromEntries(
+    Object.entries(DIGIT_SOUNDS).map(([digit, sound]) => [digit, tt(`ms.sound.${digit}`, sound)]),
+  );
+  const raw = tt("ms.words", WORDS.map((w) => `${w.word}:${w.digits}`).join("|"));
+  const words = raw.split("|").map((item) => {
+    const [word = "", digits = ""] = item.split(":");
+    return { word, digits };
+  });
+  return { sounds, words };
 }

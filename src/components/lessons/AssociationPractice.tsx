@@ -11,21 +11,17 @@ import {
   sceneProblem,
   type SceneProblem,
 } from "@/lib/lessons/association";
+import { practicePairs } from "@/lib/i18n/content";
+import { useI18n } from "@/lib/i18n/preferences";
 import { shuffle } from "@/lib/lessons/text";
 import { cn } from "@/lib/utils";
-
-const problemText = (problem: SceneProblem, cue: string, partner: string): string =>
-  problem === "short"
-    ? `Write a full scene, at least ${MIN_SCENE_WORDS} words.`
-    : problem === "missing-cue"
-      ? `Put “${cue}” in your scene.`
-      : `Put “${partner}” in your scene.`;
 
 type Phase = "link" | "recall" | "result" | "done";
 
 /** Link each pair in one vivid scene, then see only the first word and recall its partner. */
 export function AssociationPractice({ onClose }: { onClose: () => void }) {
-  const [pairs, setPairs] = useState(() => pickPairs());
+  const { t, tt } = useI18n();
+  const [pairs, setPairs] = useState(() => pickPairs(Math.random, practicePairs(tt)));
   const [scenes, setScenes] = useState<string[]>([]);
   const [phase, setPhase] = useState<Phase>("link");
   const [index, setIndex] = useState(0);
@@ -36,7 +32,7 @@ export function AssociationPractice({ onClose }: { onClose: () => void }) {
   const order = useMemo(() => shuffle(pairs.map((_, i) => i)), [pairs]);
 
   const restart = () => {
-    setPairs(pickPairs());
+    setPairs(pickPairs(Math.random, practicePairs(tt)));
     setScenes([]);
     setHits([]);
     setText("");
@@ -50,16 +46,13 @@ export function AssociationPractice({ onClose }: { onClose: () => void }) {
     return (
       <div className="animate-rise space-y-4">
         <p className="text-lg font-extrabold text-foreground">
-          {score} of {pairs.length} pairs recalled.
+          {t("prac.assoc.score", { score, total: pairs.length })}
         </p>
-        <p className="text-sm text-muted-foreground">
-          A missed pair usually means the scene was too plain. Make it bigger, stranger and moving,
-          then try again.
-        </p>
+        <p className="text-sm text-muted-foreground">{t("prac.assoc.hint")}</p>
         <div className="flex flex-wrap gap-2">
-          <Button onClick={onClose}>Done</Button>
+          <Button onClick={onClose}>{t("prac.close")}</Button>
           <Button variant="soft" onClick={restart}>
-            Practice again
+            {t("prac.again")}
           </Button>
         </div>
       </div>
@@ -73,7 +66,13 @@ export function AssociationPractice({ onClose }: { onClose: () => void }) {
       event.preventDefault();
       const problem = sceneProblem(text, pair);
       if (problem) {
-        setError(problemText(problem, pair.cue, pair.partner));
+        setError(
+          problem === "short"
+            ? t("prac.assoc.short", { min: MIN_SCENE_WORDS })
+            : t("prac.assoc.missing", {
+                word: problem === "missing-cue" ? pair.cue : pair.partner,
+              }),
+        );
         return;
       }
       setScenes((all) => [...all, text.trim()]);
@@ -91,7 +90,7 @@ export function AssociationPractice({ onClose }: { onClose: () => void }) {
         <StudyProgress
           current={index + 1}
           total={pairs.length}
-          label={`Link ${index + 1} of ${pairs.length}`}
+          label={t("prac.assoc.linkOf", { n: index + 1, total: pairs.length })}
         />
         <div className="flex items-center justify-center gap-3 rounded-2xl bg-surface-2 p-4 font-display text-2xl font-extrabold text-foreground">
           <span>{pair.cue}</span>
@@ -102,7 +101,7 @@ export function AssociationPractice({ onClose }: { onClose: () => void }) {
         </div>
         <div className="space-y-2">
           <label htmlFor="scene" className="text-sm font-bold text-foreground">
-            Picture them together in one wild scene. Describe it.
+            {t("prac.assoc.scenePrompt")}
           </label>
           <Textarea
             id="scene"
@@ -113,7 +112,7 @@ export function AssociationPractice({ onClose }: { onClose: () => void }) {
             autoFocus
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? "scene-error" : undefined}
-            placeholder="Make it big, odd and moving…"
+            placeholder={t("prac.assoc.scenePlaceholder")}
             className="rounded-xl border-2 border-border bg-card px-4 py-3"
           />
           {error ? (
@@ -123,7 +122,9 @@ export function AssociationPractice({ onClose }: { onClose: () => void }) {
           ) : null}
         </div>
         <div className="flex justify-end">
-          <Button type="submit">{index === pairs.length - 1 ? "Start recall" : "Next pair"}</Button>
+          <Button type="submit">
+            {index === pairs.length - 1 ? t("prac.assoc.startRecall") : t("prac.assoc.nextPair")}
+          </Button>
         </div>
       </form>
     );
@@ -154,16 +155,16 @@ export function AssociationPractice({ onClose }: { onClose: () => void }) {
       <StudyProgress
         current={index + 1}
         total={pairs.length}
-        label={`Recall ${index + 1} of ${pairs.length}`}
+        label={t("prac.assoc.recallOf", { n: index + 1, total: pairs.length })}
       />
       <div className="grid min-h-32 place-items-center rounded-2xl bg-surface-2 p-4 text-center">
         <div className="w-full max-w-xs space-y-3">
-          <p className="text-sm font-semibold text-muted-foreground">Which word went with…</p>
+          <p className="text-sm font-semibold text-muted-foreground">{t("prac.assoc.whichWent")}</p>
           <p className="font-display text-3xl font-extrabold text-foreground">{pair.cue}</p>
           {phase === "recall" ? (
             <form onSubmit={check} className="space-y-3 text-left">
               <AuthField
-                label="Type the partner word"
+                label={t("prac.assoc.typePartner")}
                 value={text}
                 onChange={(event) => setText(event.target.value)}
                 autoComplete="off"
@@ -172,7 +173,7 @@ export function AssociationPractice({ onClose }: { onClose: () => void }) {
                 maxLength={40}
               />
               <Button type="submit" className="w-full" disabled={!text.trim()}>
-                Check
+                {t("prac.check")}
               </Button>
             </form>
           ) : (
@@ -187,7 +188,7 @@ export function AssociationPractice({ onClose }: { onClose: () => void }) {
                 {pair.partner}
               </p>
               <p className="text-sm font-bold text-foreground">
-                {correct ? "Yes, your scene worked." : "Not quite. Your scene was:"}
+                {correct ? t("prac.assoc.worked") : t("prac.assoc.notQuite")}
               </p>
               {!correct ? (
                 <p className="text-sm text-muted-foreground">“{scenes[pairIndex]}”</p>
@@ -198,7 +199,9 @@ export function AssociationPractice({ onClose }: { onClose: () => void }) {
       </div>
       {phase === "result" ? (
         <div className="flex justify-end">
-          <Button onClick={next}>{index === pairs.length - 1 ? "See results" : "Next"}</Button>
+          <Button onClick={next}>
+            {index === pairs.length - 1 ? t("prac.seeResults") : t("prac.next")}
+          </Button>
         </div>
       ) : null}
     </div>

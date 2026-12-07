@@ -20,8 +20,11 @@ export const PAIR_POOL: WordPair[] = [
 export const PAIRS_PER_SESSION = 4;
 export const MIN_SCENE_WORDS = 4;
 
-export function pickPairs(random: () => number = Math.random): WordPair[] {
-  return shuffle(PAIR_POOL, random).slice(0, PAIRS_PER_SESSION);
+export function pickPairs(
+  random: () => number = Math.random,
+  pool: WordPair[] = PAIR_POOL,
+): WordPair[] {
+  return shuffle(pool, random).slice(0, PAIRS_PER_SESSION);
 }
 
 export type SceneProblem = "short" | "missing-cue" | "missing-partner";

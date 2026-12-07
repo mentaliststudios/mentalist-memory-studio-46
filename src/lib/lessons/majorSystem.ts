@@ -78,32 +78,53 @@ const pickOthers = <T>(all: T[], not: T, count: number, offset: number): T[] => 
   return Array.from({ length: count }, (_, i) => pool[(offset + i * 2) % pool.length]!);
 };
 
-export function buildQuiz(): QuizQuestion[] {
+/** Language-specific parts of the quiz; English by default. */
+export interface QuizOptions {
+  sounds?: Record<string, string>;
+  words?: { word: string; digits: string }[];
+  prompts?: {
+    sound: (digit: string) => string;
+    number: (word: string) => string;
+    word: (digits: string) => string;
+  };
+}
+
+const ENGLISH_PROMPTS: Required<QuizOptions>["prompts"] = {
+  sound: (digit) => `Which sound goes with the digit ${digit}?`,
+  number: (word) => `Which number does “${word}” stand for?`,
+  word: (digits) => `Which word stands for ${digits}?`,
+};
+
+export function buildQuiz({
+  sounds: digitSounds = DIGIT_SOUNDS,
+  words: wordList = WORDS,
+  prompts = ENGLISH_PROMPTS,
+}: QuizOptions = {}): QuizQuestion[] {
   const soundDigits = ["3", "7", "9", "6"];
-  const allSounds = Object.values(DIGIT_SOUNDS);
-  const sounds = soundDigits.map<QuizQuestion>((digit, i) => {
-    const answer = DIGIT_SOUNDS[digit]!;
+  const allSounds = Object.values(digitSounds);
+  const soundQs = soundDigits.map<QuizQuestion>((digit, i) => {
+    const answer = digitSounds[digit]!;
     return {
-      prompt: `Which sound goes with the digit ${digit}?`,
+      prompt: prompts.sound(digit),
       options: rotate([answer, ...pickOthers(allSounds, answer, 3, i)], i + 1),
       answer,
       explain: `${digit} = ${answer}`,
     };
   });
 
-  const allDigits = WORDS.map((w) => w.digits);
-  const allWords = WORDS.map((w) => w.word);
-  const toNumber = WORDS.slice(0, 3).map<QuizQuestion>((w, i) => ({
-    prompt: `Which number does “${w.word}” stand for?`,
+  const allDigits = wordList.map((w) => w.digits);
+  const allWords = wordList.map((w) => w.word);
+  const toNumber = wordList.slice(0, 3).map<QuizQuestion>((w, i) => ({
+    prompt: prompts.number(w.word),
     options: rotate([w.digits, ...pickOthers(allDigits, w.digits, 3, i + 1)], i + 2),
     answer: w.digits,
-    explain: `${w.word} → ${[...w.digits].map((d) => DIGIT_SOUNDS[d]).join(" · ")} → ${w.digits}`,
+    explain: `${w.word} → ${[...w.digits].map((d) => digitSounds[d]).join(" · ")} → ${w.digits}`,
   }));
-  const toWord = WORDS.slice(3, 6).map<QuizQuestion>((w, i) => ({
-    prompt: `Which word stands for ${w.digits}?`,
+  const toWord = wordList.slice(3, 6).map<QuizQuestion>((w, i) => ({
+    prompt: prompts.word(w.digits),
     options: rotate([w.word, ...pickOthers(allWords, w.word, 3, i + 1)], i + 1),
     answer: w.word,
-    explain: `${w.digits} → ${[...w.digits].map((d) => DIGIT_SOUNDS[d]).join(" · ")} → ${w.word}`,
+    explain: `${w.digits} → ${[...w.digits].map((d) => digitSounds[d]).join(" · ")} → ${w.word}`,
   }));
-  return [...sounds.slice(0, 2), ...toNumber, ...sounds.slice(2), ...toWord];
+  return [...soundQs.slice(0, 2), ...toNumber, ...soundQs.slice(2), ...toWord];
 }

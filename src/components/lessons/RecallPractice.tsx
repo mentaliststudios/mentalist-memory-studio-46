@@ -1,25 +1,29 @@
-import { useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 
 import { AuthField } from "@/components/auth/AuthField";
 import { StudyProgress } from "@/components/palace/StudyProgress";
 import { Button } from "@/components/ui/button";
-import { answerRecall, isCorrectAnswer, RECALL_FACTS, startRecall } from "@/lib/lessons/recall";
+import { recallFacts } from "@/lib/i18n/content";
+import { useI18n } from "@/lib/i18n/preferences";
+import { answerRecall, isCorrectAnswer, startRecall } from "@/lib/lessons/recall";
 import { cn } from "@/lib/utils";
 
 type Phase = "study" | "ask" | "result";
 
 /** Read the facts once, then answer from memory. Misses come back later in the same session. */
 export function RecallPractice({ onClose }: { onClose: () => void }) {
+  const { t, tt } = useI18n();
+  const facts = useMemo(() => recallFacts(tt), [tt]);
   const [phase, setPhase] = useState<Phase>("study");
-  const [state, setState] = useState(() => startRecall(RECALL_FACTS.length));
+  const [state, setState] = useState(() => startRecall(facts.length));
   const [answer, setAnswer] = useState("");
   const [last, setLast] = useState<boolean | null>(null);
 
   const currentIndex = state.queue[0];
-  const fact = currentIndex === undefined ? undefined : RECALL_FACTS[currentIndex];
+  const fact = currentIndex === undefined ? undefined : facts[currentIndex];
 
   const restart = () => {
-    setState(startRecall(RECALL_FACTS.length));
+    setState(startRecall(facts.length));
     setAnswer("");
     setLast(null);
     setPhase("study");
@@ -28,11 +32,9 @@ export function RecallPractice({ onClose }: { onClose: () => void }) {
   if (phase === "study") {
     return (
       <div className="space-y-4">
-        <p className="text-sm text-muted-foreground">
-          Read these once. Next, the answers are hidden and you pull them from memory.
-        </p>
+        <p className="text-sm text-muted-foreground">{t("prac.recall.intro")}</p>
         <ul className="space-y-2">
-          {RECALL_FACTS.map((f) => (
+          {facts.map((f) => (
             <li key={f.question} className="rounded-xl bg-surface-2 p-3">
               <p className="text-sm font-semibold text-muted-foreground">{f.question}</p>
               <p className="font-bold text-foreground">{f.answer}</p>
@@ -40,7 +42,7 @@ export function RecallPractice({ onClose }: { onClose: () => void }) {
           ))}
         </ul>
         <div className="flex justify-end">
-          <Button onClick={() => setPhase("ask")}>Hide answers and start</Button>
+          <Button onClick={() => setPhase("ask")}>{t("prac.recall.hide")}</Button>
         </div>
       </div>
     );
@@ -51,24 +53,22 @@ export function RecallPractice({ onClose }: { onClose: () => void }) {
     return (
       <div className="animate-rise space-y-4">
         <p className="text-lg font-extrabold text-foreground">
-          {firstTry} of {RECALL_FACTS.length} on the first try.
+          {t("prac.recall.score", { score: firstTry, total: facts.length })}
         </p>
         <p className="text-sm text-muted-foreground">
-          {state.missed.length > 0
-            ? "The ones you missed came back and you got them. That second pull is what makes them stick. Try again tomorrow without looking."
-            : "A clean run. Try again tomorrow: the gap is what builds the memory."}
+          {state.missed.length > 0 ? t("prac.recall.missedHint") : t("prac.recall.cleanHint")}
         </p>
         <div className="flex flex-wrap gap-2">
-          <Button onClick={onClose}>Done</Button>
+          <Button onClick={onClose}>{t("prac.close")}</Button>
           <Button variant="soft" onClick={restart}>
-            Practice again
+            {t("prac.again")}
           </Button>
         </div>
       </div>
     );
   }
 
-  const answered = RECALL_FACTS.length - new Set(state.queue).size;
+  const answered = facts.length - new Set(state.queue).size;
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -88,8 +88,11 @@ export function RecallPractice({ onClose }: { onClose: () => void }) {
     <div className="space-y-4">
       <StudyProgress
         current={answered}
-        total={RECALL_FACTS.length}
-        label={`${answered} of ${RECALL_FACTS.length} recalled${retry ? " · second try" : ""}`}
+        total={facts.length}
+        label={t(retry ? "prac.recall.progressRetry" : "prac.recall.progress", {
+          n: answered,
+          total: facts.length,
+        })}
       />
       <div className="grid min-h-40 place-items-center rounded-2xl bg-surface-2 p-4 text-center">
         <div className="w-full max-w-sm space-y-3">
@@ -97,7 +100,7 @@ export function RecallPractice({ onClose }: { onClose: () => void }) {
           {phase === "ask" ? (
             <form onSubmit={submit} className="space-y-3 text-left">
               <AuthField
-                label="Your answer, before you look"
+                label={t("prac.recall.yourAnswer")}
                 value={answer}
                 onChange={(event) => setAnswer(event.target.value)}
                 autoComplete="off"
@@ -105,7 +108,7 @@ export function RecallPractice({ onClose }: { onClose: () => void }) {
                 maxLength={60}
               />
               <Button type="submit" className="w-full" disabled={!answer.trim()}>
-                Check
+                {t("prac.check")}
               </Button>
             </form>
           ) : (
@@ -120,7 +123,7 @@ export function RecallPractice({ onClose }: { onClose: () => void }) {
                 {fact.answer}
               </p>
               <p className="text-sm font-bold text-foreground">
-                {last ? "You pulled it from memory." : "Not this time. It will come back soon."}
+                {last ? t("prac.recall.hit") : t("prac.recall.miss")}
               </p>
             </div>
           )}
@@ -128,7 +131,7 @@ export function RecallPractice({ onClose }: { onClose: () => void }) {
       </div>
       {phase === "result" ? (
         <div className="flex justify-end">
-          <Button onClick={next}>Continue</Button>
+          <Button onClick={next}>{t("prac.recall.continue")}</Button>
         </div>
       ) : null}
     </div>
