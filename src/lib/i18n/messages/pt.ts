@@ -63,8 +63,6 @@ export const pt: Messages = {
   "profile.saved": "Perfil salvo",
   "profile.account": "Conta",
   "profile.memberSince": "Membro desde",
-  "profile.emailNote":
-    'Alterar o e-mail ainda não está disponível. Para trocar a senha, saia e use "Esqueceu a senha?" na página de login.',
 
   "region.title": "Idioma e região",
   "region.language": "Idioma",
@@ -739,4 +737,27 @@ export const pt: Messages = {
   "legal.agreeSuffix": ".",
   "title.terms": "Termos de Uso",
   "title.privacy": "Política de Privacidade",
+  "acct.emailTitle": "Alterar e-mail",
+  "acct.emailLabel": "Novo e-mail",
+  "acct.emailSend": "Enviar confirmação",
+  "acct.emailSending": "Enviando…",
+  "acct.emailSame": "Esse já é o seu e-mail.",
+  "acct.emailSent":
+    "Enviamos um link de confirmação. Seu e-mail muda quando você confirmar. Pode ser necessário confirmar também pelo endereço atual.",
+  "acct.exportTitle": "Exportar seus dados",
+  "acct.exportText": "Baixe tudo o que você salvou no Mentalist em um arquivo JSON.",
+  "acct.exportBtn": "Baixar meus dados",
+  "acct.exporting": "Preparando…",
+  "acct.exported": "Seus dados foram baixados.",
+  "acct.exportError": "Não conseguimos preparar seus dados. Tente de novo.",
+  "acct.dangerTitle": "Excluir conta",
+  "acct.dangerText":
+    "Isso exclui para sempre sua conta e tudo o que há nela: palácios, memórias, coleções dos métodos e progresso. Não dá para desfazer.",
+  "acct.deleteBtn": "Excluir minha conta",
+  "acct.confirmTitle": "Excluir sua conta?",
+  "acct.confirmText": "Não dá para desfazer. Digite seu e-mail para confirmar.",
+  "acct.confirmLabel": "Seu e-mail",
+  "acct.confirmDelete": "Excluir tudo",
+  "acct.deleting": "Excluindo…",
+  "acct.deleteError": "Não conseguimos excluir sua conta. Tente de novo.",
 };

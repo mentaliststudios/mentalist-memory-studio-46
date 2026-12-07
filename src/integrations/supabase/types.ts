@@ -489,6 +489,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      delete_my_account: { Args: never; Returns: undefined }
       ensure_my_profile: { Args: never; Returns: undefined }
       profile_display_name_from_metadata: {
         Args: { meta: Json }

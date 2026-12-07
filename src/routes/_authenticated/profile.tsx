@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import { AuthField } from "@/components/auth/AuthField";
+import { AccountActions } from "@/components/profile/AccountActions";
 import { FormAlert } from "@/components/auth/FormAlert";
 import { PageHeader } from "@/components/common/PageHeader";
 import { PageError, PageLoading } from "@/components/common/PageStatus";
@@ -235,12 +236,11 @@ function ProfileForm({ profile, email }: { profile: MyProfile; email: string }) 
             </div>
           </div>
         </dl>
-        <p className="rounded-xl bg-surface-2 px-3 py-2.5 text-[13px] text-muted-foreground">
-          {t("profile.emailNote")}
-        </p>
       </section>
 
       <RegionSettings profile={profile} />
+
+      <AccountActions userId={profile.id} email={email} />
     </div>
   );
 }
