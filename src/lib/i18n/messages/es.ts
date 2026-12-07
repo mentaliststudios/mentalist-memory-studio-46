@@ -691,4 +691,37 @@ export const es: Messages = {
   "prac.ch.perfect": "Perfecto.",
   "prac.ch.placed": "{correct} de {total} dígitos en su lugar.",
   "prac.ch.nextRound": "Siguiente ronda",
+  "asst.eyebrow": "Asistente",
+  "asst.title": "Asistente de memoria con IA",
+  "asst.description": "Convierte información en asociaciones memorables.",
+  "asst.badge": "En preparación",
+  "asst.noteStrong": "El asistente está en preparación.",
+  "asst.noteBody":
+    " Ya puedes explorar la interfaz, pero no generará respuestas hasta que se lance en una fase posterior.",
+  "asst.heading": "¿Qué quieres recordar?",
+  "asst.sub":
+    "Elige una sugerencia o describe lo que estás aprendiendo: una lista, una definición, un discurso, una fórmula.",
+  "asst.label": "Escribe al asistente de memoria",
+  "asst.placeholder": "Pega un texto o describe lo que quieres memorizar…",
+  "asst.send": "Enviar mensaje",
+  "asst.preview": "Solo vista previa: los mensajes no se envían ni se guardan.",
+  "asst.toastTitle": "El asistente aún no responde",
+  "asst.toastBody":
+    "Tu mensaje no se envió a ningún sitio. La generación de respuestas llegará en una fase futura.",
+  "sys.opening": "Abriendo tu espacio de memoria…",
+  "sys.loading": "Cargando…",
+  "sys.loadFail": "No pudimos cargar esta página",
+  "sys.tryAgain": "Intentar de nuevo",
+  "sys.notFoundTitle": "Página no encontrada",
+  "sys.notFoundText": "La página que buscas no existe o se ha movido.",
+  "sys.goHome": "Ir al inicio",
+  "sys.errorTitle": "Esta página no se cargó",
+  "sys.errorText":
+    "Algo salió mal por nuestra parte. Puedes actualizar la página o volver al inicio.",
+  "sys.mainNav": "Navegación principal",
+  "sys.brandAria": "Mentalist — ir al panel",
+  "sys.loadingBrand": "Cargando Mentalist",
+  "sys.tipTitle": "Consejo de memoria",
+  "sys.tipText":
+    "Cuanto más extraña la imagen, más fuerte el recuerdo. Exagera, dale vida, hazla divertida.",
 };
