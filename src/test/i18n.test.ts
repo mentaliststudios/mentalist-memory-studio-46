@@ -12,6 +12,7 @@ import {
   getExplicitPreferences,
   getPreferences,
   resetPreferencesForTests,
+  setDetectedCountry,
   setPreferences,
 } from "@/lib/i18n/preferences";
 import { BILLING_CURRENCIES, PLAN_PRICES, resolveBilling } from "@/lib/i18n/pricing";
@@ -158,6 +159,23 @@ describe("content translations", () => {
     expect(translatePlural("pt", "unit.session", 2)).toBe("2 sessões");
     expect(translateLoose("es", "tech.chunking.name", "Chunking")).toBe("Agrupación (chunking)");
     expect(translateLoose("pt", "tech.unknown.name", "Fallback")).toBe("Fallback");
+  });
+});
+
+describe("detected country", () => {
+  beforeEach(() => resetPreferencesForTests());
+
+  it("fills country and currency when nothing was chosen, and ignores invalid codes", () => {
+    setDetectedCountry("xx1");
+    expect(getPreferences().country).toBeNull();
+    setDetectedCountry("br");
+    expect(getPreferences()).toMatchObject({ country: "BR", currency: "BRL" });
+  });
+
+  it("never overrides an explicit choice", () => {
+    setPreferences({ country: "GB" });
+    setDetectedCountry("BR");
+    expect(getPreferences()).toMatchObject({ country: "GB", currency: "GBP" });
   });
 });
 
