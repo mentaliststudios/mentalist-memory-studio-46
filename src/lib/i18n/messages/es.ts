@@ -737,4 +737,12 @@ export const es: Messages = {
   "title.progress": "Progreso",
   "title.profile": "Tu perfil",
   "title.dashboard": "Panel",
+  "legal.back": "Volver a iniciar sesión",
+  "legal.terms": "Términos de uso",
+  "legal.privacy": "Política de privacidad",
+  "legal.agreePrefix": "Al crear una cuenta aceptas los ",
+  "legal.and": " y la ",
+  "legal.agreeSuffix": ".",
+  "title.terms": "Términos de uso",
+  "title.privacy": "Política de privacidad",
 };

@@ -156,6 +156,17 @@ function SignupPage() {
         <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
           {isSubmitting ? t("auth.creating") : t("auth.create")}
         </Button>
+        <p className="text-center text-[13px] text-muted-foreground">
+          {t("legal.agreePrefix")}
+          <Link to="/terms" className="font-bold text-primary hover:underline">
+            {t("legal.terms")}
+          </Link>
+          {t("legal.and")}
+          <Link to="/privacy" className="font-bold text-primary hover:underline">
+            {t("legal.privacy")}
+          </Link>
+          {t("legal.agreeSuffix")}
+        </p>
       </form>
     </AuthLayout>
   );
