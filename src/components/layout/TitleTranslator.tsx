@@ -19,6 +19,8 @@ const NAMES = [
   "progress",
   "profile",
   "dashboard",
+  "terms",
+  "privacy",
 ] as const;
 
 /** Browser tab titles are set per route in English; this shows them in the active language. */

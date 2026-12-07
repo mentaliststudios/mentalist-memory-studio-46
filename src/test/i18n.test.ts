@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MESSAGES, translate, translateKnown, translateLoose, translatePlural } from "@/lib/i18n";
 import { majorSystemText, practicePairs, recallFacts } from "@/lib/i18n/content";
+import { LEGAL } from "@/lib/i18n/legal";
 import { PAIR_POOL } from "@/lib/lessons/association";
 import { majorDigits } from "@/lib/lessons/majorSystem";
 import { RECALL_FACTS } from "@/lib/lessons/recall";
@@ -176,6 +177,19 @@ describe("detected country", () => {
     setPreferences({ country: "GB" });
     setDetectedCountry("BR");
     expect(getPreferences()).toMatchObject({ country: "GB", currency: "GBP" });
+  });
+});
+
+describe("legal texts", () => {
+  it.each(["es", "pt"] as const)("%s mirrors the English structure", (code) => {
+    for (const kind of ["terms", "privacy"] as const) {
+      const en = LEGAL.en[kind];
+      const doc = LEGAL[code][kind];
+      expect(doc.sections.map((s) => s.paragraphs.length)).toEqual(
+        en.sections.map((s) => s.paragraphs.length),
+      );
+      expect(doc.title.trim()).not.toBe("");
+    }
   });
 });
 

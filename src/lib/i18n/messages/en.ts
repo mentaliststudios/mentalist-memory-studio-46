@@ -719,6 +719,14 @@ export const en = {
   "title.progress": "Progress",
   "title.profile": "Your profile",
   "title.dashboard": "Dashboard",
+  "legal.back": "Back to sign in",
+  "legal.terms": "Terms of Use",
+  "legal.privacy": "Privacy Policy",
+  "legal.agreePrefix": "By creating an account you accept the ",
+  "legal.and": " and the ",
+  "legal.agreeSuffix": ".",
+  "title.terms": "Terms of Use",
+  "title.privacy": "Privacy Policy",
 } as const;
 
 export type MessageKey = keyof typeof en;
