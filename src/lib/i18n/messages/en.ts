@@ -61,8 +61,6 @@ export const en = {
   "profile.saved": "Profile saved",
   "profile.account": "Account",
   "profile.memberSince": "Member since",
-  "profile.emailNote":
-    'Changing your email isn\'t available yet. To change your password, sign out and use "Forgot password?" on the sign-in page.',
 
   "region.title": "Language & region",
   "region.language": "Language",
@@ -727,6 +725,29 @@ export const en = {
   "legal.agreeSuffix": ".",
   "title.terms": "Terms of Use",
   "title.privacy": "Privacy Policy",
+  "acct.emailTitle": "Change email",
+  "acct.emailLabel": "New email address",
+  "acct.emailSend": "Send confirmation",
+  "acct.emailSending": "Sending…",
+  "acct.emailSame": "That is already your email address.",
+  "acct.emailSent":
+    "We sent a confirmation link. Your email changes once you confirm it. You may need to confirm from your current address too.",
+  "acct.exportTitle": "Export your data",
+  "acct.exportText": "Download everything you saved in Mentalist as a JSON file.",
+  "acct.exportBtn": "Download my data",
+  "acct.exporting": "Preparing…",
+  "acct.exported": "Your data was downloaded.",
+  "acct.exportError": "We couldn't prepare your data. Please try again.",
+  "acct.dangerTitle": "Delete account",
+  "acct.dangerText":
+    "This permanently deletes your account and everything in it: palaces, memories, method collections and progress. It can't be undone.",
+  "acct.deleteBtn": "Delete my account",
+  "acct.confirmTitle": "Delete your account?",
+  "acct.confirmText": "This can't be undone. Type your email address to confirm.",
+  "acct.confirmLabel": "Your email address",
+  "acct.confirmDelete": "Delete everything",
+  "acct.deleting": "Deleting…",
+  "acct.deleteError": "We couldn't delete your account. Please try again.",
 } as const;
 
 export type MessageKey = keyof typeof en;

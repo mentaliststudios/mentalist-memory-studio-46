@@ -62,8 +62,6 @@ export const es: Messages = {
   "profile.saved": "Perfil guardado",
   "profile.account": "Cuenta",
   "profile.memberSince": "Miembro desde",
-  "profile.emailNote":
-    "Cambiar el correo aún no está disponible. Para cambiar tu contraseña, cierra sesión y usa «¿Olvidaste tu contraseña?» en la página de inicio de sesión.",
 
   "region.title": "Idioma y región",
   "region.language": "Idioma",
@@ -745,4 +743,27 @@ export const es: Messages = {
   "legal.agreeSuffix": ".",
   "title.terms": "Términos de uso",
   "title.privacy": "Política de privacidad",
+  "acct.emailTitle": "Cambiar correo",
+  "acct.emailLabel": "Nuevo correo electrónico",
+  "acct.emailSend": "Enviar confirmación",
+  "acct.emailSending": "Enviando…",
+  "acct.emailSame": "Ese ya es tu correo electrónico.",
+  "acct.emailSent":
+    "Enviamos un enlace de confirmación. Tu correo cambia cuando lo confirmes. Puede que también debas confirmarlo desde tu dirección actual.",
+  "acct.exportTitle": "Exportar tus datos",
+  "acct.exportText": "Descarga todo lo que guardaste en Mentalist como un archivo JSON.",
+  "acct.exportBtn": "Descargar mis datos",
+  "acct.exporting": "Preparando…",
+  "acct.exported": "Tus datos se descargaron.",
+  "acct.exportError": "No pudimos preparar tus datos. Inténtalo de nuevo.",
+  "acct.dangerTitle": "Eliminar cuenta",
+  "acct.dangerText":
+    "Esto elimina para siempre tu cuenta y todo lo que contiene: palacios, recuerdos, colecciones de métodos y progreso. No se puede deshacer.",
+  "acct.deleteBtn": "Eliminar mi cuenta",
+  "acct.confirmTitle": "¿Eliminar tu cuenta?",
+  "acct.confirmText": "No se puede deshacer. Escribe tu correo electrónico para confirmar.",
+  "acct.confirmLabel": "Tu correo electrónico",
+  "acct.confirmDelete": "Eliminar todo",
+  "acct.deleting": "Eliminando…",
+  "acct.deleteError": "No pudimos eliminar tu cuenta. Inténtalo de nuevo.",
 };

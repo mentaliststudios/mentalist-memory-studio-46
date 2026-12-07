@@ -41,6 +41,7 @@ export const loginSchema = z.object({
 });
 
 export const forgotPasswordSchema = z.object({ email });
+export const changeEmailSchema = z.object({ email });
 
 export const resetPasswordSchema = z
   .object({
@@ -54,5 +55,6 @@ export const resetPasswordSchema = z
 
 export type SignupValues = z.infer<typeof signupSchema>;
 export type LoginValues = z.infer<typeof loginSchema>;
+export type ChangeEmailValues = z.infer<typeof changeEmailSchema>;
 export type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordValues = z.infer<typeof resetPasswordSchema>;
