@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 
 import { AuthField } from "@/components/auth/AuthField";
+import { useReportFinish, type PracticeResult } from "@/components/lessons/useReportFinish";
 import { StudyProgress } from "@/components/palace/StudyProgress";
 import { Button } from "@/components/ui/button";
 import { recallFacts } from "@/lib/i18n/content";
@@ -11,7 +12,13 @@ import { cn } from "@/lib/utils";
 type Phase = "study" | "ask" | "result";
 
 /** Read the facts once, then answer from memory. Misses come back later in the same session. */
-export function RecallPractice({ onClose }: { onClose: () => void }) {
+export function RecallPractice({
+  onClose,
+  onFinished,
+}: {
+  onClose: () => void;
+  onFinished?: (result: PracticeResult) => void;
+}) {
   const { t, tt } = useI18n();
   const facts = useMemo(() => recallFacts(tt), [tt]);
   const [phase, setPhase] = useState<Phase>("study");
@@ -21,6 +28,11 @@ export function RecallPractice({ onClose }: { onClose: () => void }) {
 
   const currentIndex = state.queue[0];
   const fact = currentIndex === undefined ? undefined : facts[currentIndex];
+
+  const finished = phase !== "study" && !fact;
+  useReportFinish(finished, () =>
+    onFinished?.({ total: facts.length, correct: state.firstTry.length }),
+  );
 
   const restart = () => {
     setState(startRecall(facts.length));

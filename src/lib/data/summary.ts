@@ -1,3 +1,4 @@
+import { techniques } from "@/config/techniques";
 import type { ActivitySnapshot } from "./activity";
 import { accuracyByActivity, currentStreak, dayKey, longestStreak, type DayKey } from "./stats";
 
@@ -10,7 +11,11 @@ export interface PracticeSummary {
   totalSeconds: number;
   sessionCount: number;
   accuracy: Map<string, number>;
+  /** How many different memory techniques were practiced or reviewed at least once. */
+  techniquesPracticed: number;
 }
+
+const techniqueIds = new Set(techniques.map((x) => x.id));
 
 /** Derives every practice figure from saved sessions. Nothing here is estimated or invented. */
 export function summarizePractice(
@@ -35,5 +40,8 @@ export function summarizePractice(
     totalSeconds,
     sessionCount: snapshot.sessionCount,
     accuracy: accuracyByActivity(snapshot.sessions),
+    techniquesPracticed: new Set(
+      snapshot.sessions.map((s) => s.activity_key).filter((k) => techniqueIds.has(k)),
+    ).size,
   };
 }

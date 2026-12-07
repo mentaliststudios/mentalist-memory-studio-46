@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 
 import { AuthField } from "@/components/auth/AuthField";
+import { useReportFinish, type PracticeResult } from "@/components/lessons/useReportFinish";
 import { StudyProgress } from "@/components/palace/StudyProgress";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -19,7 +20,13 @@ import { cn } from "@/lib/utils";
 type Phase = "link" | "recall" | "result" | "done";
 
 /** Link each pair in one vivid scene, then see only the first word and recall its partner. */
-export function AssociationPractice({ onClose }: { onClose: () => void }) {
+export function AssociationPractice({
+  onClose,
+  onFinished,
+}: {
+  onClose: () => void;
+  onFinished?: (result: PracticeResult) => void;
+}) {
   const { t, tt } = useI18n();
   const [pairs, setPairs] = useState(() => pickPairs(Math.random, practicePairs(tt)));
   const [scenes, setScenes] = useState<string[]>([]);
@@ -30,6 +37,10 @@ export function AssociationPractice({ onClose }: { onClose: () => void }) {
   const [hits, setHits] = useState<boolean[]>([]);
   // Recall in a different order than the pairs were linked, so order can't be the cue.
   const order = useMemo(() => shuffle(pairs.map((_, i) => i)), [pairs]);
+
+  useReportFinish(phase === "done", () =>
+    onFinished?.({ total: pairs.length, correct: hits.filter(Boolean).length }),
+  );
 
   const restart = () => {
     setPairs(pickPairs(Math.random, practicePairs(tt)));

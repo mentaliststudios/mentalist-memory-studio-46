@@ -64,6 +64,8 @@ export const Route = createFileRoute("/_authenticated/progress")({
 });
 
 const WEEKS = 12;
+/** Different techniques to practice or review for the "Technique explorer" milestone. */
+const EXPLORER_TECHNIQUES = 3;
 const legendShades = ["bg-surface-2", "bg-rose", "bg-primary-glow", "bg-primary"];
 
 type MilestoneId = "first-session" | "first-palace" | "streak-3" | "technique-explorer";
@@ -72,7 +74,6 @@ const milestones: { id: MilestoneId; title: MessageKey; icon: typeof Star; accen
   { id: "first-session", title: "pg.m.first-session", icon: Star, accent: "brand" },
   { id: "first-palace", title: "pg.m.first-palace", icon: Castle, accent: "mint" },
   { id: "streak-3", title: "pg.m.streak-3", icon: Flame, accent: "sun" },
-  // No saved data tracks technique lessons yet, so this one stays locked for now.
   { id: "technique-explorer", title: "pg.m.technique-explorer", icon: Medal, accent: "blush" },
 ];
 
@@ -97,7 +98,7 @@ function ProgressPage() {
     "first-session": hasSessions,
     "first-palace": activity.palaceCount > 0,
     "streak-3": summary.longestStreak >= 3,
-    "technique-explorer": false,
+    "technique-explorer": summary.techniquesPracticed >= EXPLORER_TECHNIQUES,
   };
   const earnedCount = Object.values(unlocked).filter(Boolean).length;
 

@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 
 import { RoundPractice, roundSummary } from "@/components/lessons/RoundPractice";
+import { useReportFinish, type PracticeResult } from "@/components/lessons/useReportFinish";
 import { StudyProgress } from "@/components/palace/StudyProgress";
 import { Button } from "@/components/ui/button";
 import type { PracticeRound } from "@/config/lessons";
@@ -11,10 +12,11 @@ interface PracticeRoundsProps {
   /** What the learner builds, for the summary: "mnemonics", "acronyms". */
   noun: string;
   onClose: () => void;
+  onFinished?: (result: PracticeResult) => void;
 }
 
 /** Runs a method's practice: one round at a time, each must be solved, then a summary. */
-export function PracticeRounds({ rounds, noun, onClose }: PracticeRoundsProps) {
+export function PracticeRounds({ rounds, noun, onClose, onFinished }: PracticeRoundsProps) {
   const { t } = useI18n();
   const [index, setIndex] = useState(0);
   const [solved, setSolved] = useState(false);
@@ -27,6 +29,8 @@ export function PracticeRounds({ rounds, noun, onClose }: PracticeRoundsProps) {
   }, []);
 
   const round = rounds[index];
+  // Every round must be solved to continue, so finishing means all of them were done.
+  useReportFinish(!round, () => onFinished?.({ total: rounds.length, correct: rounds.length }));
   const isLast = index === rounds.length - 1;
 
   const next = () => {
