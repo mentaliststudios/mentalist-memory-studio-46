@@ -14,7 +14,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth/AuthProvider";
 import { AppSplash } from "@/components/layout/AppSplash";
 import { TitleTranslator } from "@/components/layout/TitleTranslator";
-import { useI18n } from "@/lib/i18n/preferences";
+import { detectCountry, useI18n } from "@/lib/i18n/preferences";
 import { THEME_INIT_SCRIPT } from "@/lib/theme/theme";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -137,6 +137,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    void detectCountry();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

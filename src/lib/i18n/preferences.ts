@@ -25,6 +25,8 @@ export const STORAGE_KEYS = {
 const SERVER_SNAPSHOT: Preferences = { locale: "en", country: null, currency: "USD" };
 
 let explicit: ExplicitPreferences | null = null;
+/** Country reported by Cloudflare for this visit. Never saved as a choice, only a fallback. */
+let detectedCountry: string | null = null;
 let snapshot: Preferences | null = null;
 const listeners = new Set<() => void>();
 
@@ -67,7 +69,7 @@ function currentExplicit(): ExplicitPreferences {
 }
 
 function recompute(): Preferences {
-  snapshot = resolvePreferences(currentExplicit(), browserLanguages());
+  snapshot = resolvePreferences(currentExplicit(), browserLanguages(), detectedCountry);
   if (typeof document !== "undefined") document.documentElement.lang = snapshot.locale;
   return snapshot;
 }
@@ -142,7 +144,46 @@ function subscribe(listener: () => void): () => void {
 }
 
 /** Test helper: forget cached state so the next read starts from storage and the browser. */
+/** Applies a detected country (ISO code) unless the person already chose one. */
+export function setDetectedCountry(value: unknown): void {
+  const code = parseCountry(value);
+  if (!code || code === detectedCountry) return;
+  detectedCountry = code;
+  recompute();
+  listeners.forEach((listener) => listener());
+}
+
+/**
+ * Asks Cloudflare (same-origin /cdn-cgi/trace) which country the visit comes from. Only the
+ * country line is read; the rest of the response (which includes the IP) is discarded, never
+ * stored or sent. Silent on any failure: the browser language is used.
+ */
+export async function detectCountry(): Promise<void> {
+  if (typeof window === "undefined" || currentExplicit().country) return;
+  try {
+    const cached = sessionStorage.getItem("mentalist-detected-country");
+    if (cached) return setDetectedCountry(cached);
+  } catch {
+    // Session storage can be blocked; detection still works for this page.
+  }
+  try {
+    const response = await fetch("/cdn-cgi/trace", { cache: "no-store" });
+    if (!response.ok) return;
+    const loc = /^loc=([A-Za-z]{2})$/m.exec(await response.text())?.[1];
+    if (!loc || loc.toUpperCase() === "XX" || loc.toUpperCase() === "T1") return;
+    try {
+      sessionStorage.setItem("mentalist-detected-country", loc.toUpperCase());
+    } catch {
+      // Not cached; it will be asked again next visit.
+    }
+    setDetectedCountry(loc);
+  } catch {
+    // Offline, blocked or not behind Cloudflare (local development).
+  }
+}
+
 export function resetPreferencesForTests(): void {
+  detectedCountry = null;
   explicit = null;
   snapshot = null;
   listeners.clear();
