@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 
 import { AuthField } from "@/components/auth/AuthField";
+import { useReportFinish, type PracticeResult } from "@/components/lessons/useReportFinish";
 import { StudyProgress } from "@/components/palace/StudyProgress";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n/preferences";
@@ -16,7 +17,13 @@ const stateStyle = {
 } as const;
 
 /** Look at digits for a few seconds, then type them back. Grouped rounds show why chunking helps. */
-export function ChunkingPractice({ onClose }: { onClose: () => void }) {
+export function ChunkingPractice({
+  onClose,
+  onFinished,
+}: {
+  onClose: () => void;
+  onFinished?: (result: PracticeResult) => void;
+}) {
   const { t } = useI18n();
   const [digits, setDigits] = useState(() => CHUNK_PLAN.map((r) => makeDigits(r.length)));
   const [index, setIndex] = useState(0);
@@ -32,6 +39,13 @@ export function ChunkingPractice({ onClose }: { onClose: () => void }) {
     const id = window.setTimeout(() => setPhase("recall"), plan.viewMs);
     return () => window.clearTimeout(id);
   }, [phase, plan]);
+
+  useReportFinish(!plan || target === undefined, () =>
+    onFinished?.({
+      total: CHUNK_PLAN.reduce((sum, r) => sum + r.length, 0),
+      correct: scores.reduce((sum, s) => sum + s, 0),
+    }),
+  );
 
   if (!plan || target === undefined) {
     const share = (grouped: boolean) => {

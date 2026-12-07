@@ -176,8 +176,8 @@ export function useReviewMethodItem(userId: string, techniqueId: string) {
   });
 }
 
-/** Logs a finished review sitting so Progress and the Dashboard count it. */
-export function useLogReviewSession(userId: string, techniqueId: string) {
+/** Logs a finished sitting (a review or a practice) so Progress and the Dashboard count it. */
+function useLogSession(userId: string, techniqueId: string, sessionType: "review" | "practice") {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (input: { startedAt: Date; total: number; correct: number }) => {
@@ -185,7 +185,7 @@ export function useLogReviewSession(userId: string, techniqueId: string) {
       const correct = Math.max(0, Math.min(input.correct, input.total));
       const { error } = await supabase.from("practice_sessions").insert({
         user_id: userId,
-        session_type: "review",
+        session_type: sessionType,
         activity_key: techniqueId,
         status: "completed",
         started_at: input.startedAt.toISOString(),
@@ -203,3 +203,9 @@ export function useLogReviewSession(userId: string, techniqueId: string) {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.activity(userId) }),
   });
 }
+
+export const useLogReviewSession = (userId: string, techniqueId: string) =>
+  useLogSession(userId, techniqueId, "review");
+
+export const useLogPracticeSession = (userId: string, techniqueId: string) =>
+  useLogSession(userId, techniqueId, "practice");

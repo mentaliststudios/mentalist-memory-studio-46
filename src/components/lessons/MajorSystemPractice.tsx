@@ -1,6 +1,7 @@
 import { Check, X } from "lucide-react";
 import { useMemo, useState } from "react";
 
+import { useReportFinish, type PracticeResult } from "@/components/lessons/useReportFinish";
 import { StudyProgress } from "@/components/palace/StudyProgress";
 import { Button } from "@/components/ui/button";
 import { majorSystemText } from "@/lib/i18n/content";
@@ -9,7 +10,13 @@ import { buildQuiz } from "@/lib/lessons/majorSystem";
 import { cn } from "@/lib/utils";
 
 /** A short quiz on the Major System: sounds for digits, numbers for words, words for numbers. */
-export function MajorSystemPractice({ onClose }: { onClose: () => void }) {
+export function MajorSystemPractice({
+  onClose,
+  onFinished,
+}: {
+  onClose: () => void;
+  onFinished?: (result: PracticeResult) => void;
+}) {
   const { t, tt } = useI18n();
   const quiz = useMemo(() => {
     const { sounds, words } = majorSystemText(tt);
@@ -29,6 +36,7 @@ export function MajorSystemPractice({ onClose }: { onClose: () => void }) {
   const [round, setRound] = useState(0);
 
   const question = quiz[index];
+  useReportFinish(!question, () => onFinished?.({ total: quiz.length, correct: score }));
 
   if (!question) {
     return (

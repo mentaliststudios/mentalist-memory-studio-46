@@ -10,15 +10,21 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import type { ComponentType } from "react";
+import { useEffect, useRef, type ComponentType } from "react";
 
+import type { PracticeResult } from "@/components/lessons/useReportFinish";
+import { useSessionUser } from "@/lib/auth/use-session-user";
+import { useLogPracticeSession } from "@/lib/data/methodItems";
 import { practices } from "@/config/practices";
 import { techniques } from "@/config/techniques";
 import { practiceText, techniqueText } from "@/lib/i18n/content";
 import { useI18n } from "@/lib/i18n/preferences";
 
 /** Bespoke practices, by technique id. */
-const customPractices: Record<string, ComponentType<{ onClose: () => void }>> = {
+const customPractices: Record<
+  string,
+  ComponentType<{ onClose: () => void; onFinished?: (result: PracticeResult) => void }>
+> = {
   "visual-association": AssociationPractice,
   "active-recall": RecallPractice,
   chunking: ChunkingPractice,
@@ -33,6 +39,16 @@ interface PracticeDialogProps {
 /** Hosts a method's own practice (not every method sends you to the Memory Palace). */
 export function PracticeDialog({ techniqueId, onClose }: PracticeDialogProps) {
   const { t, tt } = useI18n();
+  const user = useSessionUser();
+  const log = useLogPracticeSession(user.id, techniqueId ?? "");
+  const startedAt = useRef(new Date());
+  useEffect(() => {
+    if (techniqueId) startedAt.current = new Date();
+  }, [techniqueId]);
+  const finished = (result: PracticeResult) => {
+    if (techniqueId) log.mutate({ startedAt: startedAt.current, ...result });
+    startedAt.current = new Date();
+  };
   const rawPractice = techniqueId ? practices[techniqueId] : undefined;
   const practice =
     rawPractice && techniqueId ? practiceText(tt, techniqueId, rawPractice) : undefined;
@@ -50,9 +66,16 @@ export function PracticeDialog({ techniqueId, onClose }: PracticeDialogProps) {
           <DialogDescription>{t("prac.dialogText")}</DialogDescription>
         </DialogHeader>
         {practice?.kind === "rounds" ? (
-          <PracticeRounds rounds={practice.rounds} noun={practice.noun} onClose={onClose} />
+          <PracticeRounds
+            rounds={practice.rounds}
+            noun={practice.noun}
+            onClose={onClose}
+            onFinished={finished}
+          />
         ) : null}
-        {practice?.kind === "custom" && Custom ? <Custom onClose={onClose} /> : null}
+        {practice?.kind === "custom" && Custom ? (
+          <Custom onClose={onClose} onFinished={finished} />
+        ) : null}
       </DialogContent>
     </Dialog>
   );
