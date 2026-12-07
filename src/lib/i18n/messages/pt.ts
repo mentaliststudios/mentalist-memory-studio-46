@@ -718,4 +718,17 @@ export const pt: Messages = {
   "sys.tipTitle": "Dica de memória",
   "sys.tipText":
     "Quanto mais estranha a imagem, mais forte a memória. Exagere, dê vida, faça engraçado.",
+  "title.assistant": "Assistente de memória com IA",
+  "title.reset": "Redefina sua senha",
+  "title.techniques": "Técnicas de memória",
+  "title.training": "Treino de memória",
+  "title.signup": "Crie sua conta",
+  "title.newpass": "Escolha uma nova senha",
+  "title.method": "Método",
+  "title.login": "Entrar",
+  "title.palaces": "Palácio da Memória",
+  "title.palace": "Palácio",
+  "title.progress": "Progresso",
+  "title.profile": "Seu perfil",
+  "title.dashboard": "Painel",
 };

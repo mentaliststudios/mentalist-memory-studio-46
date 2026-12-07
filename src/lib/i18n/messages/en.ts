@@ -706,6 +706,19 @@ export const en = {
   "sys.tipTitle": "Memory tip",
   "sys.tipText":
     "The stranger the image, the stronger the memory. Exaggerate, animate, make it funny.",
+  "title.assistant": "AI Memory Assistant",
+  "title.reset": "Reset your password",
+  "title.techniques": "Memory Techniques",
+  "title.training": "Memory Training",
+  "title.signup": "Create your account",
+  "title.newpass": "Choose a new password",
+  "title.method": "Method",
+  "title.login": "Sign in",
+  "title.palaces": "Memory Palace",
+  "title.palace": "Palace",
+  "title.progress": "Progress",
+  "title.profile": "Your profile",
+  "title.dashboard": "Dashboard",
 } as const;
 
 export type MessageKey = keyof typeof en;

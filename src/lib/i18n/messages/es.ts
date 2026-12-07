@@ -724,4 +724,17 @@ export const es: Messages = {
   "sys.tipTitle": "Consejo de memoria",
   "sys.tipText":
     "Cuanto más extraña la imagen, más fuerte el recuerdo. Exagera, dale vida, hazla divertida.",
+  "title.assistant": "Asistente de memoria con IA",
+  "title.reset": "Restablece tu contraseña",
+  "title.techniques": "Técnicas de memoria",
+  "title.training": "Entrenamiento de memoria",
+  "title.signup": "Crea tu cuenta",
+  "title.newpass": "Elige una nueva contraseña",
+  "title.method": "Método",
+  "title.login": "Iniciar sesión",
+  "title.palaces": "Palacio de la memoria",
+  "title.palace": "Palacio",
+  "title.progress": "Progreso",
+  "title.profile": "Tu perfil",
+  "title.dashboard": "Panel",
 };
