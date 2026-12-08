@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Target, Trophy, Gauge, MousePointerClick } from "lucide-react";
 import { useState } from "react";
@@ -8,13 +9,24 @@ import { TrainingDialog } from "@/components/training/TrainingDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  difficultyLevels,
   trainingCategories,
   type TrainingCategory,
   type TrainingCategoryId,
 } from "@/config/training";
 import { accentStyles } from "@/lib/accents";
 import { trainingText } from "@/lib/i18n/content";
+import { Stars } from "@/components/training/Stars";
+import { useSessionUser } from "@/lib/auth/use-session-user";
+import { activityQuery } from "@/lib/data/activity";
+import {
+  LEVEL_ORDER,
+  MAX_STARS,
+  bestByLevel,
+  recommendedLevel,
+  starsFor,
+  totalStars,
+  type BestByLevel,
+} from "@/lib/training/mastery";
 import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
 
@@ -135,15 +147,18 @@ const art: Record<TrainingCategoryId, () => React.JSX.Element> = {
 
 function TrainingCard({
   category,
+  best,
   onStart,
 }: {
   category: TrainingCategory;
+  best: BestByLevel;
   onStart: (id: TrainingCategoryId) => void;
 }) {
   const { t, tt } = useI18n();
   const text = trainingText(tt, category);
   const Art = art[category.id];
   const styles = accentStyles[category.accent];
+  const next = recommendedLevel(best);
   return (
     <article className="group panel flex flex-col overflow-hidden p-2 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift">
       <IllustrationContainer accent={category.accent} className="h-40 sm:h-44">
@@ -170,15 +185,28 @@ function TrainingCard({
             {t("tr.levels")}
           </p>
           <ul className="mt-2 flex flex-wrap gap-1.5">
-            {difficultyLevels.map((level) => (
-              <li
-                key={level}
-                className="flex items-center gap-1 rounded-lg border border-border bg-card px-2 py-1 text-xs font-bold text-muted-foreground"
-              >
-                <span>{tt(`level.${level}`, level)}</span>
-              </li>
-            ))}
+            {LEVEL_ORDER.map((level) => {
+              const pct = best[level];
+              return (
+                <li
+                  key={level}
+                  className={cn(
+                    "flex items-center gap-2 rounded-lg border bg-card px-2 py-1 text-xs font-bold text-muted-foreground",
+                    level === next ? "border-primary text-foreground" : "border-border",
+                  )}
+                >
+                  <span>{tt(`level.${level}`, level)}</span>
+                  <Stars
+                    count={starsFor(pct)}
+                    label={t("tr.starsAria", { count: starsFor(pct), max: 3 })}
+                  />
+                </li>
+              );
+            })}
           </ul>
+          <p className="mt-2 text-xs font-semibold text-muted-foreground">
+            {t("tr.mastery", { stars: totalStars(best), max: MAX_STARS })}
+          </p>
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
@@ -195,6 +223,8 @@ function TrainingCard({
 function TrainingPage() {
   const { t } = useI18n();
   const [active, setActive] = useState<TrainingCategoryId | null>(null);
+  const user = useSessionUser();
+  const { data: activity } = useQuery(activityQuery(user.id));
   return (
     <div className="space-y-10 md:space-y-12">
       <PageHeader
@@ -224,7 +254,12 @@ function TrainingPage() {
 
       <div className="grid gap-5 md:grid-cols-2">
         {trainingCategories.map((c) => (
-          <TrainingCard key={c.id} category={c} onStart={setActive} />
+          <TrainingCard
+            key={c.id}
+            category={c}
+            best={activity ? bestByLevel(activity.sessions, c.id) : {}}
+            onStart={setActive}
+          />
         ))}
       </div>
       <TrainingDialog categoryId={active} onClose={() => setActive(null)} />

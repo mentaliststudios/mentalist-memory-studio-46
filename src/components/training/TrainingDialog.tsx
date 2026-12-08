@@ -1,4 +1,5 @@
-import { useState, type ComponentType } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useMemo, useState, type ComponentType } from "react";
 
 import { AssociationGame } from "@/components/training/AssociationGame";
 import { SequenceGame } from "@/components/training/SequenceGame";
@@ -14,6 +15,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { difficultyLevels, trainingCategories, type TrainingCategoryId } from "@/config/training";
 import { useSessionUser } from "@/lib/auth/use-session-user";
+import { Stars } from "@/components/training/Stars";
+import { activityQuery } from "@/lib/data/activity";
+import { bestByLevel, recommendedLevel, starsFor } from "@/lib/training/mastery";
 import { useSaveTraining } from "@/lib/data/training";
 import { trainingText } from "@/lib/i18n/content";
 import { useI18n } from "@/lib/i18n/preferences";
@@ -40,7 +44,14 @@ interface TrainingDialogProps {
 type Stage =
   | { name: "level" }
   | { name: "play"; level: TrainingLevel; startedAt: Date }
-  | { name: "done"; level: TrainingLevel; startedAt: Date; result: TrainingResult };
+  | {
+      name: "done";
+      level: TrainingLevel;
+      startedAt: Date;
+      result: TrainingResult;
+      /** The best score at this level before this run (undefined = first time). */
+      previousBest: number | undefined;
+    };
 
 /** Level picker, the exercise, then a summary. A finished session is saved to progress. */
 export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
@@ -49,6 +60,12 @@ export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
   const save = useSaveTraining(user.id);
   const [stage, setStage] = useState<Stage>({ name: "level" });
   const [run, setRun] = useState(0);
+  const { data: activity } = useQuery(activityQuery(user.id));
+  const best = useMemo(
+    () => (activity && categoryId ? bestByLevel(activity.sessions, categoryId) : {}),
+    [activity, categoryId],
+  );
+  const next = recommendedLevel(best);
   const category = trainingCategories.find((c) => c.id === categoryId);
   const Game = categoryId ? games[categoryId] : undefined;
   const text = category ? trainingText(tt, category) : undefined;
@@ -63,7 +80,7 @@ export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
   };
 
   const finish = (level: TrainingLevel, startedAt: Date, result: TrainingResult) => {
-    setStage({ name: "done", level, startedAt, result });
+    setStage({ name: "done", level, startedAt, result, previousBest: best[level] });
     if (categoryId) save.mutate({ activityKey: categoryId, level, startedAt, result });
   };
 
@@ -92,8 +109,19 @@ export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
                       "hover:border-primary focus-visible:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15",
                     )}
                   >
-                    <span className="font-extrabold text-foreground">
-                      {tt(`level.${level}`, level)}
+                    <span className="flex items-center gap-2">
+                      <span className="font-extrabold text-foreground">
+                        {tt(`level.${level}`, level)}
+                      </span>
+                      <Stars
+                        count={starsFor(best[level])}
+                        label={t("tr.starsAria", { count: starsFor(best[level]), max: 3 })}
+                      />
+                      {level === next ? (
+                        <span className="rounded-md bg-primary/15 px-1.5 py-0.5 text-[11px] font-bold text-primary">
+                          {t("tr.recommended")}
+                        </span>
+                      ) : null}
                     </span>
                     <span className="text-sm text-muted-foreground">{t(`tr.hint.${level}`)}</span>
                   </button>
@@ -120,6 +148,13 @@ export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
                 total: stage.result.total,
                 level: tt(`level.${stage.level}`, stage.level),
               })}
+            </p>
+            <p className="text-sm font-bold text-primary">
+              {stage.previousBest === undefined
+                ? t("tr.firstTime")
+                : percent(stage.result.correct, stage.result.total) > stage.previousBest
+                  ? t("tr.newBest", { prev: stage.previousBest })
+                  : t("tr.yourBest", { best: stage.previousBest })}
             </p>
             <p aria-live="polite" className="text-sm text-muted-foreground">
               {save.isPending
