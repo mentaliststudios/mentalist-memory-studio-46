@@ -160,6 +160,7 @@ export const contentES: Record<string, string> = {
   "future.2": "Tu parque favorito",
   "future.3": "Una ciudad que amas",
   "level.Advanced": "Avanzado",
+  "level.Expert": "Experto",
   "train.visual.name": "Memoria visual",
   "train.visual.description": "Recuerda posiciones, colores y formas después de un vistazo rápido.",
   "train.visual.skill0": "Recuerdo espacial",

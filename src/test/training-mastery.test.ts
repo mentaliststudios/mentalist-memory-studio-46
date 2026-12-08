@@ -43,7 +43,8 @@ describe("training mastery", () => {
     expect(recommendedLevel({})).toBe("Beginner");
     expect(recommendedLevel({ Beginner: 70 })).toBe("Intermediate");
     expect(recommendedLevel({ Beginner: 90, Intermediate: 69 })).toBe("Intermediate");
-    expect(recommendedLevel({ Beginner: 90, Intermediate: 80, Advanced: 75 })).toBe("Advanced");
+    expect(recommendedLevel({ Beginner: 90, Intermediate: 80, Advanced: 75 })).toBe("Expert");
+    expect(recommendedLevel({ Beginner: 90, Intermediate: 80, Advanced: 60 })).toBe("Advanced");
   });
 
   it("sums stars", () => {

@@ -1,7 +1,7 @@
 import type { CompletedSession } from "@/lib/data/activity";
 import type { TrainingLevel } from "./exercises";
 
-export const LEVEL_ORDER: TrainingLevel[] = ["Beginner", "Intermediate", "Advanced"];
+export const LEVEL_ORDER: TrainingLevel[] = ["Beginner", "Intermediate", "Advanced", "Expert"];
 
 /** A level counts as cleared at this score, which also unlocks the recommendation of the next. */
 export const CLEAR_PERCENT = 70;
@@ -9,7 +9,7 @@ export const CLEAR_PERCENT = 70;
 export type BestByLevel = Partial<Record<TrainingLevel, number>>;
 
 const isLevel = (value: string | null): value is TrainingLevel =>
-  value === "Beginner" || value === "Intermediate" || value === "Advanced";
+  LEVEL_ORDER.includes(value as TrainingLevel);
 
 /** Best score (0-100) per level for one training category, from saved sessions only. */
 export function bestByLevel(
@@ -37,7 +37,7 @@ export function starsFor(pct: number | undefined): 0 | 1 | 2 | 3 {
 
 /** The first level not yet cleared; once all are cleared, the hardest one. */
 export function recommendedLevel(best: BestByLevel): TrainingLevel {
-  return LEVEL_ORDER.find((level) => (best[level] ?? 0) < CLEAR_PERCENT) ?? "Advanced";
+  return LEVEL_ORDER.find((level) => (best[level] ?? 0) < CLEAR_PERCENT) ?? "Expert";
 }
 
 export function totalStars(best: BestByLevel): number {
