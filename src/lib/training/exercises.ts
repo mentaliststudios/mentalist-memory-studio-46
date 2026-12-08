@@ -1,7 +1,7 @@
 import { compareDigits } from "@/lib/lessons/chunking";
 import { normalizeText, shuffle } from "@/lib/lessons/text";
 
-export type TrainingLevel = "Beginner" | "Intermediate" | "Advanced";
+export type TrainingLevel = "Beginner" | "Intermediate" | "Advanced" | "Expert";
 export type Random = () => number;
 
 /** What every exercise reports when it ends. */
@@ -24,6 +24,7 @@ export const VISUAL_LEVELS: Record<
   Beginner: { size: 3, lit: 3, viewMs: 3000, rounds: 3 },
   Intermediate: { size: 4, lit: 5, viewMs: 3500, rounds: 3 },
   Advanced: { size: 5, lit: 7, viewMs: 4000, rounds: 3 },
+  Expert: { size: 5, lit: 10, viewMs: 3000, rounds: 4 },
 };
 
 export function pickCells(size: number, count: number, random: Random = Math.random): number[] {
@@ -51,6 +52,7 @@ export const SEQUENCE_LEVELS: Record<
   Beginner: { lengths: [4, 5, 6], reverse: false, stepMs: 800 },
   Intermediate: { lengths: [5, 6, 7], reverse: false, stepMs: 700 },
   Advanced: { lengths: [5, 6, 7], reverse: true, stepMs: 700 },
+  Expert: { lengths: [7, 8, 9], reverse: true, stepMs: 600 },
 };
 
 export function makeSequence(length: number, random: Random = Math.random): string {
@@ -118,6 +120,7 @@ export const WORD_LEVELS: Record<
   Beginner: { count: 6, studyMs: 20000, backward: false, rounds: 2 },
   Intermediate: { count: 8, studyMs: 20000, backward: false, rounds: 2 },
   Advanced: { count: 8, studyMs: 20000, backward: true, rounds: 2 },
+  Expert: { count: 12, studyMs: 25000, backward: true, rounds: 3 },
 };
 
 export function pickWords(
@@ -184,6 +187,7 @@ export const ASSOCIATION_LEVELS: Record<
   Beginner: { pairs: 4, studyMs: 20000, rounds: 2 },
   Intermediate: { pairs: 6, studyMs: 25000, rounds: 2 },
   Advanced: { pairs: 8, studyMs: 30000, rounds: 2 },
+  Expert: { pairs: 11, studyMs: 40000, rounds: 3 },
 };
 
 export function pickPairs(

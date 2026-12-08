@@ -10,7 +10,7 @@ export interface CompletedSession {
   id: string;
   activity_key: string;
   session_type: string;
-  /** Training difficulty (Beginner, Intermediate, Advanced); null for other session types. */
+  /** Training difficulty (Beginner, Intermediate, Advanced, Expert); null for other session types. */
   difficulty?: string | null;
   completed_at: string;
   duration_seconds: number;

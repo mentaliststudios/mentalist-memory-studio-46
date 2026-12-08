@@ -49,4 +49,4 @@ export const trainingCategories: TrainingCategory[] = [
   },
 ];
 
-export const difficultyLevels = ["Beginner", "Intermediate", "Advanced"] as const;
+export const difficultyLevels = ["Beginner", "Intermediate", "Advanced", "Expert"] as const;
