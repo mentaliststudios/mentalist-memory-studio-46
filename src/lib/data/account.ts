@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { removeAllMyMemoryImages } from "./memoryImages";
 
 /** Every table that holds the signed-in person's own rows (row security limits each to them). */
 const EXPORT_TABLES = [
@@ -60,6 +61,9 @@ export async function requestEmailChange(email: string): Promise<void> {
 
 /** Permanently deletes the signed-in account and everything it owns. */
 export async function deleteMyAccount(): Promise<void> {
+  // Uploaded images are files, not rows, so the database cascade can't remove them.
+  const { data } = await supabase.auth.getSession();
+  if (data.session) await removeAllMyMemoryImages(data.session.user.id);
   const { error } = await supabase.rpc("delete_my_account");
   if (error) throw error;
   await supabase.auth.signOut({ scope: "local" });
