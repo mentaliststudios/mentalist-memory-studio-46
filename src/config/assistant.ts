@@ -1,4 +1,18 @@
-import { Castle, Orbit, Quote, Sparkles, type LucideIcon } from "lucide-react";
+import {
+  BookOpen,
+  Castle,
+  Flame,
+  GraduationCap,
+  Hash,
+  Mic,
+  Orbit,
+  Quote,
+  Repeat,
+  ShoppingCart,
+  Sparkles,
+  UserRound,
+  type LucideIcon,
+} from "lucide-react";
 
 import type { Accent } from "@/lib/accents";
 
@@ -13,4 +27,12 @@ export const suggestedPrompts: AssistantPrompt[] = [
   { text: "Create a mnemonic for this information.", icon: Quote, accent: "blush" },
   { text: "Turn this text into memorable associations.", icon: Sparkles, accent: "mint" },
   { text: "Help me build a Memory Palace.", icon: Castle, accent: "sun" },
+  { text: "Help me memorize a long number.", icon: Hash, accent: "brand" },
+  { text: "Help me remember people's names.", icon: UserRound, accent: "mint" },
+  { text: "Help me learn new vocabulary.", icon: BookOpen, accent: "blush" },
+  { text: "Help me memorize a speech.", icon: Mic, accent: "sun" },
+  { text: "Help me study for an exam.", icon: GraduationCap, accent: "brand" },
+  { text: "Help me remember my shopping list.", icon: ShoppingCart, accent: "mint" },
+  { text: "How often should I review?", icon: Repeat, accent: "blush" },
+  { text: "How do I stay motivated?", icon: Flame, accent: "sun" },
 ];

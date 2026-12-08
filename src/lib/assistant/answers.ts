@@ -1,7 +1,20 @@
 import { normalizeText } from "@/lib/lessons/text";
 
 /** The guided answers the assistant can give. Texts live in the language files. */
-export const ASSISTANT_TOPICS = ["planets", "mnemonic", "associations", "palace"] as const;
+export const ASSISTANT_TOPICS = [
+  "planets",
+  "mnemonic",
+  "associations",
+  "palace",
+  "numbers",
+  "names",
+  "vocab",
+  "speech",
+  "study",
+  "shopping",
+  "review",
+  "habit",
+] as const;
 export type AssistantTopic = (typeof ASSISTANT_TOPICS)[number];
 
 /** Every topic has this many numbered steps (texts: asst.a.<topic>.s0 … s3). */
@@ -11,6 +24,16 @@ export const TOPIC_METHOD: Partial<Record<AssistantTopic, string>> = {
   planets: "first-letter",
   mnemonic: "mnemonics",
   associations: "visual-association",
+  numbers: "number-systems",
+  names: "visual-association",
+  vocab: "active-recall",
+  study: "active-recall",
+};
+
+/** Topics that open an app section instead of a method (default: the Memory Palace). */
+export const TOPIC_ROUTE: Partial<Record<AssistantTopic, "/training" | "/progress">> = {
+  review: "/training",
+  habit: "/progress",
 };
 
 // Checked in order, on accent-free lowercase text, so "Palácio" and "palace" both match.
@@ -19,6 +42,14 @@ const MATCHERS: [AssistantTopic, RegExp][] = [
   ["planets", /planet/],
   ["mnemonic", /mnem|acronym|acronimo|sigla|acrost/],
   ["associations", /associa|asocia|imagin|visual/],
+  ["numbers", /numer|number|digit|cifra|\bpin\b|telefon|phone/],
+  ["names", /nombre|\bnomes?\b|\bnames?\b/],
+  ["vocab", /vocab|palavra|\bwords?\b/],
+  ["speech", /speech|discurso|presenta|apresenta|palestra/],
+  ["study", /\bexams?\b|examen|estud|study|\bprova/],
+  ["shopping", /compra|shopping|grocer|supermerc/],
+  ["review", /revis|review|repas|repet|spaced/],
+  ["habit", /motiv|habit|rotina|routine|rutina|racha|streak/],
 ];
 
 /** Finds the guided answer that fits what the person typed, or null when none does. */

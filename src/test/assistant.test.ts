@@ -18,6 +18,9 @@ describe("assistant topics", () => {
     expect(matchTopic("Ajude-me a construir um Palácio da Memória")).toBe("palace");
     expect(matchTopic("crie um mnemônico para isto")).toBe("mnemonic");
     expect(matchTopic("Convierte este texto en asociaciones")).toBe("associations");
+    expect(matchTopic("como estudar para a prova de amanhã")).toBe("study");
+    expect(matchTopic("quiero recordar un número de teléfono")).toBe("numbers");
+    expect(matchTopic("how do I keep my streak going")).toBe("habit");
     expect(matchTopic("what is the weather")).toBeNull();
   });
 

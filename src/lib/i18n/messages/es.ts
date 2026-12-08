@@ -804,6 +804,70 @@ export const es: Messages = {
     "Coloca una imagen vívida en cada parada, en el orden de lo que quieres memorizar.",
   "asst.a.palace.s3": "Recorre la ruta otra vez y recuerda lo que guarda cada parada.",
   "asst.a.palace.cta": "Abrir Palacio de la memoria",
+  "asst.a.numbers.title": "Memoriza un número largo",
+  "asst.a.numbers.s0": "Divídelo en bloques de 2 a 4 dígitos.",
+  "asst.a.numbers.s1":
+    "Convierte cada bloque en una palabra o imagen (los sonidos del Sistema Mayor ayudan).",
+  "asst.a.numbers.s2":
+    "Une las imágenes en orden en una historia corta, o colócalas en un Palacio de la memoria.",
+  "asst.a.numbers.s3": "Recuérdalo bloque a bloque y di el número completo de memoria.",
+  "asst.a.numbers.cta": "Abrir Sistemas numéricos",
+  "asst.a.names.title": "Recuerda nombres de personas",
+  "asst.a.names.s0":
+    "Al oír el nombre, repítelo en voz alta enseguida y úsalo una vez en la conversación.",
+  "asst.a.names.s1": "Convierte el nombre en una imagen (Rosa = una rosa, Marco = un marco).",
+  "asst.a.names.s2": "Fija esa imagen en un rasgo claro de la cara, como el pelo o la sonrisa.",
+  "asst.a.names.s3": "Repasa los nombres nuevos al final del día, imagen por imagen.",
+  "asst.a.names.cta": "Abrir Asociación visual",
+  "asst.a.vocab.title": "Aprende vocabulario nuevo",
+  "asst.a.vocab.s0": "Elige un grupo pequeño de 5 a 10 palabras, no más.",
+  "asst.a.vocab.s1":
+    "Para cada palabra, inventa una imagen que suene parecido y muestre su significado.",
+  "asst.a.vocab.s2": "Di la palabra, ve la imagen y comprueba el significado de memoria.",
+  "asst.a.vocab.s3":
+    "Repasa el grupo al día, a los 3 días y a la semana, y añade tus propios elementos al método.",
+  "asst.a.vocab.cta": "Abrir Recuerdo activo",
+  "asst.a.speech.title": "Memoriza un discurso",
+  "asst.a.speech.s0": "Divide el discurso en 5 a 8 ideas principales, una frase corta cada una.",
+  "asst.a.speech.s1":
+    "Da a cada idea una imagen vívida y colócala en una parada de un Palacio de la memoria.",
+  "asst.a.speech.s2":
+    "Recorre la ruta en voz alta, diciendo con tus palabras lo que guarda cada parada.",
+  "asst.a.speech.s3":
+    "Ensaya en distintos lugares y en voz alta, para que la ruta aguante la presión.",
+  "asst.a.speech.cta": "Abrir Palacio de la memoria",
+  "asst.a.study.title": "Estudia para un examen",
+  "asst.a.study.s0":
+    "Lista los temas y divídelos en bloques pequeños que puedas terminar de una sentada.",
+  "asst.a.study.s1": "Cierra el libro y recuerda cada bloque de memoria antes de comprobarlo.",
+  "asst.a.study.s2": "Marca lo que fallaste y conviértelo en reglas mnemotécnicas o imágenes.",
+  "asst.a.study.s3":
+    "Repasa en sesiones espaciadas: mañana, en tres días, en una semana y la víspera.",
+  "asst.a.study.cta": "Abrir Recuerdo activo",
+  "asst.a.shopping.title": "Recuerda la lista de la compra",
+  "asst.a.shopping.s0": "Elige de 5 a 10 artículos; el resto puede ir en papel.",
+  "asst.a.shopping.s1":
+    "Coloca cada artículo en una parada de una ruta que conozcas, como las habitaciones de tu casa.",
+  "asst.a.shopping.s2": "Haz cada imagen grande, rara y en movimiento para que se quede.",
+  "asst.a.shopping.s3": "Recorre la ruta en tu mente antes de salir y otra vez en la tienda.",
+  "asst.a.shopping.cta": "Abrir Palacio de la memoria",
+  "asst.a.review.title": "Repasa en los momentos justos",
+  "asst.a.review.s0": "Repasa pronto después de aprender: el mismo día o al siguiente.",
+  "asst.a.review.s1": "Luego espacia: unos 3 días después, una semana, un mes.",
+  "asst.a.review.s2":
+    "Intenta recordar primero y comprobar después; el esfuerzo construye la memoria.",
+  "asst.a.review.s3":
+    "Valora cada elemento con honestidad: los olvidados vuelven antes, los fáciles más tarde.",
+  "asst.a.review.cta": "Empezar a entrenar",
+  "asst.a.habit.title": "Mantente motivado",
+  "asst.a.habit.s0": "Hazlo pequeño: una sesión corta al día vale más que una larga a la semana.",
+  "asst.a.habit.s1": "Practica a la misma hora cada día para que se vuelva hábito.",
+  "asst.a.habit.s2": "Mira tu racha, nivel y logros para ver progreso real.",
+  "asst.a.habit.s3":
+    "Si fallas un día, retoma al siguiente sin culpa; la constancia vale más que la perfección.",
+  "asst.a.habit.cta": "Ver tu progreso",
+  "asst.more": "Más ideas",
+  "asst.less": "Menos ideas",
   "asst.preview": "Los mensajes se quedan en esta página y no se envían ni se guardan.",
   "sys.opening": "Abriendo tu espacio de memoria…",
   "sys.loading": "Cargando…",
