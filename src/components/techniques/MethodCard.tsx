@@ -1,6 +1,7 @@
 import { ArrowRight, PlayCircle } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { MethodArt } from "@/components/techniques/MethodArt";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Technique } from "@/config/techniques";
@@ -53,6 +54,7 @@ export function MethodCard({
             "radial-gradient(closest-side, color-mix(in oklab, var(--primary) 24%, transparent), transparent)",
         }}
       />
+      <MethodArt id={t.id} accent={t.accent} className="relative mb-4" />
       <div className="relative flex items-start justify-between gap-3">
         <span
           className={cn(

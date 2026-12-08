@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { PageError, PageLoading } from "@/components/common/PageStatus";
 import { LessonDialog } from "@/components/lessons/LessonDialog";
 import { PracticeDialog } from "@/components/lessons/PracticeDialog";
+import { MethodArt } from "@/components/techniques/MethodArt";
 import { MethodCollection } from "@/components/methods/MethodCollection";
 import { MethodReview } from "@/components/methods/MethodReview";
 import { ReviewSetup, type ReviewPlan } from "@/components/methods/ReviewSetup";
@@ -69,6 +70,7 @@ function MethodPage() {
           accent={technique.accent}
           description={text.description}
         />
+        <MethodArt id={technique.id} accent={technique.accent} className="mt-5 max-w-md" />
       </div>
 
       <Tabs
