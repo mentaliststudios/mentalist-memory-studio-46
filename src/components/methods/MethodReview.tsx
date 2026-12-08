@@ -27,11 +27,13 @@ interface Props {
   spec: MethodSpace;
   /** The items to go through. Captured when the review starts. */
   deck: MethodItem[];
+  /** Show the answer first and ask for the prompt. */
+  reverse?: boolean;
   onExit: () => void;
 }
 
 /** Try to recall from the prompt, reveal, rate honestly. Forgotten items come back once more. */
-export function MethodReview({ userId, techniqueId, spec, deck, onExit }: Props) {
+export function MethodReview({ userId, techniqueId, spec, deck, reverse = false, onExit }: Props) {
   const { t, tk } = useI18n();
   const review = useReviewMethodItem(userId, techniqueId);
   const log = useLogReviewSession(userId, techniqueId);
@@ -44,6 +46,8 @@ export function MethodReview({ userId, techniqueId, spec, deck, onExit }: Props)
 
   const current = queue[0];
   const total = deck.length;
+  const shown = current ? (reverse ? current.answer : current.prompt) : "";
+  const hidden = current ? (reverse ? current.prompt : current.answer) : "";
 
   const rate = async (rating: ReviewRating) => {
     if (!current || review.isPending) return;
@@ -93,13 +97,13 @@ export function MethodReview({ userId, techniqueId, spec, deck, onExit }: Props)
         }`}
       />
       <div className="panel space-y-4 p-6 text-center">
-        <p className="text-sm font-semibold text-muted-foreground">{spec.reviewLead}</p>
-        <p className="break-words font-display text-2xl font-extrabold text-foreground">
-          {current.prompt}
+        <p className="text-sm font-semibold text-muted-foreground">
+          {reverse ? t("mw.r.reverseLead") : spec.reviewLead}
         </p>
+        <p className="break-words font-display text-2xl font-extrabold text-foreground">{shown}</p>
         {revealed ? (
           <div className="animate-rise space-y-2">
-            <p className="break-words text-xl font-extrabold text-primary">{current.answer}</p>
+            <p className="break-words text-xl font-extrabold text-primary">{hidden}</p>
             {current.notes ? (
               <p className="break-words text-sm text-muted-foreground">{current.notes}</p>
             ) : null}
