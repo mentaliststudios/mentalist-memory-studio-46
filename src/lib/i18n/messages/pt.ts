@@ -407,6 +407,12 @@ export const pt: Messages = {
   "pal.img.err.type": "Escolha uma imagem JPEG, PNG ou WebP.",
   "pal.img.err.large": "Essa imagem é grande demais. Tente uma menor.",
   "pal.img.err.read": "Não conseguimos ler essa imagem. Tente outra.",
+  "mw.x.title": "Ideias para começar",
+  "mw.x.text":
+    "Veja como este método é usado. Adicione qualquer uma à sua lista com um toque e depois edite ou apague quando quiser.",
+  "mw.x.add": "Adicionar",
+  "mw.x.have": "Adicionado",
+  "mw.x.added": "Adicionado à sua lista",
   "common.cancel": "Cancelar",
   "common.saving": "Salvando…",
   "common.saveChanges": "Salvar alterações",

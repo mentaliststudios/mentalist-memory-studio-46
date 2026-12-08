@@ -402,6 +402,12 @@ export const en = {
   "pal.img.err.type": "Choose a JPEG, PNG or WebP picture.",
   "pal.img.err.large": "That picture is too large. Try a smaller one.",
   "pal.img.err.read": "We couldn't read that picture. Try another one.",
+  "mw.x.title": "Ideas to start with",
+  "mw.x.text":
+    "See how this method is used. Add any of these to your own list with one tap, then edit or delete them whenever you like.",
+  "mw.x.add": "Add",
+  "mw.x.have": "Added",
+  "mw.x.added": "Added to your list",
   "common.cancel": "Cancel",
   "common.saving": "Saving…",
   "common.saveChanges": "Save changes",

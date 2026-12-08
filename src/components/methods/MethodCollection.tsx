@@ -7,6 +7,7 @@ import {
   MethodItemFormDialog,
   type MethodDialogState,
 } from "@/components/methods/MethodItemFormDialog";
+import { ExampleIdeas } from "@/components/methods/ExampleIdeas";
 import { MethodImportDialog } from "@/components/methods/MethodImportDialog";
 import { ConfirmDeleteDialog } from "@/components/palace/ConfirmDeleteDialog";
 import { Badge } from "@/components/ui/badge";
@@ -223,6 +224,7 @@ export function MethodCollection({ userId, techniqueId, spec, items, icon }: Pro
         state={dialog}
         onClose={() => setDialog(null)}
       />
+      <ExampleIdeas userId={userId} techniqueId={techniqueId} ideas={spec.extras} items={items} />
       <MethodImportDialog
         userId={userId}
         techniqueId={techniqueId}

@@ -412,6 +412,12 @@ export const es: Messages = {
   "pal.img.err.type": "Elige una imagen JPEG, PNG o WebP.",
   "pal.img.err.large": "Esa imagen es demasiado grande. Prueba con una más pequeña.",
   "pal.img.err.read": "No pudimos leer esa imagen. Prueba con otra.",
+  "mw.x.title": "Ideas para empezar",
+  "mw.x.text":
+    "Mira cómo se usa este método. Añade cualquiera a tu lista con un toque y luego edítalo o bórralo cuando quieras.",
+  "mw.x.add": "Añadir",
+  "mw.x.have": "Añadido",
+  "mw.x.added": "Añadido a tu lista",
   "common.cancel": "Cancelar",
   "common.saving": "Guardando…",
   "common.saveChanges": "Guardar cambios",
