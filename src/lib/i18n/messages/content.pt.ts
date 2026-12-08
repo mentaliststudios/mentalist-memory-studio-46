@@ -227,6 +227,19 @@ export const contentPT: Record<string, string> = {
   "pool.pairs":
     "Canguru~Relógio de bolso|Colher~Trovão|Farol~Banana|Piano~Geleira|Cachecol~Foguete|Cacto~Violino|Âncora~Panqueca|Telescópio~Sanduíche|Bicicleta~Vulcão|Travesseiro~Dragão|Bússola~Limão|Escada~Polvo",
   "art.words": "lanterna|violino|bordo|cometa|porto",
+  "train.pattern.name": "Caminho de padrões",
+  "train.pattern.description":
+    "Veja os quadrados acenderem um a um e toque no mesmo caminho, na mesma ordem.",
+  "train.pattern.skill0": "Sequência espacial",
+  "train.pattern.skill1": "Foco",
+  "train.names.name": "Nomes e profissões",
+  "train.names.description":
+    "Conheça algumas pessoas, lembre o que cada uma faz e ligue nomes a profissões.",
+  "train.names.skill0": "Nomes",
+  "train.names.skill1": "Ligações",
+  "pool.jobs":
+    "padeiro|piloto|professor|enfermeiro|cozinheiro|fazendeiro|pintor|cantor|médico|encanador|motorista|dançarino|escritor|alfaiate|pescador|jardineiro",
+  "art.names": "Ana|padeira",
   "art.pair": "Canguru|Relógio de bolso",
   "lesson.memory-palace.title": "Palácio da Memória",
   "lesson.memory-palace.cta": "Construir meu palácio",

@@ -1,8 +1,14 @@
-import { Eye, Link2, ListOrdered, WholeWord, type LucideIcon } from "lucide-react";
+import { Eye, Grid3x3, Link2, ListOrdered, Users, WholeWord, type LucideIcon } from "lucide-react";
 
 import type { Accent } from "@/lib/accents";
 
-export type TrainingCategoryId = "visual" | "sequence" | "words" | "association";
+export type TrainingCategoryId =
+  | "visual"
+  | "sequence"
+  | "words"
+  | "association"
+  | "pattern"
+  | "names";
 
 export interface TrainingCategory {
   id: TrainingCategoryId;
@@ -46,6 +52,22 @@ export const trainingCategories: TrainingCategory[] = [
     skills: ["Linking", "Creativity"],
     icon: Link2,
     accent: "blush",
+  },
+  {
+    id: "pattern",
+    name: "Pattern Path",
+    description: "Watch tiles light up one by one, then tap the same path in the same order.",
+    skills: ["Spatial sequence", "Focus"],
+    icon: Grid3x3,
+    accent: "sun",
+  },
+  {
+    id: "names",
+    name: "Names and Jobs",
+    description: "Meet a few people, remember what each one does, then match names to jobs.",
+    skills: ["Names", "Linking"],
+    icon: Users,
+    accent: "brand",
   },
 ];
 

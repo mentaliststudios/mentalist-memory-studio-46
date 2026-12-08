@@ -2,6 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState, type ComponentType } from "react";
 
 import { AssociationGame } from "@/components/training/AssociationGame";
+import { NamesGame } from "@/components/training/NamesGame";
+import { PatternGame } from "@/components/training/PatternGame";
 import { SequenceGame } from "@/components/training/SequenceGame";
 import { VisualGame } from "@/components/training/VisualGame";
 import { WordsGame } from "@/components/training/WordsGame";
@@ -34,6 +36,8 @@ const games: Record<TrainingCategoryId, Game> = {
   sequence: SequenceGame,
   words: WordsGame,
   association: AssociationGame,
+  pattern: PatternGame,
+  names: NamesGame,
 };
 
 interface TrainingDialogProps {

@@ -209,3 +209,114 @@ export function combine(
     details: { ...details, rounds: parts.length },
   };
 }
+
+/* ---------- Pattern path: tiles light up one by one, tap them in the same order ---------- */
+
+export const PATTERN_LEVELS: Record<
+  TrainingLevel,
+  { size: number; lengths: number[]; stepMs: number }
+> = {
+  Beginner: { size: 3, lengths: [3, 4, 5], stepMs: 750 },
+  Intermediate: { size: 3, lengths: [4, 5, 6], stepMs: 650 },
+  Advanced: { size: 3, lengths: [5, 6, 7], stepMs: 550 },
+  Expert: { size: 4, lengths: [6, 7, 8, 9], stepMs: 480 },
+};
+
+/** A path of tiles where the same tile never lights twice in a row, so every flash is seen. */
+export function makePath(size: number, length: number, random: Random = Math.random): number[] {
+  const cells = size * size;
+  const path: number[] = [];
+  for (let i = 0; i < length; i++) {
+    let next = Math.floor(random() * cells);
+    if (next === path[i - 1]) next = (next + 1 + Math.floor(random() * (cells - 1))) % cells;
+    path.push(next);
+  }
+  return path;
+}
+
+/** One point for each tap that is the right tile in the right position. */
+export function scorePath(taps: readonly number[], path: readonly number[]) {
+  const correct = path.filter((cell, i) => taps[i] === cell).length;
+  return { correct, total: path.length, exact: correct === path.length };
+}
+
+/* ---------- Names and jobs: study who does what, then answer by choice ---------- */
+
+export const NAME_POOL = [
+  "Ana",
+  "Marco",
+  "Lena",
+  "Omar",
+  "Yuki",
+  "Sofia",
+  "Liam",
+  "Chloe",
+  "Diego",
+  "Maya",
+  "Noah",
+  "Zara",
+  "Hugo",
+  "Iris",
+  "Leo",
+  "Nina",
+];
+
+export const JOB_POOL = [
+  "baker",
+  "pilot",
+  "teacher",
+  "nurse",
+  "chef",
+  "farmer",
+  "painter",
+  "singer",
+  "doctor",
+  "plumber",
+  "driver",
+  "dancer",
+  "writer",
+  "tailor",
+  "fisher",
+  "gardener",
+];
+
+export const NAME_LEVELS: Record<
+  TrainingLevel,
+  { people: number; studyMs: number; rounds: number }
+> = {
+  Beginner: { people: 3, studyMs: 20000, rounds: 2 },
+  Intermediate: { people: 4, studyMs: 25000, rounds: 2 },
+  Advanced: { people: 6, studyMs: 35000, rounds: 2 },
+  Expert: { people: 8, studyMs: 45000, rounds: 3 },
+};
+
+export interface Person {
+  name: string;
+  job: string;
+}
+
+/** People with different names and different jobs, so each answer is unambiguous. */
+export function pickPeople(
+  count: number,
+  random: Random = Math.random,
+  jobs: readonly string[] = JOB_POOL,
+  names: readonly string[] = NAME_POOL,
+): Person[] {
+  const n = shuffle(names, random).slice(0, count);
+  const j = shuffle(jobs, random).slice(0, count);
+  return n.map((name, i) => ({ name, job: j[i] ?? "" }));
+}
+
+/** The right job plus other jobs from the list, in random order. */
+export function makeOptions(
+  answer: string,
+  jobs: readonly string[],
+  random: Random = Math.random,
+  total = 4,
+): string[] {
+  const others = shuffle(
+    jobs.filter((job) => job !== answer),
+    random,
+  ).slice(0, Math.max(0, total - 1));
+  return shuffle([answer, ...others], random);
+}

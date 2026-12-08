@@ -138,11 +138,47 @@ function AssociationArt() {
   );
 }
 
+function PatternArt() {
+  const lit = [0, 4, 8];
+  return (
+    <div className="flex h-full items-center justify-center p-5">
+      <div className="grid grid-cols-3 gap-1.5">
+        {Array.from({ length: 9 }, (_, i) => (
+          <span
+            key={i}
+            className={cn(
+              "size-9 rounded-lg shadow-soft sm:size-10",
+              lit.includes(i) ? "bg-sun-foreground" : "bg-card",
+            )}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function NamesArt() {
+  const { tt } = useI18n();
+  const [name = "", job = ""] = tt("art.names", "Ana|baker").split("|");
+  return (
+    <div className="flex h-full items-center justify-center gap-3 p-5">
+      <span className="grid size-12 place-items-center rounded-full bg-card font-display text-xl font-extrabold text-primary shadow-soft">
+        {name.charAt(0)}
+      </span>
+      <span className="rounded-xl bg-card px-3 py-2 text-sm font-bold text-foreground shadow-soft">
+        {name} · {job}
+      </span>
+    </div>
+  );
+}
+
 const art: Record<TrainingCategoryId, () => React.JSX.Element> = {
   visual: VisualMemoryArt,
   sequence: SequenceArt,
   words: WordsArt,
   association: AssociationArt,
+  pattern: PatternArt,
+  names: NamesArt,
 };
 
 function TrainingCard({
