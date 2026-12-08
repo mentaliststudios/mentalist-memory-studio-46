@@ -64,6 +64,10 @@ export const pt: Messages = {
   "profile.account": "Conta",
   "profile.memberSince": "Membro desde",
 
+  "appearance.theme": "Tema de cores",
+  "appearance.darkHint": "Preto grafite com vermelho neon",
+  "appearance.lightHint": "Marfim quente, confortável de dia",
+  "appearance.systemHint": "Acompanha seu aparelho automaticamente",
   "region.title": "Idioma e região",
   "region.language": "Idioma",
   "region.languageHint": "O idioma de todo o app. Não depende do seu país.",

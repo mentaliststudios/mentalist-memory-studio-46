@@ -62,6 +62,10 @@ export const en = {
   "profile.account": "Account",
   "profile.memberSince": "Member since",
 
+  "appearance.theme": "Colour theme",
+  "appearance.darkHint": "Graphite black with neon red",
+  "appearance.lightHint": "Warm ivory, easy in daylight",
+  "appearance.systemHint": "Follows your device automatically",
   "region.title": "Language & region",
   "region.language": "Language",
   "region.languageHint": "The language of the whole app. It doesn't depend on your country.",
