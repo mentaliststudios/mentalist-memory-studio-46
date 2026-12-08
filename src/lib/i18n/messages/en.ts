@@ -811,6 +811,33 @@ export const en = {
   "title.progress": "Progress",
   "title.profile": "Your profile",
   "title.dashboard": "Dashboard",
+  "lp.signIn": "Sign in",
+  "lp.eyebrow": "Memory training, made playful",
+  "lp.cta": "Create your free account",
+  "lp.sub":
+    "Build Memory Palaces, learn techniques used by memory athletes and train recall in short daily sessions.",
+  "lp.whyTitle": "Why Mentalist",
+  "lp.p1.title": "Memory Palaces",
+  "lp.p1.text":
+    "Place what you want to remember along a familiar route and walk it again in your mind, room by room.",
+  "lp.p2.title": "Proven techniques",
+  "lp.p2.text":
+    "Association, acronyms, chunking, number systems and more, each with a guided lesson and its own practice area.",
+  "lp.p3.title": "Short daily practice",
+  "lp.p3.text":
+    "Quick sessions and spaced reviews bring items back right before you would forget them, and your streak keeps you coming back.",
+  "lp.methodsTitle": "Eight techniques, one place",
+  "lp.methodsText":
+    "Each method has its own lessons, your own items to review and exercises to practise.",
+  "lp.howTitle": "How it works",
+  "lp.s1.title": "Learn",
+  "lp.s1.text": "Follow a short guided lesson for the technique you pick.",
+  "lp.s2.title": "Make it yours",
+  "lp.s2.text": "Save your own items, palaces and associations so you train what matters to you.",
+  "lp.s3.title": "Practise and review",
+  "lp.s3.text": "Train a little each day and watch your progress and streak grow.",
+  "lp.finalTitle": "Ready to train your memory?",
+  "lp.finalText": "Create an account and start with your first lesson in minutes.",
   "legal.back": "Back to sign in",
   "legal.terms": "Terms of Use",
   "legal.privacy": "Privacy Policy",

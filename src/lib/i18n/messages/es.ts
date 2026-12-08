@@ -830,6 +830,34 @@ export const es: Messages = {
   "title.progress": "Progreso",
   "title.profile": "Tu perfil",
   "title.dashboard": "Panel",
+  "lp.signIn": "Entrar",
+  "lp.eyebrow": "Entrenamiento de memoria, con juego",
+  "lp.cta": "Crea tu cuenta gratis",
+  "lp.sub":
+    "Construye Palacios de la Memoria, aprende técnicas de atletas de memoria y entrena el recuerdo en sesiones diarias cortas.",
+  "lp.whyTitle": "Por qué Mentalist",
+  "lp.p1.title": "Palacios de la Memoria",
+  "lp.p1.text":
+    "Coloca lo que quieres recordar a lo largo de un recorrido conocido y vuelve a caminarlo en tu mente, sala por sala.",
+  "lp.p2.title": "Técnicas probadas",
+  "lp.p2.text":
+    "Asociación, acrónimos, agrupación, sistemas numéricos y más, cada una con su lección guiada y su propia zona de práctica.",
+  "lp.p3.title": "Práctica diaria corta",
+  "lp.p3.text":
+    "Sesiones rápidas y repasos espaciados traen los elementos de vuelta justo antes de olvidarlos, y tu racha te anima a volver.",
+  "lp.methodsTitle": "Ocho técnicas, un solo lugar",
+  "lp.methodsText":
+    "Cada método tiene sus lecciones, tus propios elementos para repasar y ejercicios para practicar.",
+  "lp.howTitle": "Cómo funciona",
+  "lp.s1.title": "Aprende",
+  "lp.s1.text": "Sigue una lección guiada y breve de la técnica que elijas.",
+  "lp.s2.title": "Hazlo tuyo",
+  "lp.s2.text":
+    "Guarda tus propios elementos, palacios y asociaciones para entrenar lo que te importa.",
+  "lp.s3.title": "Practica y repasa",
+  "lp.s3.text": "Entrena un poco cada día y mira crecer tu progreso y tu racha.",
+  "lp.finalTitle": "¿Listo para entrenar tu memoria?",
+  "lp.finalText": "Crea una cuenta y empieza tu primera lección en minutos.",
   "legal.back": "Volver a iniciar sesión",
   "legal.terms": "Términos de uso",
   "legal.privacy": "Política de privacidad",
