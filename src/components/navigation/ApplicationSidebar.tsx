@@ -1,6 +1,7 @@
 import { Lightbulb } from "lucide-react";
 
-import { primaryNavigation } from "@/config/navigation";
+import { Link } from "@tanstack/react-router";
+import { primaryNavigation, secondaryNavigation } from "@/config/navigation";
 import { useI18n } from "@/lib/i18n/preferences";
 import { AccountMenu } from "./AccountMenu";
 import { BrandMark } from "./BrandMark";
@@ -20,6 +21,21 @@ export function ApplicationSidebar() {
           {primaryNavigation.map((item) => (
             <li key={item.to}>
               <NavigationItem item={item} variant="sidebar" />
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-4 space-y-1.5 border-t border-sidebar-border pt-4">
+          {secondaryNavigation.map(({ to, titleKey, icon: Icon }) => (
+            <li key={to}>
+              <Link
+                to={to}
+                aria-label={t(titleKey)}
+                className="flex items-center justify-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-offset-2 lg:justify-start"
+                activeProps={{ className: "bg-surface-2 text-foreground" }}
+              >
+                <Icon className="size-5 shrink-0" aria-hidden="true" />
+                <span className="hidden lg:inline">{t(titleKey)}</span>
+              </Link>
             </li>
           ))}
         </ul>
