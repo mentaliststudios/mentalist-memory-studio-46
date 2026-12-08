@@ -127,6 +127,27 @@ export function useSaveMethodItem(userId: string, techniqueId: string) {
   });
 }
 
+/** Saves many items at once (import). The caller checks the per-method limit first. */
+export function useImportMethodItems(userId: string, techniqueId: string) {
+  const refresh = useRefresh(userId, techniqueId);
+  return useMutation({
+    mutationFn: async (values: MethodItemValues[]) => {
+      const rows = values.map((v) => ({
+        prompt: v.prompt,
+        answer: v.answer,
+        notes: v.notes || null,
+        user_id: userId,
+        technique_id: techniqueId,
+      }));
+      for (let from = 0; from < rows.length; from += 100) {
+        const { error } = await supabase.from("method_items").insert(rows.slice(from, from + 100));
+        if (error) throw error;
+      }
+    },
+    onSuccess: refresh,
+  });
+}
+
 export function useDeleteMethodItem(userId: string, techniqueId: string) {
   const refresh = useRefresh(userId, techniqueId);
   return useMutation({

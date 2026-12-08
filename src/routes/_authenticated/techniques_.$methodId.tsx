@@ -10,6 +10,7 @@ import { LessonDialog } from "@/components/lessons/LessonDialog";
 import { PracticeDialog } from "@/components/lessons/PracticeDialog";
 import { MethodCollection } from "@/components/methods/MethodCollection";
 import { MethodReview } from "@/components/methods/MethodReview";
+import { ReviewSetup, type ReviewPlan } from "@/components/methods/ReviewSetup";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { lessons } from "@/config/lessons";
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/_authenticated/techniques_/$methodId")({
 
 function MethodPage() {
   const { methodId } = Route.useParams();
-  const { t: tr, tp, tt } = useI18n();
+  const { t: tr, tt } = useI18n();
   const user = useSessionUser();
   const { data: items } = useSuspenseQuery(methodItemsQuery(user.id, methodId));
   const technique = techniques.find((t) => t.id === methodId);
@@ -47,16 +48,11 @@ function MethodPage() {
   const [lessonOpen, setLessonOpen] = useState(false);
   const [practiceOpen, setPracticeOpen] = useState(false);
   // The deck is captured when a review starts, so saving results doesn't reshuffle it mid-way.
-  const [deck, setDeck] = useState<MethodItem[] | null>(null);
+  const [plan, setPlan] = useState<ReviewPlan | null>(null);
 
   if (!technique || !spec) return null;
   const text = techniqueText(tt, technique);
   const due = items.filter((i) => isDue(i));
-
-  const startReview = (all: boolean) => {
-    setDeck(all ? items : due);
-    setTab("review");
-  };
 
   return (
     <div className="space-y-6 md:space-y-8">
@@ -79,7 +75,7 @@ function MethodPage() {
         value={tab}
         onValueChange={(next) => {
           setTab(next);
-          if (next !== "review") setDeck(null);
+          if (next !== "review") setPlan(null);
         }}
       >
         <TabsList className="h-auto w-full flex-wrap justify-start gap-1">
@@ -103,15 +99,16 @@ function MethodPage() {
         </TabsContent>
 
         <TabsContent value="review" className="mt-5">
-          {deck ? (
+          {plan ? (
             <MethodReview
-              key={deck.map((d) => d.id).join()}
+              key={plan.deck.map((d) => d.id).join()}
               userId={user.id}
               techniqueId={methodId}
               spec={spec}
-              deck={deck}
+              deck={plan.deck}
+              reverse={plan.reverse}
               onExit={() => {
-                setDeck(null);
+                setPlan(null);
                 setTab("collection");
               }}
             />
@@ -126,23 +123,16 @@ function MethodPage() {
                 </Button>
               }
             />
-          ) : due.length > 0 ? (
-            <EmptyState
-              icon={technique.icon}
-              title={tp("mw.dueTitle", due.length, { noun: spec.noun, plural: spec.plural })}
-              description={tr("mw.dueText")}
-              action={<Button onClick={() => startReview(false)}>{tr("mw.startReview")}</Button>}
-            />
           ) : (
-            <EmptyState
+            <ReviewSetup
+              spec={spec}
+              due={due}
+              all={items}
               icon={technique.icon}
-              title={tr("mw.caughtUp")}
-              description={tr("mw.caughtUpText")}
-              action={
-                <Button variant="soft" onClick={() => startReview(true)}>
-                  {tr("mw.reviewAnyway")}
-                </Button>
-              }
+              onStart={(next) => {
+                setPlan(next);
+                setTab("review");
+              }}
             />
           )}
         </TabsContent>
