@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { MemoryImage } from "@/components/palace/MemoryImage";
 import { StudyProgress } from "@/components/palace/StudyProgress";
 import { Button } from "@/components/ui/button";
 import {
@@ -143,6 +144,13 @@ function RecallSession({
             <p className="text-lg font-bold text-foreground [overflow-wrap:anywhere]">
               {card.answer}
             </p>
+            {card.memory.imagePath ? (
+              <MemoryImage
+                path={card.memory.imagePath}
+                alt={card.memory.visualAssociation ?? card.memory.title}
+                className="max-h-48 w-full"
+              />
+            ) : null}
             {card.memory.visualAssociation ? (
               <p className="text-[15px] text-muted-foreground [overflow-wrap:anywhere]">
                 {t("pal.w.picture")} {card.memory.visualAssociation}

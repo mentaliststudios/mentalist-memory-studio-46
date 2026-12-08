@@ -13,6 +13,7 @@ import {
 import { ConfirmDeleteDialog } from "@/components/palace/ConfirmDeleteDialog";
 import { roomTypeLabel } from "@/config/rooms";
 import { friendlyDataError } from "@/lib/data/errors";
+import { MemoryImage } from "@/components/palace/MemoryImage";
 import { useDeleteMemory, type StopMemory } from "@/lib/data/memories";
 import {
   useDeleteLocation,
@@ -76,7 +77,10 @@ export function RoomCard({
   async function handleDeleteMemory() {
     if (!memoryToDelete) return;
     try {
-      await removeMemory.mutateAsync(memoryToDelete.id);
+      await removeMemory.mutateAsync({
+        id: memoryToDelete.id,
+        imagePath: memoryToDelete.imagePath,
+      });
       toast.success(t("pal.r.memDeleted"), { description: memoryToDelete.title });
       setMemoryToDelete(null);
     } catch (error) {
@@ -168,6 +172,13 @@ export function RoomCard({
                       key={memory.id}
                       className="flex items-start gap-2 rounded-lg bg-card px-3 py-2 shadow-xs"
                     >
+                      {memory.imagePath ? (
+                        <MemoryImage
+                          path={memory.imagePath}
+                          alt={memory.visualAssociation ?? memory.title}
+                          className="size-12 shrink-0"
+                        />
+                      ) : null}
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-bold text-foreground [overflow-wrap:anywhere]">
                           {memory.title}

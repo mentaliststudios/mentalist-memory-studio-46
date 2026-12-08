@@ -52,6 +52,7 @@ describe("selectDueCards", () => {
     recallAnswer: null,
     mnemonic: null,
     visualAssociation: null,
+    imagePath: null,
     createdAt,
   });
   const c = (id: string, dueAt: string | null, createdAt?: string): DueCandidate => ({
@@ -62,7 +63,10 @@ describe("selectDueCards", () => {
   });
 
   it("skips memories that are not due yet", () => {
-    const r = selectDueCards([c("future", "2026-12-03T00:00:00Z"), c("past", "2026-12-01T00:00:00Z")], now);
+    const r = selectDueCards(
+      [c("future", "2026-12-03T00:00:00Z"), c("past", "2026-12-01T00:00:00Z")],
+      now,
+    );
     expect(r.cards.map((x) => x.memory.id)).toEqual(["past"]);
     expect(r.totalDue).toBe(1);
   });

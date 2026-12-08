@@ -19,6 +19,7 @@ export type Database = {
           archived_at: string | null
           created_at: string
           id: string
+          image_path: string | null
           location_id: string | null
           mnemonic: string | null
           recall_answer: string | null
@@ -34,6 +35,7 @@ export type Database = {
           archived_at?: string | null
           created_at?: string
           id?: string
+          image_path?: string | null
           location_id?: string | null
           mnemonic?: string | null
           recall_answer?: string | null
@@ -49,6 +51,7 @@ export type Database = {
           archived_at?: string | null
           created_at?: string
           id?: string
+          image_path?: string | null
           location_id?: string | null
           mnemonic?: string | null
           recall_answer?: string | null

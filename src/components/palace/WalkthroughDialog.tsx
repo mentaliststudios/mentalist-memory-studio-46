@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useState, type KeyboardEvent } from "react";
 
+import { MemoryImage } from "@/components/palace/MemoryImage";
 import { StudyProgress } from "@/components/palace/StudyProgress";
 import { Button } from "@/components/ui/button";
 import {
@@ -62,6 +63,13 @@ function Walkthrough({ steps, onClose }: { steps: StudyStep[]; onClose: () => vo
               <p className="text-lg font-bold text-foreground [overflow-wrap:anywhere]">
                 {memory.title}
               </p>
+              {memory.imagePath ? (
+                <MemoryImage
+                  path={memory.imagePath}
+                  alt={memory.visualAssociation ?? memory.title}
+                  className="max-h-56 w-full"
+                />
+              ) : null}
               {memory.visualAssociation ? (
                 <p className="text-[15px] leading-relaxed text-foreground [overflow-wrap:anywhere]">
                   <span className="font-bold text-primary">{t("pal.w.picture")} </span>

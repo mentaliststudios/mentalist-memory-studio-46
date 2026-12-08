@@ -34,9 +34,15 @@ describe("memory form rules", () => {
 
   it("enforces the same limits as the database", () => {
     const over = (n: number) => "x".repeat(n + 1);
-    expect(paths(memorySchema.safeParse({ ...valid, title: over(MEMORY_TITLE_MAX_LENGTH) }))).toEqual(["title"]);
-    expect(paths(memorySchema.safeParse({ ...valid, sourceText: over(MEMORY_SOURCE_MAX_LENGTH) }))).toEqual(["sourceText"]);
-    expect(paths(memorySchema.safeParse({ ...valid, mnemonic: over(MEMORY_TRICK_MAX_LENGTH) }))).toEqual(["mnemonic"]);
+    expect(
+      paths(memorySchema.safeParse({ ...valid, title: over(MEMORY_TITLE_MAX_LENGTH) })),
+    ).toEqual(["title"]);
+    expect(
+      paths(memorySchema.safeParse({ ...valid, sourceText: over(MEMORY_SOURCE_MAX_LENGTH) })),
+    ).toEqual(["sourceText"]);
+    expect(
+      paths(memorySchema.safeParse({ ...valid, mnemonic: over(MEMORY_TRICK_MAX_LENGTH) })),
+    ).toEqual(["mnemonic"]);
     expect(
       paths(
         memorySchema.safeParse({
@@ -61,9 +67,16 @@ describe("memory form rules", () => {
   });
 
   it("needs the answer when there is a question, and the question when there is an answer", () => {
-    expect(paths(memorySchema.safeParse({ ...valid, recallPrompt: "Capital?" }))).toEqual(["recallAnswer"]);
-    expect(paths(memorySchema.safeParse({ ...valid, recallAnswer: "Canberra" }))).toEqual(["recallPrompt"]);
-    expect(memorySchema.safeParse({ ...valid, recallPrompt: "Capital?", recallAnswer: "Canberra" }).success).toBe(true);
+    expect(paths(memorySchema.safeParse({ ...valid, recallPrompt: "Capital?" }))).toEqual([
+      "recallAnswer",
+    ]);
+    expect(paths(memorySchema.safeParse({ ...valid, recallAnswer: "Canberra" }))).toEqual([
+      "recallPrompt",
+    ]);
+    expect(
+      memorySchema.safeParse({ ...valid, recallPrompt: "Capital?", recallAnswer: "Canberra" })
+        .success,
+    ).toBe(true);
   });
 
   it("strips control characters but keeps line breaks", () => {
@@ -82,6 +95,7 @@ describe("toStopMemories", () => {
     recall_answer: null,
     mnemonic: null,
     visual_association: null,
+    image_path: null,
     status: "active",
     archived_at: null,
     created_at: "2026-01-01T00:00:00Z",

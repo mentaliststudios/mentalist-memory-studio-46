@@ -1,5 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useId, useState, type ComponentProps } from "react";
+import { ImagePlus, Trash2 } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ComponentProps } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -14,6 +15,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { MemoryImage } from "@/components/palace/MemoryImage";
+import { ImageError, MEMORY_IMAGE_TYPES, checkImageFile } from "@/lib/data/memoryImages";
 import { useI18n } from "@/lib/i18n/preferences";
 import { friendlyDataError } from "@/lib/data/errors";
 import { useCreateMemory, useUpdateMemory, type StopMemory } from "@/lib/data/memories";
@@ -95,6 +98,10 @@ export function MemoryFormDialog({ userId, palaceId, state, onClose }: MemoryFor
   const create = useCreateMemory(userId, palaceId);
   const update = useUpdateMemory(userId, palaceId);
   const [formError, setFormError] = useState<string | null>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [removeImage, setRemoveImage] = useState(false);
+  const [preview, setPreview] = useState<string | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
   const isEdit = state?.mode === "edit";
   const pending = create.isPending || update.isPending;
 
@@ -109,9 +116,35 @@ export function MemoryFormDialog({ userId, palaceId, state, onClose }: MemoryFor
     defaultValues: EMPTY,
   });
 
+  // A temporary local preview of the chosen file; always released afterwards.
+  useEffect(() => {
+    if (!file) {
+      setPreview(null);
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+
+  const chooseFile = (chosen: File | undefined) => {
+    if (!chosen) return;
+    try {
+      checkImageFile(chosen);
+      setFormError(null);
+      setFile(chosen);
+      setRemoveImage(false);
+    } catch (error) {
+      setFormError(error instanceof ImageError ? t(`pal.img.err.${error.code}`) : null);
+    }
+    if (fileInput.current) fileInput.current.value = "";
+  };
+
   useEffect(() => {
     if (!state) return;
     setFormError(null);
+    setFile(null);
+    setRemoveImage(false);
     if (state.mode === "edit") {
       const m = state.memory;
       reset({
@@ -132,17 +165,30 @@ export function MemoryFormDialog({ userId, palaceId, state, onClose }: MemoryFor
     setFormError(null);
     try {
       if (state.mode === "edit") {
-        await update.mutateAsync({ id: state.memory.id, ...values });
+        await update.mutateAsync({
+          id: state.memory.id,
+          ...values,
+          image: file,
+          oldImagePath: state.memory.imagePath,
+          removeImage,
+        });
         toast.success(t("pal.mf.updated"));
       } else {
-        await create.mutateAsync({ ...values, locationId: state.location.id });
+        await create.mutateAsync({ ...values, locationId: state.location.id, image: file });
         toast.success(t("pal.mf.placed"), { description: values.title });
       }
       onClose();
     } catch (error) {
-      setFormError(tk(friendlyDataError(error)) ?? null);
+      setFormError(
+        error instanceof ImageError
+          ? t(`pal.img.err.${error.code}`)
+          : (tk(friendlyDataError(error)) ?? null),
+      );
     }
   });
+
+  const existingPath = state?.mode === "edit" && !removeImage ? state.memory.imagePath : null;
+  const showsImage = Boolean(preview || existingPath);
 
   return (
     <Dialog open={state !== null} onOpenChange={(open) => !open && !pending && onClose()}>
@@ -176,6 +222,59 @@ export function MemoryFormDialog({ userId, palaceId, state, onClose }: MemoryFor
             error={errors.visualAssociation?.message}
             {...register("visualAssociation")}
           />
+          <div className="space-y-2">
+            <p className="text-sm font-bold text-foreground">{t("pal.img.label")}</p>
+            {preview ? (
+              <img
+                src={preview}
+                alt={t("pal.img.previewAlt")}
+                className="max-h-56 w-full rounded-xl object-cover"
+              />
+            ) : existingPath ? (
+              <MemoryImage
+                path={existingPath}
+                alt={t("pal.img.previewAlt")}
+                className="max-h-56 w-full"
+              />
+            ) : null}
+            <div className="flex flex-wrap gap-2">
+              <input
+                ref={fileInput}
+                type="file"
+                accept={MEMORY_IMAGE_TYPES.join(",")}
+                className="sr-only"
+                id="memory-image-input"
+                tabIndex={-1}
+                onChange={(event) => chooseFile(event.target.files?.[0])}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={pending}
+                onClick={() => fileInput.current?.click()}
+              >
+                <ImagePlus aria-hidden="true" />
+                {showsImage ? t("pal.img.change") : t("pal.img.add")}
+              </Button>
+              {showsImage ? (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  disabled={pending}
+                  onClick={() => {
+                    setFile(null);
+                    setRemoveImage(true);
+                  }}
+                >
+                  <Trash2 aria-hidden="true" />
+                  {t("pal.img.remove")}
+                </Button>
+              ) : null}
+            </div>
+            <p className="text-[13px] text-muted-foreground">{t("pal.img.hint")}</p>
+          </div>
           <TextAreaField
             label={t("pal.mf.trick")}
             placeholder={t("pal.mf.trickPh")}
