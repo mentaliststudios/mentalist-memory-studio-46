@@ -10,6 +10,8 @@ export interface CompletedSession {
   id: string;
   activity_key: string;
   session_type: string;
+  /** Training difficulty (Beginner, Intermediate, Advanced); null for other session types. */
+  difficulty?: string | null;
   completed_at: string;
   duration_seconds: number;
   total_items: number | null;
@@ -57,7 +59,7 @@ export const activityQuery = (userId: string) =>
         supabase
           .from("practice_sessions")
           .select(
-            "id, activity_key, session_type, completed_at, duration_seconds, total_items, correct_items",
+            "id, activity_key, session_type, difficulty, completed_at, duration_seconds, total_items, correct_items",
           )
           .eq("user_id", userId)
           .eq("status", "completed")
