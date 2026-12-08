@@ -6,7 +6,7 @@ import type { TrainingCategory } from "@/config/training";
 import { PAIR_POOL, type WordPair } from "@/lib/lessons/association";
 import { DIGIT_SOUNDS, WORDS } from "@/lib/lessons/majorSystem";
 import { RECALL_FACTS, type RecallFact } from "@/lib/lessons/recall";
-import { ASSOCIATION_POOL, WORD_POOL, type Pair } from "@/lib/training/exercises";
+import { ASSOCIATION_POOL, JOB_POOL, WORD_POOL, type Pair } from "@/lib/training/exercises";
 
 type Lookup = (key: string, fallback: string) => string;
 
@@ -67,6 +67,11 @@ export function trainingText(tt: Lookup, c: TrainingCategory) {
 /** The word list for the active language (English when no translation exists). */
 export function wordPool(tt: Lookup): string[] {
   return tt("pool.words", WORD_POOL.join("|")).split("|");
+}
+
+/** Job names for the active language. */
+export function jobPool(tt: Lookup): string[] {
+  return tt("pool.jobs", JOB_POOL.join("|")).split("|");
 }
 
 /** Cue/partner pairs for the active language. */
