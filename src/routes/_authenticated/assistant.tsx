@@ -11,6 +11,7 @@ import {
   ASSISTANT_TOPICS,
   STEPS_PER_TOPIC,
   TOPIC_METHOD,
+  TOPIC_ROUTE,
   initialsOf,
   matchTopic,
   parseItems,
@@ -55,6 +56,7 @@ function AssistantPage() {
   const { t, tt } = useI18n();
   const [message, setMessage] = useState("");
   const [chat, setChat] = useState<ChatMessage[]>([]);
+  const [showAll, setShowAll] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const nextId = useRef(1);
@@ -135,6 +137,7 @@ function AssistantPage() {
 
             <ul className="grid gap-2.5 px-5 pb-6 sm:grid-cols-2 md:px-8">
               {suggestedPrompts.map((p, i) => {
+                if (!showAll && i >= 6) return null;
                 const text = tt(`asst.prompt.${i}`, p.text);
                 return (
                   <li key={p.text}>
@@ -157,6 +160,11 @@ function AssistantPage() {
                 );
               })}
             </ul>
+            <div className="px-5 pb-6 text-center md:px-8">
+              <Button variant="ghost" size="sm" onClick={() => setShowAll((v) => !v)}>
+                {showAll ? t("asst.less") : t("asst.more")}
+              </Button>
+            </div>
           </>
         ) : (
           <div className="space-y-4 px-5 py-6 md:px-8">
@@ -261,6 +269,7 @@ function GuidedAnswer({
 }) {
   const { t } = useI18n();
   const method = TOPIC_METHOD[topic];
+  const route = TOPIC_ROUTE[topic] ?? "/memory-palace";
   return (
     <div className="space-y-3">
       <h3 className="font-extrabold text-foreground">{t(`asst.a.${topic}.title` as MessageKey)}</h3>
@@ -280,7 +289,7 @@ function GuidedAnswer({
             {t(`asst.a.${topic}.cta` as MessageKey)}
           </Link>
         ) : (
-          <Link to="/memory-palace">{t(`asst.a.${topic}.cta` as MessageKey)}</Link>
+          <Link to={route}>{t(`asst.a.${topic}.cta` as MessageKey)}</Link>
         )}
       </Button>
     </div>

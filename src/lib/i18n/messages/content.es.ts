@@ -436,4 +436,12 @@ export const contentES: Record<string, string> = {
   "asst.prompt.1": "Crea una regla mnemotécnica para esta información.",
   "asst.prompt.2": "Convierte este texto en asociaciones memorables.",
   "asst.prompt.3": "Ayúdame a construir un Palacio de la memoria.",
+  "asst.prompt.4": "Ayúdame a memorizar un número largo.",
+  "asst.prompt.5": "Ayúdame a recordar nombres de personas.",
+  "asst.prompt.6": "Ayúdame a aprender vocabulario nuevo.",
+  "asst.prompt.7": "Ayúdame a memorizar un discurso.",
+  "asst.prompt.8": "Ayúdame a estudiar para un examen.",
+  "asst.prompt.9": "Ayúdame a recordar mi lista de la compra.",
+  "asst.prompt.10": "¿Con qué frecuencia debo repasar?",
+  "asst.prompt.11": "¿Cómo me mantengo motivado?",
 };
