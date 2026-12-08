@@ -1,5 +1,11 @@
 import type { LetterCheck } from "@/lib/methods/checks";
 
+export interface Example {
+  prompt: string;
+  answer: string;
+  notes?: string;
+}
+
 /** What each method's personal area asks for. Palace has its own area, so it is not listed. */
 export interface MethodSpace {
   /** "mnemonic": used as "New mnemonic", "Your mnemonics". */
@@ -15,7 +21,9 @@ export interface MethodSpace {
   /** Sentence shown above the prompt while reviewing. */
   reviewLead: string;
   emptyText: string;
-  example: { prompt: string; answer: string; notes?: string };
+  example: Example;
+  /** More ready-made ideas the person can add with one tap. */
+  extras: Example[];
   check?: LetterCheck;
 }
 
@@ -38,6 +46,14 @@ export const methodSpaces: Record<string, MethodSpace> = {
       answer: "My Very Educated Mother",
     },
     check: "initials",
+    extras: [
+      { prompt: "Jupiter, Saturn, Uranus, Neptune", answer: "Just Smart Unicorns Nap" },
+      { prompt: "North, East, South, West", answer: "Never Eat Soggy Waffles" },
+      {
+        prompt: "Parentheses, Exponents, Multiplication, Division",
+        answer: "Please Excuse My Dear",
+      },
+    ],
   },
   acronyms: {
     noun: "acronym",
@@ -53,6 +69,10 @@ export const methodSpaces: Record<string, MethodSpace> = {
     emptyText: "Save your acronyms and bring them back right before you would forget them.",
     example: { prompt: "Honesty, Optimism, Empathy, Respect", answer: "HERO" },
     check: "acronym",
+    extras: [
+      { prompt: "Read, Evaluate, Apply, Learn", answer: "REAL" },
+      { prompt: "Focus, Observe, Connect, Understand, Stay calm", answer: "FOCUS" },
+    ],
   },
   "first-letter": {
     noun: "sentence",
@@ -68,6 +88,10 @@ export const methodSpaces: Record<string, MethodSpace> = {
     emptyText: "Save the sentences you build from first letters and review them over time.",
     example: { prompt: "Red, Orange, Yellow, Green", answer: "Rabbits Often Yawn Greatly" },
     check: "initials",
+    extras: [
+      { prompt: "Eggs, Milk, Bread, Rice", answer: "Every Morning Brings Rest" },
+      { prompt: "Passport, Wallet, Keys, Phone", answer: "Penguins Wear Kilts Proudly" },
+    ],
   },
   chunking: {
     noun: "chunked number",
@@ -81,6 +105,18 @@ export const methodSpaces: Record<string, MethodSpace> = {
     reviewLead: "Recall the number for",
     emptyText: "Save numbers you want to keep, split into groups that mean something to you.",
     example: { prompt: "My locker code", answer: "24 36 12" },
+    extras: [
+      {
+        prompt: "First digits of pi",
+        answer: "3 14 159 265",
+        notes: "3, then 14 (March 14), then 159 and 265",
+      },
+      {
+        prompt: "Study room code",
+        answer: "48 21 63",
+        notes: "48 = bus line, 21 = floor, 63 = grandpa's age",
+      },
+    ],
   },
   "number-systems": {
     noun: "number image",
@@ -94,6 +130,11 @@ export const methodSpaces: Record<string, MethodSpace> = {
     reviewLead: "What image stands for the number",
     emptyText: "Build your own peg list: one image for each number, reviewed until it is instant.",
     example: { prompt: "32", answer: "moon" },
+    extras: [
+      { prompt: "41", answer: "rat", notes: "r + t" },
+      { prompt: "05", answer: "soul", notes: "s + l" },
+      { prompt: "10", answer: "toes", notes: "t + s" },
+    ],
   },
   "visual-association": {
     noun: "association",
@@ -111,6 +152,18 @@ export const methodSpaces: Record<string, MethodSpace> = {
       answer: "Canberra",
       notes: "A kangaroo dancing the can-can on a giant can while a bear claps",
     },
+    extras: [
+      {
+        prompt: "Capital of Canada",
+        answer: "Ottawa",
+        notes: "An otter drinking water from a giant maple-leaf cup",
+      },
+      {
+        prompt: "Capital of Turkey",
+        answer: "Ankara",
+        notes: "A turkey driving a car with an anchor in the trunk",
+      },
+    ],
   },
   "active-recall": {
     noun: "card",
@@ -124,6 +177,15 @@ export const methodSpaces: Record<string, MethodSpace> = {
     reviewLead: "Answer from memory",
     emptyText: "Turn what you are learning into questions, then answer them before you look.",
     example: { prompt: "What is the capital of Australia?", answer: "Canberra" },
+    extras: [
+      { prompt: "In what year did the Berlin Wall fall?", answer: "1989" },
+      { prompt: "Which is the largest planet in the solar system?", answer: "Jupiter" },
+      {
+        prompt: "What is the chemical symbol for gold?",
+        answer: "Au",
+        notes: "From the Latin “aurum”",
+      },
+    ],
   },
 };
 

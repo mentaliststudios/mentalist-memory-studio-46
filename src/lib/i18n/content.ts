@@ -47,6 +47,11 @@ export function spaceText(tt: Lookup, id: string, s: MethodSpace): MethodSpace {
       answer: f("exampleAnswer", s.example.answer),
       ...(notes ? { notes: f("exampleNotes", notes) } : {}),
     },
+    extras: s.extras.map((x, n) => ({
+      prompt: f(`ex${n}p`, x.prompt),
+      answer: f(`ex${n}a`, x.answer),
+      ...(x.notes ? { notes: f(`ex${n}n`, x.notes) } : {}),
+    })),
   };
 }
 
