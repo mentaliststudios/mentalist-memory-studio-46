@@ -7,6 +7,8 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import { AuthField } from "@/components/auth/AuthField";
+import { AppearanceSettings } from "@/components/profile/AppearanceSettings";
+import { ChoiceTiles } from "@/components/profile/ChoiceTiles";
 import { AccountActions } from "@/components/profile/AccountActions";
 import { FormAlert } from "@/components/auth/FormAlert";
 import { PageHeader } from "@/components/common/PageHeader";
@@ -21,7 +23,7 @@ import {
   type MyProfile,
 } from "@/lib/data/profile";
 import { formatShortDate } from "@/lib/data/stats";
-import { LOCALES, LOCALE_NAMES, parseLocale } from "@/lib/i18n/locales";
+import { LOCALES, LOCALE_NAMES } from "@/lib/i18n/locales";
 import { setPreferences, useI18n } from "@/lib/i18n/preferences";
 import {
   COUNTRIES,
@@ -238,6 +240,8 @@ function ProfileForm({ profile, email }: { profile: MyProfile; email: string }) 
         </dl>
       </section>
 
+      <AppearanceSettings />
+
       <RegionSettings profile={profile} />
 
       <AccountActions userId={profile.id} email={email} />
@@ -249,7 +253,7 @@ function ProfileForm({ profile, email }: { profile: MyProfile; email: string }) 
 function RegionSettings({ profile }: { profile: MyProfile }) {
   const { t, locale, country, currency } = useI18n();
   const save = useSaveRegionPreferences(profile.id);
-  const ids = { language: useId(), country: useId(), currency: useId() };
+  const ids = { country: useId(), currency: useId() };
   const suggested = currencyForCountry(country);
   const countries = useMemo(() => {
     const codes = new Set<string>(COUNTRIES);
@@ -273,29 +277,14 @@ function RegionSettings({ profile }: { profile: MyProfile }) {
       <h2 id="region-settings" className="text-lg font-extrabold text-foreground">
         {t("region.title")}
       </h2>
-      <div className="grid gap-5 md:grid-cols-3">
-        <div className="min-w-0 space-y-2">
-          <label htmlFor={ids.language} className="text-sm font-bold text-foreground">
-            {t("region.language")}
-          </label>
-          <select
-            id={ids.language}
-            className={selectClass}
-            value={locale}
-            onChange={(e) => {
-              const next = parseLocale(e.target.value);
-              if (next) apply({ locale: next });
-            }}
-          >
-            {LOCALES.map((code) => (
-              <option key={code} value={code}>
-                {LOCALE_NAMES[code]}
-              </option>
-            ))}
-          </select>
-          <p className="text-[13px] text-muted-foreground">{t("region.languageHint")}</p>
-        </div>
-
+      <ChoiceTiles
+        legend={t("region.language")}
+        value={locale}
+        onChange={(next) => apply({ locale: next })}
+        choices={LOCALES.map((code) => ({ value: code, label: LOCALE_NAMES[code] }))}
+      />
+      <p className="-mt-3 text-[13px] text-muted-foreground">{t("region.languageHint")}</p>
+      <div className="grid gap-5 md:grid-cols-2">
         <div className="min-w-0 space-y-2">
           <label htmlFor={ids.country} className="text-sm font-bold text-foreground">
             {t("region.country")}
