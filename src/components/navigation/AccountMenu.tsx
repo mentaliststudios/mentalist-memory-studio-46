@@ -14,6 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { secondaryNavigation } from "@/config/navigation";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { myProfileQuery } from "@/lib/data/profile";
 import { LOCALES, LOCALE_NAMES, parseLocale } from "@/lib/i18n/locales";
@@ -102,6 +103,14 @@ export function AccountMenu({ variant }: AccountMenuProps) {
             {t("menu.profile")}
           </Link>
         </DropdownMenuItem>
+        {secondaryNavigation.map(({ to, titleKey, icon: Icon }) => (
+          <DropdownMenuItem key={to} asChild className="cursor-pointer gap-2 font-semibold">
+            <Link to={to}>
+              <Icon className="size-4" aria-hidden="true" />
+              {t(titleKey)}
+            </Link>
+          </DropdownMenuItem>
+        ))}
         <DropdownMenuSeparator />
         <DropdownMenuLabel className="text-xs font-semibold text-muted-foreground">
           {t("menu.appearance")}
