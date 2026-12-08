@@ -32,6 +32,12 @@ export const getRouter = () => {
     scrollRestoration: true,
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,
+    // Warm the next page's data when a link is hovered or touched, so the click feels instant.
+    defaultPreload: "intent",
+    // The library waits 1s before showing a loading state, which feels like a frozen page.
+    // Show the skeleton quickly, and keep it long enough not to flash on fast loads.
+    defaultPendingMs: 120,
+    defaultPendingMinMs: 350,
   });
 
   recheckSession = () => void router.invalidate();
