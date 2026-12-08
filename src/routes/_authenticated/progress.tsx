@@ -4,16 +4,12 @@ import { useMemo } from "react";
 import {
   Award,
   CalendarDays,
-  Castle,
   CircleCheck,
   Clock,
   Flame,
   History,
-  Lock,
-  Medal,
   Play,
   RotateCcw,
-  Star,
   TrendingUp,
 } from "lucide-react";
 
@@ -26,11 +22,14 @@ import { StatPlaceholder } from "@/components/common/StatPlaceholder";
 import { Button } from "@/components/ui/button";
 import { techniques } from "@/config/techniques";
 import { trainingCategories } from "@/config/training";
-import { accentStyles, type Accent } from "@/lib/accents";
+import { accentStyles } from "@/lib/accents";
 import { useSessionUser } from "@/lib/auth/use-session-user";
 import { activityQuery } from "@/lib/data/activity";
 import { myProfileQuery } from "@/lib/data/profile";
 import { calendarKeys, formatDuration, formatShortDate, intensity } from "@/lib/data/stats";
+import { AchievementGrid } from "@/components/achievements/AchievementGrid";
+import { LevelCard } from "@/components/achievements/LevelCard";
+import { evaluateAchievements, levelFor, metricValues } from "@/lib/achievements";
 import { summarizePractice } from "@/lib/data/summary";
 import type { MessageKey } from "@/lib/i18n";
 import { techniqueText, trainingText } from "@/lib/i18n/content";
@@ -64,18 +63,7 @@ export const Route = createFileRoute("/_authenticated/progress")({
 });
 
 const WEEKS = 12;
-/** Different techniques to practice or review for the "Technique explorer" milestone. */
-const EXPLORER_TECHNIQUES = 3;
 const legendShades = ["bg-surface-2", "bg-rose", "bg-primary-glow", "bg-primary"];
-
-type MilestoneId = "first-session" | "first-palace" | "streak-3" | "technique-explorer";
-
-const milestones: { id: MilestoneId; title: MessageKey; icon: typeof Star; accent: Accent }[] = [
-  { id: "first-session", title: "pg.m.first-session", icon: Star, accent: "brand" },
-  { id: "first-palace", title: "pg.m.first-palace", icon: Castle, accent: "mint" },
-  { id: "streak-3", title: "pg.m.streak-3", icon: Flame, accent: "sun" },
-  { id: "technique-explorer", title: "pg.m.technique-explorer", icon: Medal, accent: "blush" },
-];
 
 const ratingLabels: Record<string, MessageKey> = {
   again: "mw.r.again",
@@ -94,13 +82,10 @@ function ProgressPage() {
   const calendar = calendarKeys(summary.today, WEEKS);
   const hasSessions = summary.sessionCount > 0;
   const activeDays = calendar.filter((k) => summary.practiceDays.has(k)).length;
-  const unlocked: Record<MilestoneId, boolean> = {
-    "first-session": hasSessions,
-    "first-palace": activity.palaceCount > 0,
-    "streak-3": summary.longestStreak >= 3,
-    "technique-explorer": summary.techniquesPracticed >= EXPLORER_TECHNIQUES,
-  };
-  const earnedCount = Object.values(unlocked).filter(Boolean).length;
+  const values = metricValues(summary, activity);
+  const achievements = evaluateAchievements(values);
+  const earnedCount = achievements.filter((x) => x.earned).length;
+  const level = levelFor(values, earnedCount);
 
   return (
     <div className="space-y-10 md:space-y-12">
@@ -314,55 +299,21 @@ function ProgressPage() {
         </section>
       </div>
 
-      {/* Milestones preview */}
+      <LevelCard info={level} />
+
+      {/* Achievements */}
       <section aria-labelledby="milestones" className="rounded-3xl bg-surface-2 p-5 md:p-6">
         <SectionHeader
           id="milestones"
           title={t("pg.miles")}
           description={
             earnedCount
-              ? t("pg.milesEarned", { earned: earnedCount, total: milestones.length })
+              ? t("pg.milesEarned", { earned: earnedCount, total: achievements.length })
               : t("pg.milesNone")
           }
           action={<Award className="size-6 text-primary" aria-hidden="true" />}
         />
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {milestones.map((m) => {
-            const earned = unlocked[m.id];
-            return (
-              <li
-                key={m.title}
-                className="flex flex-col items-center rounded-2xl bg-card p-4 text-center"
-              >
-                <span className="relative">
-                  <span
-                    className={cn(
-                      "grid size-14 place-items-center rounded-2xl",
-                      !earned && "opacity-45 grayscale-[0.4]",
-                      accentStyles[m.accent].icon,
-                    )}
-                  >
-                    <m.icon className="size-7" aria-hidden="true" />
-                  </span>
-                  {earned ? null : (
-                    <span className="absolute -right-1.5 -bottom-1.5 grid size-6 place-items-center rounded-full border-2 border-card bg-foreground text-background">
-                      <Lock className="size-3" aria-hidden="true" />
-                    </span>
-                  )}
-                </span>
-                <span className="mt-3 text-sm font-bold text-foreground">{t(m.title)}</span>
-                <span
-                  className={cn(
-                    "text-xs",
-                    earned ? "font-bold text-primary" : "text-muted-foreground",
-                  )}
-                >
-                  {earned ? t("pg.earned") : t("pg.locked")}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+        <AchievementGrid items={achievements} />
       </section>
     </div>
   );
