@@ -11,6 +11,17 @@ describe("method spaces config", () => {
     const ids = techniques.map((t) => t.id).filter((id) => id !== "memory-palace");
     expect(Object.keys(methodSpaces).sort()).toEqual(ids.sort());
   });
+  it("every extra idea also passes the item schema and the letter check", () => {
+    for (const [id, spec] of Object.entries(methodSpaces)) {
+      for (const idea of spec.extras) {
+        expect(methodItemSchema.safeParse({ ...idea, notes: idea.notes ?? "" }).success, id).toBe(
+          true,
+        );
+        if (spec.check)
+          expect(checkLetters(spec.check, idea.prompt, idea.answer).ok, id).toBe(true);
+      }
+    }
+  });
   it("each example passes the item schema and its own letter check", () => {
     for (const [id, spec] of Object.entries(methodSpaces)) {
       const parsed = methodItemSchema.safeParse({
