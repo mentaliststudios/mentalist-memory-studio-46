@@ -14,6 +14,8 @@ import {
   Target,
 } from "lucide-react";
 
+import { LevelCard } from "@/components/achievements/LevelCard";
+import { evaluateAchievements, levelFor, metricValues } from "@/lib/achievements";
 import { StreakHero } from "@/components/dashboard/StreakHero";
 import { ContinuePalace } from "@/components/dashboard/ContinuePalace";
 import { MemoryTip } from "@/components/dashboard/MemoryTip";
@@ -145,6 +147,8 @@ function DashboardPage() {
   const entries = recentEntries(activity, t, tt);
   const firstName = profile?.display_name?.trim().split(/\s+/)[0] ?? null;
   const hasSessions = summary.sessionCount > 0;
+  const values = metricValues(summary, activity);
+  const level = levelFor(values, evaluateAchievements(values).filter((x) => x.earned).length);
 
   return (
     <div className="space-y-10 md:space-y-12">
@@ -162,6 +166,8 @@ function DashboardPage() {
           };
         })}
       />
+
+      <LevelCard info={level} />
 
       {/* Welcome */}
       <section

@@ -1,0 +1,123 @@
+import {
+  Castle,
+  Clock,
+  Crown,
+  Flame,
+  Gem,
+  Medal,
+  Repeat,
+  Star,
+  Target,
+  Trophy,
+  Zap,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
+import type { Accent } from "@/lib/accents";
+import type { ActivitySnapshot } from "@/lib/data/activity";
+import type { PracticeSummary } from "@/lib/data/summary";
+
+export type Metric =
+  | "sessions"
+  | "streak"
+  | "techniques"
+  | "palaces"
+  | "days"
+  | "minutes"
+  | "reviews"
+  | "perfect";
+
+export interface AchievementDef {
+  id: string;
+  metric: Metric;
+  target: number;
+  icon: LucideIcon;
+  accent: Accent;
+}
+
+/** Every achievement is earned from real saved activity; nothing is granted for free. */
+export const ACHIEVEMENTS: AchievementDef[] = [
+  { id: "first-session", metric: "sessions", target: 1, icon: Star, accent: "brand" },
+  { id: "sessions-10", metric: "sessions", target: 10, icon: Target, accent: "brand" },
+  { id: "sessions-50", metric: "sessions", target: 50, icon: Zap, accent: "sun" },
+  { id: "sessions-100", metric: "sessions", target: 100, icon: Trophy, accent: "sun" },
+  { id: "first-palace", metric: "palaces", target: 1, icon: Castle, accent: "mint" },
+  { id: "palaces-3", metric: "palaces", target: 3, icon: Castle, accent: "mint" },
+  { id: "streak-3", metric: "streak", target: 3, icon: Flame, accent: "sun" },
+  { id: "streak-7", metric: "streak", target: 7, icon: Flame, accent: "sun" },
+  { id: "streak-14", metric: "streak", target: 14, icon: Flame, accent: "blush" },
+  { id: "streak-30", metric: "streak", target: 30, icon: Crown, accent: "blush" },
+  { id: "technique-explorer", metric: "techniques", target: 3, icon: Medal, accent: "blush" },
+  { id: "technique-master", metric: "techniques", target: 8, icon: Gem, accent: "blush" },
+  { id: "days-10", metric: "days", target: 10, icon: Star, accent: "mint" },
+  { id: "minutes-60", metric: "minutes", target: 60, icon: Clock, accent: "mint" },
+  { id: "reviews-25", metric: "reviews", target: 25, icon: Repeat, accent: "brand" },
+  { id: "reviews-100", metric: "reviews", target: 100, icon: Repeat, accent: "sun" },
+  { id: "perfect-1", metric: "perfect", target: 1, icon: Gem, accent: "brand" },
+  { id: "perfect-10", metric: "perfect", target: 10, icon: Crown, accent: "sun" },
+];
+
+export interface AchievementState extends AchievementDef {
+  value: number;
+  earned: boolean;
+}
+
+export type MetricValues = Record<Metric, number>;
+
+export function metricValues(
+  summary: PracticeSummary,
+  activity: Pick<ActivitySnapshot, "sessions" | "palaceCount" | "reviewEventCount">,
+): MetricValues {
+  return {
+    sessions: summary.sessionCount,
+    // The best streak counts, so a lapsed streak never takes an achievement away.
+    streak: summary.longestStreak,
+    techniques: summary.techniquesPracticed,
+    palaces: activity.palaceCount,
+    days: summary.practiceDays.size,
+    minutes: Math.floor(summary.totalSeconds / 60),
+    reviews: activity.reviewEventCount,
+    perfect: activity.sessions.filter(
+      (s) => (s.total_items ?? 0) > 0 && s.correct_items === s.total_items,
+    ).length,
+  };
+}
+
+export function evaluateAchievements(values: MetricValues): AchievementState[] {
+  return ACHIEVEMENTS.map((a) => ({
+    ...a,
+    value: Math.min(values[a.metric], a.target),
+    earned: values[a.metric] >= a.target,
+  }));
+}
+
+export interface LevelInfo {
+  level: number;
+  xp: number;
+  /** XP gained inside the current level and the size of that level. */
+  into: number;
+  span: number;
+  /** 0 to 4, picks the rank title. */
+  rank: number;
+}
+
+const xpForLevel = (level: number) => 50 * level * (level - 1);
+
+/** XP comes from saved activity only. Level n starts at 50 * n * (n - 1) XP. */
+export function levelFor(values: MetricValues, earnedCount: number): LevelInfo {
+  const xp =
+    values.sessions * 20 +
+    values.reviews * 2 +
+    values.minutes +
+    values.palaces * 30 +
+    earnedCount * 50;
+  const level = Math.max(1, Math.floor((1 + Math.sqrt(1 + xp / 12.5)) / 2));
+  const start = xpForLevel(level);
+  return {
+    level,
+    xp,
+    into: xp - start,
+    span: xpForLevel(level + 1) - start,
+    rank: Math.min(4, Math.floor((level - 1) / 3)),
+  };
+}
