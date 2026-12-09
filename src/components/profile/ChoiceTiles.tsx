@@ -15,7 +15,7 @@ interface Props<T extends string> {
   value: T;
   choices: Choice<T>[];
   onChange: (value: T) => void;
-  columns?: "2" | "3";
+  columns?: "2" | "3" | "5";
 }
 
 /** Big, tappable radio tiles. Real radio inputs keep arrow-key and screen-reader behaviour. */
@@ -30,7 +30,16 @@ export function ChoiceTiles<T extends string>({
   return (
     <fieldset>
       <legend className="mb-2 text-sm font-bold text-foreground">{legend}</legend>
-      <div className={cn("grid gap-3", columns === "3" ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
+      <div
+        className={cn(
+          "grid gap-3",
+          columns === "3"
+            ? "sm:grid-cols-3"
+            : columns === "5"
+              ? "grid-cols-2 sm:grid-cols-5"
+              : "sm:grid-cols-2",
+        )}
+      >
         {choices.map((choice) => {
           const checked = choice.value === value;
           return (

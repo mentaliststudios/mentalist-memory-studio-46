@@ -392,3 +392,65 @@
   background-color: var(--color-card);
   box-shadow: var(--elevation-card);
 }
+
+/* ---- Accent colours (Profile > Appearance). Crimson is the default and needs no attribute. ---- */
+
+:root[data-accent="violet"] {
+  --brand: oklch(0.46 0.2 295);
+  --primary: oklch(0.5 0.2 295);
+  --primary-deep: oklch(0.42 0.2 295);
+  --primary-glow: oklch(0.7 0.14 295);
+  --rose: oklch(0.93 0.02 295);
+}
+:root.dark[data-accent="violet"] {
+  --brand: oklch(0.76 0.17 295);
+  --primary: oklch(0.58 0.23 295);
+  --primary-deep: oklch(0.43 0.17 295);
+  --primary-glow: oklch(0.7 0.2 295);
+  --rose: oklch(0.28 0.07 295);
+}
+
+:root[data-accent="blue"] {
+  --brand: oklch(0.46 0.19 255);
+  --primary: oklch(0.5 0.19 255);
+  --primary-deep: oklch(0.42 0.19 255);
+  --primary-glow: oklch(0.7 0.133 255);
+  --rose: oklch(0.93 0.02 255);
+}
+:root.dark[data-accent="blue"] {
+  --brand: oklch(0.76 0.162 255);
+  --primary: oklch(0.58 0.22 255);
+  --primary-deep: oklch(0.43 0.162 255);
+  --primary-glow: oklch(0.7 0.19 255);
+  --rose: oklch(0.28 0.07 255);
+}
+
+:root[data-accent="emerald"] {
+  --brand: oklch(0.46 0.13 160);
+  --primary: oklch(0.5 0.13 160);
+  --primary-deep: oklch(0.42 0.13 160);
+  --primary-glow: oklch(0.7 0.091 160);
+  --rose: oklch(0.93 0.02 160);
+}
+:root.dark[data-accent="emerald"] {
+  --brand: oklch(0.76 0.111 160);
+  --primary: oklch(0.55 0.16 160);
+  --primary-deep: oklch(0.43 0.111 160);
+  --primary-glow: oklch(0.7 0.13 160);
+  --rose: oklch(0.28 0.07 160);
+}
+
+:root[data-accent="pink"] {
+  --brand: oklch(0.46 0.2 355);
+  --primary: oklch(0.54 0.2 355);
+  --primary-deep: oklch(0.42 0.2 355);
+  --primary-glow: oklch(0.7 0.14 355);
+  --rose: oklch(0.93 0.02 355);
+}
+:root.dark[data-accent="pink"] {
+  --brand: oklch(0.76 0.17 355);
+  --primary: oklch(0.58 0.23 355);
+  --primary-deep: oklch(0.43 0.17 355);
+  --primary-glow: oklch(0.7 0.2 355);
+  --rose: oklch(0.28 0.07 355);
+}

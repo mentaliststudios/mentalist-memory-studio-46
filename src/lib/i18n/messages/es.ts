@@ -63,6 +63,12 @@ export const es: Messages = {
   "profile.account": "Cuenta",
   "profile.memberSince": "Miembro desde",
 
+  "appearance.accent": "Color de acento",
+  "appearance.accent.crimson": "Carmesí",
+  "appearance.accent.violet": "Violeta",
+  "appearance.accent.blue": "Azul",
+  "appearance.accent.emerald": "Esmeralda",
+  "appearance.accent.pink": "Rosa",
   "appearance.theme": "Tema de color",
   "appearance.darkHint": "Negro grafito con rojo neón",
   "appearance.lightHint": "Marfil cálido, cómodo de día",
