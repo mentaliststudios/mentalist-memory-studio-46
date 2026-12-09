@@ -454,3 +454,13 @@
   --primary-glow: oklch(0.7 0.2 355);
   --rose: oklch(0.28 0.07 355);
 }
+
+/* Time bar of the Spot the Change exercise: empties from full to nothing. */
+@keyframes sk-drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
