@@ -1012,7 +1012,6 @@ export const pt: Messages = {
   "sk.calc.title": "Cálculo rápido",
   "sk.calc.desc": "Dez cálculos de cabeça. Digite cada resposta e aperte Enter.",
   "sk.think.title": "Raciocínio rápido",
-  "sk.think.desc": "Os desafios de números, padrões e lógica estão na aba Teste de QI.",
   "sk.think.open": "Abrir o teste",
   "sk.level.easy": "Fácil",
   "sk.level.medium": "Médio",
@@ -1040,6 +1039,17 @@ export const pt: Messages = {
   "sk.obs.wrong": "Não foi essa. A célula que mudou está destacada.",
   "sk.calc.question": "Pergunta {current} de {total}",
   "sk.calc.answer": "Sua resposta",
+  "sk.previewNote":
+    "Uma prévia do que vem por aí. Estes exercícios serão abertos mais para frente, passo a passo.",
+  "sk.soon": "Em breve",
+  "sk.observation.sample": "Os níveis crescem de grades 3×3 até 5×5.",
+  "sk.calc.sample": "Dez somas, subtrações e multiplicações por rodada.",
+  "sk.think.sample": "Sequências e padrões; o teste completo está na aba Teste de QI.",
+  "sk.memory.title": "Proezas de memória",
+  "sk.memory.desc":
+    "Lembre dígitos, nomes e sequências embaralhadas como os mentalistas fazem no palco.",
+  "sk.memory.sample": "As sequências ficam mais longas conforme você melhora.",
+  "sk.think.desc": "Raciocínio estruturado: descubra a regra por trás de uma sequência ou padrão.",
   "sk.eyebrow": "Habilidades",
   "sk.title": "Habilidades Mentalist",
   "iq.desc":

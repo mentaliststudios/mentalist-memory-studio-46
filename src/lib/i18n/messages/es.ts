@@ -1023,7 +1023,6 @@ export const es: Messages = {
   "sk.calc.title": "Cálculo rápido",
   "sk.calc.desc": "Diez cálculos mentales. Escribe cada respuesta y pulsa Enter.",
   "sk.think.title": "Pensamiento rápido",
-  "sk.think.desc": "Los acertijos de números, patrones y lógica están en la pestaña Test de CI.",
   "sk.think.open": "Abrir el test",
   "sk.level.easy": "Fácil",
   "sk.level.medium": "Medio",
@@ -1052,6 +1051,18 @@ export const es: Messages = {
   "sk.obs.wrong": "No exactamente. La celda cambiada está resaltada.",
   "sk.calc.question": "Pregunta {current} de {total}",
   "sk.calc.answer": "Tu respuesta",
+  "sk.previewNote":
+    "Un adelanto de lo que viene. Estos ejercicios se abrirán más adelante, paso a paso.",
+  "sk.soon": "Próximamente",
+  "sk.observation.sample": "Los niveles crecen de cuadrículas 3×3 a 5×5.",
+  "sk.calc.sample": "Diez sumas, restas y productos por ronda.",
+  "sk.think.sample": "Secuencias y patrones; el test completo está en la pestaña Test de CI.",
+  "sk.memory.title": "Hazañas de memoria",
+  "sk.memory.desc":
+    "Recuerda dígitos, nombres y secuencias mezcladas como hacen los mentalistas en escena.",
+  "sk.memory.sample": "Las secuencias se alargan a medida que mejoras.",
+  "sk.think.desc":
+    "Razonamiento estructurado: encuentra la regla detrás de una secuencia o patrón.",
   "sk.eyebrow": "Habilidades",
   "sk.title": "Habilidades Mentalist",
   "iq.desc":
