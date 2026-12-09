@@ -1,4 +1,12 @@
-import { DoorOpen, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronUp,
+  DoorOpen,
+  MoreHorizontal,
+  Pencil,
+  Plus,
+  Trash2,
+} from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -18,9 +26,11 @@ import { useDeleteMemory, type StopMemory } from "@/lib/data/memories";
 import {
   useDeleteLocation,
   useDeleteRoom,
+  useReorderLocations,
   type PalaceLocation,
   type PalaceRoom,
 } from "@/lib/data/rooms";
+import { moveId } from "@/lib/palace/order";
 import { useI18n } from "@/lib/i18n/preferences";
 
 interface RoomCardProps {
@@ -48,6 +58,7 @@ export function RoomCard({
   const { t, tp, tt, tk } = useI18n();
   const removeRoom = useDeleteRoom(userId, palaceId);
   const removeStop = useDeleteLocation(userId, palaceId);
+  const reorder = useReorderLocations(userId, palaceId);
   const removeMemory = useDeleteMemory(userId, palaceId);
   const [confirmingRoom, setConfirmingRoom] = useState(false);
   const [stopToDelete, setStopToDelete] = useState<PalaceLocation | null>(null);
@@ -60,6 +71,20 @@ export function RoomCard({
       setConfirmingRoom(false);
     } catch (error) {
       toast.error(tk(friendlyDataError(error, { linked: t("pal.r.linkedRoom") })) ?? "");
+    }
+  }
+
+  async function handleMoveStop(index: number, direction: -1 | 1) {
+    const next = moveId(
+      room.locations.map((stop) => stop.id),
+      index,
+      direction,
+    );
+    if (!next) return;
+    try {
+      await reorder.mutateAsync(next);
+    } catch (error) {
+      toast.error(tk(friendlyDataError(error)) ?? "");
     }
   }
 
@@ -153,6 +178,28 @@ export function RoomCard({
                   ) : null}
                 </div>
                 <div className="flex shrink-0 items-center">
+                  {room.locations.length > 1 ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => handleMoveStop(index, -1)}
+                        disabled={index === 0 || reorder.isPending}
+                        aria-label={t("pal.r.moveUp", { name: stop.name })}
+                        className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-card hover:text-foreground disabled:opacity-30 disabled:hover:bg-transparent"
+                      >
+                        <ChevronUp className="size-4" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleMoveStop(index, 1)}
+                        disabled={index === room.locations.length - 1 || reorder.isPending}
+                        aria-label={t("pal.r.moveDown", { name: stop.name })}
+                        className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-card hover:text-foreground disabled:opacity-30 disabled:hover:bg-transparent"
+                      >
+                        <ChevronDown className="size-4" aria-hidden="true" />
+                      </button>
+                    </>
+                  ) : null}
                   <button
                     type="button"
                     onClick={() => onEditStop(room, stop)}
