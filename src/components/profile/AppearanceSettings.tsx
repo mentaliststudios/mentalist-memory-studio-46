@@ -1,6 +1,7 @@
 import { Palette } from "lucide-react";
 
 import { ChoiceTiles } from "@/components/profile/ChoiceTiles";
+import { ACCENTS, ACCENT_SWATCH, parseAccent, useAccent, type Accent } from "@/lib/theme/accent";
 import { useI18n } from "@/lib/i18n/preferences";
 import { parsePreference, useThemePreference, type ThemePreference } from "@/lib/theme/theme";
 
@@ -31,6 +32,7 @@ function Mock({ left, right }: { left: typeof DARK; right?: typeof LIGHT }) {
 export function AppearanceSettings() {
   const { t } = useI18n();
   const { preference, setPreference } = useThemePreference();
+  const { accent, setAccent } = useAccent();
   return (
     <section
       aria-labelledby="appearance-settings"
@@ -66,6 +68,23 @@ export function AppearanceSettings() {
             preview: <Mock left={DARK} right={LIGHT} />,
           },
         ]}
+      />
+      <ChoiceTiles<Accent>
+        legend={t("appearance.accent")}
+        value={accent}
+        onChange={(next) => setAccent(parseAccent(next))}
+        columns="5"
+        choices={ACCENTS.map((value) => ({
+          value,
+          label: t(`appearance.accent.${value}`),
+          preview: (
+            <div
+              aria-hidden="true"
+              className="h-10 rounded-xl"
+              style={{ background: ACCENT_SWATCH[value] }}
+            />
+          ),
+        }))}
       />
     </section>
   );

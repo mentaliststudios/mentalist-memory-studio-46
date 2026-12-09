@@ -62,6 +62,12 @@ export const en = {
   "profile.account": "Account",
   "profile.memberSince": "Member since",
 
+  "appearance.accent": "Accent colour",
+  "appearance.accent.crimson": "Crimson",
+  "appearance.accent.violet": "Violet",
+  "appearance.accent.blue": "Blue",
+  "appearance.accent.emerald": "Emerald",
+  "appearance.accent.pink": "Pink",
   "appearance.theme": "Colour theme",
   "appearance.darkHint": "Graphite black with neon red",
   "appearance.lightHint": "Warm ivory, easy in daylight",

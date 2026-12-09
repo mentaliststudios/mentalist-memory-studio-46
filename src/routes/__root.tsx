@@ -15,6 +15,7 @@ import { AuthProvider } from "@/lib/auth/AuthProvider";
 import { AppSplash } from "@/components/layout/AppSplash";
 import { TitleTranslator } from "@/components/layout/TitleTranslator";
 import { detectCountry, useI18n } from "@/lib/i18n/preferences";
+import { ACCENT_INIT_SCRIPT } from "@/lib/theme/accent";
 import { THEME_INIT_SCRIPT } from "@/lib/theme/theme";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -125,7 +126,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT + ACCENT_INIT_SCRIPT }} />
       </head>
       <body>
         {children}

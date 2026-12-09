@@ -50,3 +50,44 @@ describe("theme preference", () => {
     expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 });
+
+import {
+  ACCENTS,
+  ACCENT_INIT_SCRIPT,
+  ACCENT_STORAGE_KEY,
+  DEFAULT_ACCENT,
+  parseAccent,
+  setAccent,
+} from "@/lib/theme/accent";
+
+describe("accent colour", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    document.documentElement.removeAttribute("data-accent");
+  });
+
+  it("defaults to crimson and ignores invalid values", () => {
+    expect(DEFAULT_ACCENT).toBe("crimson");
+    expect(parseAccent("nope")).toBe("crimson");
+    expect(parseAccent(null)).toBe("crimson");
+    for (const accent of ACCENTS) expect(parseAccent(accent)).toBe(accent);
+  });
+
+  it("sets and clears the data-accent attribute and remembers the choice", () => {
+    setAccent("violet");
+    expect(document.documentElement.getAttribute("data-accent")).toBe("violet");
+    expect(localStorage.getItem(ACCENT_STORAGE_KEY)).toBe("violet");
+    setAccent("crimson");
+    expect(document.documentElement.hasAttribute("data-accent")).toBe(false);
+  });
+
+  it("the head script restores a stored accent and ignores junk", () => {
+    localStorage.setItem(ACCENT_STORAGE_KEY, "emerald");
+    new Function(ACCENT_INIT_SCRIPT)();
+    expect(document.documentElement.getAttribute("data-accent")).toBe("emerald");
+    document.documentElement.removeAttribute("data-accent");
+    localStorage.setItem(ACCENT_STORAGE_KEY, "<script>");
+    new Function(ACCENT_INIT_SCRIPT)();
+    expect(document.documentElement.hasAttribute("data-accent")).toBe(false);
+  });
+});
