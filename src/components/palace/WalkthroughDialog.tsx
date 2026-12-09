@@ -1,9 +1,10 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useState, type KeyboardEvent } from "react";
+import { ArrowLeft, ArrowRight, Eye } from "lucide-react";
+import { useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 
 import { MemoryImage } from "@/components/palace/MemoryImage";
-import { StudyProgress } from "@/components/palace/StudyProgress";
+import { WalkTrail } from "@/components/palace/WalkTrail";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import {
   Dialog,
   DialogContent,
@@ -13,6 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { useI18n } from "@/lib/i18n/preferences";
 import type { StudyStep } from "@/lib/palace/study";
+import { cn } from "@/lib/utils";
 
 interface WalkthroughDialogProps {
   open: boolean;
@@ -24,26 +26,81 @@ interface WalkthroughDialogProps {
 function Walkthrough({ steps, onClose }: { steps: StudyStep[]; onClose: () => void }) {
   const { t } = useI18n();
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState<"next" | "prev">("next");
+  // Challenge mode hides what is placed at a stop until you tap, so you try to recall it first.
+  const [challenge, setChallenge] = useState(false);
+  const [revealed, setRevealed] = useState<Set<number>>(new Set());
+  const touchX = useRef<number | null>(null);
   const step = steps[index];
   if (!step) return null;
   const isFirst = index === 0;
   const isLast = index === steps.length - 1;
 
-  const go = (delta: number) => setIndex((i) => Math.min(steps.length - 1, Math.max(0, i + delta)));
+  const jump = (to: number) => {
+    const target = Math.min(steps.length - 1, Math.max(0, to));
+    if (target === index) return;
+    setDirection(target > index ? "next" : "prev");
+    setIndex(target);
+  };
+  const go = (delta: number) => jump(index + delta);
 
   function onKeyDown(event: KeyboardEvent) {
+    if (event.target instanceof HTMLElement && event.target.closest("[role=switch]")) return;
     if (event.key === "ArrowRight") go(1);
     if (event.key === "ArrowLeft") go(-1);
+    if (event.key === "Home") jump(0);
+    if (event.key === "End") jump(steps.length - 1);
   }
 
+  // On a phone, a swipe moves between stops as well.
+  const onTouchStart = (event: TouchEvent) => {
+    // A sideways drag on the trail is for scrolling the trail, not for changing stop.
+    if (event.target instanceof HTMLElement && event.target.closest("nav")) return;
+    touchX.current = event.touches[0]?.clientX ?? null;
+  };
+  const onTouchEnd = (event: TouchEvent) => {
+    const start = touchX.current;
+    touchX.current = null;
+    const end = event.changedTouches[0]?.clientX;
+    if (start === null || end === undefined) return;
+    if (end - start < -60) go(1);
+    if (end - start > 60) go(-1);
+  };
+
+  const showMemories = !challenge || revealed.has(index);
+
   return (
-    <div className="space-y-5" onKeyDown={onKeyDown}>
-      <StudyProgress
-        current={index + 1}
-        total={steps.length}
-        label={t("pal.w.stop", { n: index + 1, total: steps.length })}
-      />
-      <div aria-live="polite" className="space-y-4">
+    <div
+      className="space-y-4"
+      onKeyDown={onKeyDown}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+    >
+      <div>
+        <p className="text-[13px] font-bold text-muted-foreground">
+          {t("pal.w.stop", { n: index + 1, total: steps.length })}
+        </p>
+        <WalkTrail names={steps.map((s) => s.stop.name)} current={index} onSelect={jump} />
+      </div>
+      <label className="flex items-center justify-between gap-3 rounded-xl bg-surface-2 px-4 py-3">
+        <span className="min-w-0">
+          <span className="block text-sm font-bold text-foreground">{t("pal.w.challenge")}</span>
+          <span className="block text-[13px] text-muted-foreground">
+            {t("pal.w.challengeHint")}
+          </span>
+        </span>
+        <Switch checked={challenge} onCheckedChange={setChallenge} />
+      </label>
+      <p className="sr-only" aria-live="polite">
+        {t("pal.w.stop", { n: index + 1, total: steps.length })}: {step.stop.name}
+      </p>
+      <div
+        key={index}
+        className={cn(
+          "space-y-4",
+          direction === "next" ? "animate-walk-next" : "animate-walk-prev",
+        )}
+      >
         <div>
           <p className="text-[13px] font-bold text-primary [overflow-wrap:anywhere]">
             {step.room.name}
@@ -64,7 +121,15 @@ function Walkthrough({ steps, onClose }: { steps: StudyStep[]; onClose: () => vo
             />
           ) : null}
         </div>
-        <ul className="space-y-3">
+        {!showMemories ? (
+          <div className="space-y-3 rounded-xl border-2 border-dashed border-border p-4 text-center">
+            <p className="text-[15px] font-semibold text-foreground">{t("pal.w.recallPrompt")}</p>
+            <Button variant="soft" onClick={() => setRevealed((prev) => new Set(prev).add(index))}>
+              <Eye aria-hidden="true" /> {t("pal.w.reveal")}
+            </Button>
+          </div>
+        ) : null}
+        <ul className={cn("space-y-3", !showMemories && "hidden")}>
           {step.memories.map((memory) => (
             <li key={memory.id} className="space-y-2 rounded-xl bg-surface-2 p-4">
               <p className="text-lg font-bold text-foreground [overflow-wrap:anywhere]">
