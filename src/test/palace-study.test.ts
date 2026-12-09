@@ -23,7 +23,7 @@ const mem = (id: string, over: Partial<StopMemory> = {}): StopMemory => ({
 });
 
 const stop = (id: string, memories: StopMemory[]) =>
-  ({ id, name: `Stop ${id}`, description: null, sortOrder: 0, memories }) as never;
+  ({ id, name: `Stop ${id}`, description: null, imagePath: null, sortOrder: 0, memories }) as never;
 
 const palace = {
   id: "p",
