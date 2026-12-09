@@ -513,6 +513,8 @@ export const en = {
   "pal.r.noStops": "No stops yet",
   "pal.r.editRoom": "Edit room",
   "pal.r.deleteRoom": "Delete room",
+  "pal.r.moveUp": "Move {name} up",
+  "pal.r.moveDown": "Move {name} down",
   "pal.r.editAria": "Edit {name}",
   "pal.r.deleteAria": "Delete {name}",
   "pal.r.editMemAria": "Edit memory {title}",

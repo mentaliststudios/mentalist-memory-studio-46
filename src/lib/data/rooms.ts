@@ -245,6 +245,27 @@ export function useUpdateLocation(userId: string, palaceId: string) {
   });
 }
 
+/** Saves a new walking order: every stop gets the position it now has in `orderedIds`. */
+export function useReorderLocations(userId: string, palaceId: string) {
+  const invalidate = useInvalidatePalace(userId, palaceId);
+  return useMutation({
+    mutationFn: async (orderedIds: string[]) => {
+      const results = await Promise.all(
+        orderedIds.map((id, position) =>
+          supabase
+            .from("palace_locations")
+            .update({ sort_order: position })
+            .eq("id", id)
+            .eq("user_id", userId),
+        ),
+      );
+      const failed = results.find((result) => result.error);
+      if (failed?.error) throw failed.error;
+    },
+    onSettled: invalidate,
+  });
+}
+
 /** Deletes a stop. Fails while a memory is still attached to it. */
 export function useDeleteLocation(userId: string, palaceId: string) {
   const invalidate = useInvalidatePalace(userId, palaceId);

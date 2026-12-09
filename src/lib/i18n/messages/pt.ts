@@ -521,6 +521,8 @@ export const pt: Messages = {
   "pal.r.noStops": "Nenhuma parada ainda",
   "pal.r.editRoom": "Editar cômodo",
   "pal.r.deleteRoom": "Excluir cômodo",
+  "pal.r.moveUp": "Subir {name}",
+  "pal.r.moveDown": "Descer {name}",
   "pal.r.editAria": "Editar {name}",
   "pal.r.deleteAria": "Excluir {name}",
   "pal.r.editMemAria": "Editar memória {title}",
