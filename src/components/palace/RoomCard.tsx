@@ -66,7 +66,7 @@ export function RoomCard({
   async function handleDeleteStop() {
     if (!stopToDelete) return;
     try {
-      await removeStop.mutateAsync(stopToDelete.id);
+      await removeStop.mutateAsync({ id: stopToDelete.id, imagePath: stopToDelete.imagePath });
       toast.success(t("pal.r.stopDeleted"), { description: stopToDelete.name });
       setStopToDelete(null);
     } catch (error) {
@@ -143,6 +143,13 @@ export function RoomCard({
                     <p className="text-[13px] leading-relaxed whitespace-pre-line text-muted-foreground">
                       {stop.description}
                     </p>
+                  ) : null}
+                  {stop.imagePath ? (
+                    <MemoryImage
+                      path={stop.imagePath}
+                      alt={t("pal.sf.photoAlt", { name: stop.name })}
+                      className="mt-2 max-h-40 w-full"
+                    />
                   ) : null}
                 </div>
                 <div className="flex shrink-0 items-center">

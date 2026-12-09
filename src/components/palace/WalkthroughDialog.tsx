@@ -56,6 +56,13 @@ function Walkthrough({ steps, onClose }: { steps: StudyStep[]; onClose: () => vo
               {step.stop.description}
             </p>
           ) : null}
+          {step.stop.imagePath ? (
+            <MemoryImage
+              path={step.stop.imagePath}
+              alt={t("pal.sf.photoAlt", { name: step.stop.name })}
+              className="mt-3 max-h-56 w-full"
+            />
+          ) : null}
         </div>
         <ul className="space-y-3">
           {step.memories.map((memory) => (

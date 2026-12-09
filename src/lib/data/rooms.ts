@@ -1,6 +1,7 @@
 import { queryOptions, useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { supabase } from "@/integrations/supabase/client";
+import { prepareMemoryImage, removeMemoryImages, uploadMemoryImage } from "./memoryImages";
 import { NotFoundError } from "./errors";
 import { queryKeys } from "./keys";
 import { MEMORY_COLUMNS, toStopMemories, type MemoryRow, type StopMemory } from "./memories";
@@ -9,12 +10,14 @@ import type { LocationValues, RoomValues } from "./validation";
 const DETAIL_COLUMNS =
   "id, name, description, template_key, created_at, " +
   "palace_rooms(id, name, room_type, sort_order, created_at, " +
-  `palace_locations(id, name, description, sort_order, created_at, memory_items(${MEMORY_COLUMNS})))`;
+  `palace_locations(id, name, description, image_path, sort_order, created_at, memory_items(${MEMORY_COLUMNS})))`;
 
 export interface PalaceLocation {
   id: string;
   name: string;
   description: string | null;
+  /** Path of the stop's photo in the private storage bucket, if it has one. */
+  imagePath: string | null;
   sortOrder: number;
   memories: StopMemory[];
 }
@@ -39,6 +42,7 @@ interface LocationRow {
   id: string;
   name: string;
   description: string | null;
+  image_path: string | null;
   sort_order: number;
   created_at: string;
   memory_items: MemoryRow[] | null;
@@ -80,6 +84,7 @@ function toDetail(row: DetailRow): PalaceDetail {
         id: stop.id,
         name: stop.name,
         description: stop.description,
+        imagePath: stop.image_path,
         sortOrder: stop.sort_order,
         memories: toStopMemories(stop.memory_items),
       })),
@@ -175,15 +180,24 @@ export function useDeleteRoom(userId: string, palaceId: string) {
 export function useCreateLocation(userId: string, palaceId: string) {
   const invalidate = useInvalidatePalace(userId, palaceId);
   return useMutation({
-    mutationFn: async (input: LocationValues & { roomId: string; sortOrder: number }) => {
+    mutationFn: async (
+      input: LocationValues & { roomId: string; sortOrder: number; image?: File | null },
+    ) => {
+      const imagePath = input.image
+        ? await uploadMemoryImage(userId, await prepareMemoryImage(input.image))
+        : null;
       const { error } = await supabase.from("palace_locations").insert({
         user_id: userId,
         room_id: input.roomId,
         name: input.name,
         description: input.description || null,
+        image_path: imagePath,
         sort_order: input.sortOrder,
       });
-      if (error) throw error;
+      if (error) {
+        if (imagePath) await removeMemoryImages([imagePath]);
+        throw error;
+      }
     },
     onSettled: invalidate,
   });
@@ -192,15 +206,40 @@ export function useCreateLocation(userId: string, palaceId: string) {
 export function useUpdateLocation(userId: string, palaceId: string) {
   const invalidate = useInvalidatePalace(userId, palaceId);
   return useMutation({
-    mutationFn: async ({ id, ...values }: LocationValues & { id: string }) => {
+    mutationFn: async ({
+      id,
+      image,
+      oldImagePath,
+      removeImage,
+      ...values
+    }: LocationValues & {
+      id: string;
+      /** A newly chosen photo replaces the old one. */
+      image?: File | null;
+      oldImagePath?: string | null;
+      removeImage?: boolean;
+    }) => {
+      const newPath = image
+        ? await uploadMemoryImage(userId, await prepareMemoryImage(image))
+        : null;
+      const columns: { name: string; description: string | null; image_path?: string | null } = {
+        name: values.name,
+        description: values.description || null,
+      };
+      if (newPath) columns.image_path = newPath;
+      else if (removeImage) columns.image_path = null;
       const { data, error } = await supabase
         .from("palace_locations")
-        .update({ name: values.name, description: values.description || null })
+        .update(columns)
         .eq("id", id)
         .eq("user_id", userId)
         .select("id");
-      if (error) throw error;
-      if (!data.length) throw new NotFoundError("Stop not found");
+      if (error || !data.length) {
+        if (newPath) await removeMemoryImages([newPath]);
+        if (error) throw error;
+        throw new NotFoundError("Stop not found");
+      }
+      if (oldImagePath && (newPath || removeImage)) await removeMemoryImages([oldImagePath]);
     },
     onSettled: invalidate,
   });
@@ -210,7 +249,7 @@ export function useUpdateLocation(userId: string, palaceId: string) {
 export function useDeleteLocation(userId: string, palaceId: string) {
   const invalidate = useInvalidatePalace(userId, palaceId);
   return useMutation({
-    mutationFn: async (id: string) => {
+    mutationFn: async ({ id, imagePath }: { id: string; imagePath?: string | null }) => {
       const { data, error } = await supabase
         .from("palace_locations")
         .delete()
@@ -219,6 +258,7 @@ export function useDeleteLocation(userId: string, palaceId: string) {
         .select("id");
       if (error) throw error;
       if (!data.length) throw new NotFoundError("Stop not found");
+      if (imagePath) await removeMemoryImages([imagePath]);
     },
     onSettled: invalidate,
   });

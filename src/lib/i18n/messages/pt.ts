@@ -396,6 +396,11 @@ export const pt: Messages = {
   "tr.firstTime": "Primeira vez neste nível. Ótimo começo!",
   "tr.newBest": "Novo recorde pessoal! Seu recorde anterior era {prev}%.",
   "tr.yourBest": "Seu melhor neste nível é {best}%. Supere na próxima vez.",
+  "pal.sf.photo": "Foto do lugar",
+  "pal.sf.photoHint":
+    "Uma foto real deste ponto ajuda muito a lembrar. Fica guardada em privado; só você vê.",
+  "pal.sf.previewAlt": "A foto desta parada",
+  "pal.sf.photoAlt": "Foto de {name}",
   "pal.img.label": "Imagem",
   "pal.img.add": "Adicionar uma imagem",
   "pal.img.change": "Trocar imagem",

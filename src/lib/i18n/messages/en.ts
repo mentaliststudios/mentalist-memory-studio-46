@@ -391,6 +391,11 @@ export const en = {
   "tr.firstTime": "First time at this level. Nice start!",
   "tr.newBest": "New personal best! Your previous best was {prev}%.",
   "tr.yourBest": "Your best at this level is {best}%. Beat it next time.",
+  "pal.sf.photo": "Photo of the place",
+  "pal.sf.photoHint":
+    "A real photo of this spot makes it much easier to remember. Stored privately, only you can see it.",
+  "pal.sf.previewAlt": "The photo of this stop",
+  "pal.sf.photoAlt": "Photo of {name}",
   "pal.img.label": "Picture",
   "pal.img.add": "Add a picture",
   "pal.img.change": "Change picture",
