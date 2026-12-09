@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Puzzle } from "lucide-react";
 
-import { ReasoningTest } from "@/components/iq/ReasoningTest";
 import { PageHeader } from "@/components/common/PageHeader";
+import { IqTest } from "@/components/iq/IqTest";
 import { useI18n } from "@/lib/i18n/preferences";
 
 export const Route = createFileRoute("/_authenticated/iq-test")({
@@ -20,7 +20,7 @@ function Page() {
         icon={Puzzle}
         description={t("iq.desc")}
       />
-      <ReasoningTest />
+      <IqTest />
     </div>
   );
 }
