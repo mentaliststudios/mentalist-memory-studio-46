@@ -14,6 +14,7 @@ import {
 } from "@/lib/training/exercises";
 import { useI18n } from "@/lib/i18n/preferences";
 import { pairPool } from "@/lib/i18n/content";
+import { associationTier } from "@/lib/training/tiers";
 import { cn } from "@/lib/utils";
 
 type Phase = "ready" | "study" | "recall" | "result";
@@ -21,13 +22,16 @@ type Phase = "ready" | "study" | "recall" | "result";
 /** Study unrelated pairs, then see only the first word of each and type its partner. */
 export function AssociationGame({
   level,
+  tier,
   onFinish,
 }: {
   level: TrainingLevel;
+  /** Climb mode: when set, the difficulty comes from this tier instead of the level. */
+  tier?: number;
   onFinish: (result: TrainingResult) => void;
 }) {
   const { t, tt } = useI18n();
-  const cfg = ASSOCIATION_LEVELS[level];
+  const cfg = tier ? associationTier(tier) : ASSOCIATION_LEVELS[level];
   const [round, setRound] = useState(0);
   const [sets, setSets] = useState(() =>
     Array.from({ length: cfg.rounds }, () => pickPairs(cfg.pairs, Math.random, pairPool(tt))),

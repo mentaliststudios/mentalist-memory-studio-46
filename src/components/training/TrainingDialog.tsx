@@ -19,7 +19,8 @@ import { difficultyLevels, trainingCategories, type TrainingCategoryId } from "@
 import { useSessionUser } from "@/lib/auth/use-session-user";
 import { Stars } from "@/components/training/Stars";
 import { activityQuery } from "@/lib/data/activity";
-import { bestByLevel, recommendedLevel, starsFor } from "@/lib/training/mastery";
+import { bestByLevel, CLEAR_PERCENT, recommendedLevel, starsFor } from "@/lib/training/mastery";
+import { highestTierCleared, nextTier, tierLabel } from "@/lib/training/tiers";
 import { useSaveTraining } from "@/lib/data/training";
 import { trainingText } from "@/lib/i18n/content";
 import { useI18n } from "@/lib/i18n/preferences";
@@ -28,6 +29,7 @@ import { cn } from "@/lib/utils";
 
 type Game = ComponentType<{
   level: TrainingLevel;
+  tier?: number;
   onFinish: (result: TrainingResult) => void;
 }>;
 
@@ -47,10 +49,12 @@ interface TrainingDialogProps {
 
 type Stage =
   | { name: "level" }
-  | { name: "play"; level: TrainingLevel; startedAt: Date }
+  | { name: "play"; level: TrainingLevel; tier?: number; startedAt: Date }
   | {
       name: "done";
       level: TrainingLevel;
+      /** Set when this was a Climb mode run. */
+      tier?: number;
       startedAt: Date;
       result: TrainingResult;
       /** The best score at this level before this run (undefined = first time). */
@@ -70,6 +74,10 @@ export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
     [activity, categoryId],
   );
   const next = recommendedLevel(best);
+  const cleared = useMemo(
+    () => (activity && categoryId ? highestTierCleared(activity.sessions, categoryId) : 0),
+    [activity, categoryId],
+  );
   const category = trainingCategories.find((c) => c.id === categoryId);
   const Game = categoryId ? games[categoryId] : undefined;
   const text = category ? trainingText(tt, category) : undefined;
@@ -83,9 +91,22 @@ export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
     onClose();
   };
 
-  const finish = (level: TrainingLevel, startedAt: Date, result: TrainingResult) => {
-    setStage({ name: "done", level, startedAt, result, previousBest: best[level] });
-    if (categoryId) save.mutate({ activityKey: categoryId, level, startedAt, result });
+  const finish = (level: TrainingLevel, startedAt: Date, result: TrainingResult, tier?: number) => {
+    setStage({ name: "done", level, tier, startedAt, result, previousBest: best[level] });
+    if (categoryId) {
+      save.mutate({
+        activityKey: categoryId,
+        level: tier ? tierLabel(tier) : level,
+        startedAt,
+        result,
+      });
+    }
+  };
+
+  const startClimb = (tier: number) => {
+    save.reset();
+    setRun((n) => n + 1);
+    setStage({ name: "play", level: "Beginner", tier, startedAt: new Date() });
   };
 
   return (
@@ -98,6 +119,25 @@ export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
 
         {stage.name === "level" ? (
           <div className="space-y-3">
+            <button
+              type="button"
+              onClick={() => startClimb(nextTier(cleared))}
+              className={cn(
+                "flex w-full items-center justify-between gap-3 rounded-xl border-2 border-primary bg-rose px-4 py-3 text-left transition-colors",
+                "hover:bg-primary/15 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/25",
+              )}
+            >
+              <span>
+                <span className="block font-extrabold text-foreground">{t("tr.climb.title")}</span>
+                <span className="block text-sm text-muted-foreground">{t("tr.climb.desc")}</span>
+              </span>
+              <span className="shrink-0 text-right text-sm font-bold text-primary">
+                {t("tr.climb.start", { n: nextTier(cleared) })}
+                <span className="block text-xs font-medium text-muted-foreground">
+                  {cleared ? t("tr.climb.best", { n: cleared }) : t("tr.climb.none")}
+                </span>
+              </span>
+            </button>
             <p className="text-sm font-bold text-foreground">{t("tr.how.level")}</p>
             <ul className="grid gap-2">
               {difficultyLevels.map((level) => (
@@ -139,7 +179,8 @@ export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
           <Game
             key={run}
             level={stage.level}
-            onFinish={(result) => finish(stage.level, stage.startedAt, result)}
+            tier={stage.tier}
+            onFinish={(result) => finish(stage.level, stage.startedAt, result, stage.tier)}
           />
         ) : null}
 
@@ -150,16 +191,26 @@ export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
                 pct: percent(stage.result.correct, stage.result.total),
                 correct: stage.result.correct,
                 total: stage.result.total,
-                level: tt(`level.${stage.level}`, stage.level),
+                level: stage.tier
+                  ? t("tr.tier", { n: stage.tier })
+                  : tt(`level.${stage.level}`, stage.level),
               })}
             </p>
-            <p className="text-sm font-bold text-primary">
-              {stage.previousBest === undefined
-                ? t("tr.firstTime")
-                : percent(stage.result.correct, stage.result.total) > stage.previousBest
-                  ? t("tr.newBest", { prev: stage.previousBest })
-                  : t("tr.yourBest", { best: stage.previousBest })}
-            </p>
+            {stage.tier ? (
+              <p className="text-sm font-bold text-primary">
+                {percent(stage.result.correct, stage.result.total) >= CLEAR_PERCENT
+                  ? t("tr.climb.up", { n: stage.tier })
+                  : t("tr.climb.miss", { pct: CLEAR_PERCENT })}
+              </p>
+            ) : (
+              <p className="text-sm font-bold text-primary">
+                {stage.previousBest === undefined
+                  ? t("tr.firstTime")
+                  : percent(stage.result.correct, stage.result.total) > stage.previousBest
+                    ? t("tr.newBest", { prev: stage.previousBest })
+                    : t("tr.yourBest", { best: stage.previousBest })}
+              </p>
+            )}
             <p aria-live="polite" className="text-sm text-muted-foreground">
               {save.isPending
                 ? t("tr.saving")
@@ -186,10 +237,30 @@ export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
                   {t("tr.retry")}
                 </Button>
               ) : null}
-              <Button onClick={close}>{t("pal.rc.done")}</Button>
-              <Button variant="soft" onClick={reset}>
-                {t("tr.again")}
+              {stage.tier ? (
+                <Button
+                  onClick={() =>
+                    startClimb(
+                      percent(stage.result.correct, stage.result.total) >= CLEAR_PERCENT
+                        ? stage.tier! + 1
+                        : stage.tier!,
+                    )
+                  }
+                  disabled={save.isPending}
+                >
+                  {percent(stage.result.correct, stage.result.total) >= CLEAR_PERCENT
+                    ? t("tr.climb.next", { n: stage.tier + 1 })
+                    : t("tr.climb.retry", { n: stage.tier })}
+                </Button>
+              ) : null}
+              <Button variant={stage.tier ? "soft" : "default"} onClick={close}>
+                {t("pal.rc.done")}
               </Button>
+              {stage.tier ? null : (
+                <Button variant="soft" onClick={reset}>
+                  {t("tr.again")}
+                </Button>
+              )}
             </div>
           </div>
         ) : null}

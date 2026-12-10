@@ -11,6 +11,7 @@ import {
   type TrainingLevel,
   type TrainingResult,
 } from "@/lib/training/exercises";
+import { patternTier } from "@/lib/training/tiers";
 import { cn } from "@/lib/utils";
 
 type Phase = "ready" | "show" | "recall" | "result";
@@ -18,13 +19,16 @@ type Phase = "ready" | "show" | "recall" | "result";
 /** Tiles light up one at a time. Tap them back in the same order. */
 export function PatternGame({
   level,
+  tier,
   onFinish,
 }: {
   level: TrainingLevel;
+  /** Climb mode: when set, the difficulty comes from this tier instead of the level. */
+  tier?: number;
   onFinish: (result: TrainingResult) => void;
 }) {
   const { t } = useI18n();
-  const cfg = PATTERN_LEVELS[level];
+  const cfg = tier ? patternTier(tier) : PATTERN_LEVELS[level];
   const [round, setRound] = useState(0);
   const [paths] = useState(() => cfg.lengths.map((n) => makePath(cfg.size, n)));
   const [phase, setPhase] = useState<Phase>("ready");
