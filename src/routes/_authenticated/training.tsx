@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { PageHeader } from "@/components/common/PageHeader";
 import { IllustrationContainer } from "@/components/common/IllustrationContainer";
+import { DailyWorkout } from "@/components/training/DailyWorkout";
 import { TrainingDialog } from "@/components/training/TrainingDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -265,6 +266,7 @@ function TrainingCard({
 function TrainingPage() {
   const { t } = useI18n();
   const [active, setActive] = useState<TrainingCategoryId | null>(null);
+  const [daily, setDaily] = useState<{ id: TrainingCategoryId; tier: number } | null>(null);
   const user = useSessionUser();
   const { data: activity } = useQuery(activityQuery(user.id));
   return (
@@ -276,6 +278,8 @@ function TrainingPage() {
         accent="mint"
         description={t("tr.desc")}
       />
+
+      <DailyWorkout onStart={(id, tier) => setDaily({ id, tier })} />
 
       <ol className="flex flex-wrap items-center gap-2 sm:gap-3" aria-label={t("tr.howAria")}>
         {howItWorks.map((step, i) => (
@@ -306,6 +310,14 @@ function TrainingPage() {
         ))}
       </div>
       <TrainingDialog categoryId={active} onClose={() => setActive(null)} />
+      {daily ? (
+        <TrainingDialog
+          key={`${daily.id}-${daily.tier}`}
+          categoryId={daily.id}
+          daily={{ tier: daily.tier }}
+          onClose={() => setDaily(null)}
+        />
+      ) : null}
     </div>
   );
 }

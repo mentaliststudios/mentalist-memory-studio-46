@@ -1,10 +1,12 @@
 import {
+  CalendarCheck,
   Castle,
   Clock,
   Crown,
   Flame,
   Gem,
   Medal,
+  Mountain,
   Repeat,
   Star,
   Target,
@@ -25,7 +27,9 @@ export type Metric =
   | "days"
   | "minutes"
   | "reviews"
-  | "perfect";
+  | "perfect"
+  | "daily"
+  | "tier";
 
 export interface AchievementDef {
   id: string;
@@ -55,6 +59,12 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: "reviews-100", metric: "reviews", target: 100, icon: Repeat, accent: "sun" },
   { id: "perfect-1", metric: "perfect", target: 1, icon: Gem, accent: "brand" },
   { id: "perfect-10", metric: "perfect", target: 10, icon: Crown, accent: "sun" },
+  { id: "daily-1", metric: "daily", target: 1, icon: CalendarCheck, accent: "mint" },
+  { id: "daily-7", metric: "daily", target: 7, icon: CalendarCheck, accent: "sun" },
+  { id: "daily-30", metric: "daily", target: 30, icon: CalendarCheck, accent: "blush" },
+  { id: "tier-5", metric: "tier", target: 5, icon: Mountain, accent: "brand" },
+  { id: "tier-10", metric: "tier", target: 10, icon: Mountain, accent: "sun" },
+  { id: "tier-20", metric: "tier", target: 20, icon: Mountain, accent: "blush" },
 ];
 
 export interface AchievementState extends AchievementDef {
@@ -80,6 +90,8 @@ export function metricValues(
     perfect: activity.sessions.filter(
       (s) => (s.total_items ?? 0) > 0 && s.correct_items === s.total_items,
     ).length,
+    daily: summary.dailyDays,
+    tier: summary.bestTier,
   };
 }
 

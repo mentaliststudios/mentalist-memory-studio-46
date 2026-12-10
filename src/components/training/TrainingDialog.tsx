@@ -20,6 +20,7 @@ import { useSessionUser } from "@/lib/auth/use-session-user";
 import { Stars } from "@/components/training/Stars";
 import { activityQuery } from "@/lib/data/activity";
 import { bestByLevel, CLEAR_PERCENT, recommendedLevel, starsFor } from "@/lib/training/mastery";
+import { dailyLabel } from "@/lib/training/daily";
 import { highestTierCleared, nextTier, tierLabel } from "@/lib/training/tiers";
 import { useSaveTraining } from "@/lib/data/training";
 import { trainingText } from "@/lib/i18n/content";
@@ -45,16 +46,19 @@ const games: Record<TrainingCategoryId, Game> = {
 interface TrainingDialogProps {
   categoryId: TrainingCategoryId | null;
   onClose: () => void;
+  /** Opens straight into today's Daily workout game at this tier. */
+  daily?: { tier: number };
 }
 
 type Stage =
   | { name: "level" }
-  | { name: "play"; level: TrainingLevel; tier?: number; startedAt: Date }
+  | { name: "play"; level: TrainingLevel; tier?: number; daily?: boolean; startedAt: Date }
   | {
       name: "done";
       level: TrainingLevel;
       /** Set when this was a Climb mode run. */
       tier?: number;
+      daily?: boolean;
       startedAt: Date;
       result: TrainingResult;
       /** The best score at this level before this run (undefined = first time). */
@@ -62,11 +66,15 @@ type Stage =
     };
 
 /** Level picker, the exercise, then a summary. A finished session is saved to progress. */
-export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
+export function TrainingDialog({ categoryId, onClose, daily }: TrainingDialogProps) {
   const { t, tt } = useI18n();
   const user = useSessionUser();
   const save = useSaveTraining(user.id);
-  const [stage, setStage] = useState<Stage>({ name: "level" });
+  const [stage, setStage] = useState<Stage>(() =>
+    daily
+      ? { name: "play", level: "Beginner", tier: daily.tier, daily: true, startedAt: new Date() }
+      : { name: "level" },
+  );
   const [run, setRun] = useState(0);
   const { data: activity } = useQuery(activityQuery(user.id));
   const best = useMemo(
@@ -91,12 +99,30 @@ export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
     onClose();
   };
 
-  const finish = (level: TrainingLevel, startedAt: Date, result: TrainingResult, tier?: number) => {
-    setStage({ name: "done", level, tier, startedAt, result, previousBest: best[level] });
+  /** What is stored as the difficulty: a fixed level, "Tier N" (Climb) or "Daily N". */
+  const savedLabel = (level: TrainingLevel, tier?: number, isDaily?: boolean) =>
+    tier ? (isDaily ? dailyLabel(tier) : tierLabel(tier)) : level;
+
+  const finish = (
+    level: TrainingLevel,
+    startedAt: Date,
+    result: TrainingResult,
+    tier?: number,
+    isDaily?: boolean,
+  ) => {
+    setStage({
+      name: "done",
+      level,
+      tier,
+      daily: isDaily,
+      startedAt,
+      result,
+      previousBest: best[level],
+    });
     if (categoryId) {
       save.mutate({
         activityKey: categoryId,
-        level: tier ? tierLabel(tier) : level,
+        level: savedLabel(level, tier, isDaily),
         startedAt,
         result,
       });
@@ -180,7 +206,9 @@ export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
             key={run}
             level={stage.level}
             tier={stage.tier}
-            onFinish={(result) => finish(stage.level, stage.startedAt, result, stage.tier)}
+            onFinish={(result) =>
+              finish(stage.level, stage.startedAt, result, stage.tier, stage.daily)
+            }
           />
         ) : null}
 
@@ -196,7 +224,9 @@ export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
                   : tt(`level.${stage.level}`, stage.level),
               })}
             </p>
-            {stage.tier ? (
+            {stage.daily ? (
+              <p className="text-sm font-bold text-primary">{t("tr.daily.saved")}</p>
+            ) : stage.tier ? (
               <p className="text-sm font-bold text-primary">
                 {percent(stage.result.correct, stage.result.total) >= CLEAR_PERCENT
                   ? t("tr.climb.up", { n: stage.tier })
@@ -228,7 +258,7 @@ export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
                     categoryId &&
                     save.mutate({
                       activityKey: categoryId,
-                      level: stage.level,
+                      level: savedLabel(stage.level, stage.tier, stage.daily),
                       startedAt: stage.startedAt,
                       result: stage.result,
                     })
@@ -237,7 +267,7 @@ export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
                   {t("tr.retry")}
                 </Button>
               ) : null}
-              {stage.tier ? (
+              {stage.tier && !stage.daily ? (
                 <Button
                   onClick={() =>
                     startClimb(
@@ -253,10 +283,10 @@ export function TrainingDialog({ categoryId, onClose }: TrainingDialogProps) {
                     : t("tr.climb.retry", { n: stage.tier })}
                 </Button>
               ) : null}
-              <Button variant={stage.tier ? "soft" : "default"} onClick={close}>
+              <Button variant={stage.tier && !stage.daily ? "soft" : "default"} onClick={close}>
                 {t("pal.rc.done")}
               </Button>
-              {stage.tier ? null : (
+              {stage.tier || stage.daily ? null : (
                 <Button variant="soft" onClick={reset}>
                   {t("tr.again")}
                 </Button>
