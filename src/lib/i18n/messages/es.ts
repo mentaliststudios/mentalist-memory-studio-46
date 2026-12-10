@@ -13,6 +13,14 @@ export const es: Messages = {
     "Tu propio mazo para lo que quieras conservar: datos, palabras, fechas, fórmulas. Las tarjetas vuelven justo antes de que las olvides.",
   "fc.tab.cards": "Mis tarjetas",
   "fc.tab.review": "Repasar",
+  "fc.gen.open": "Crear tarjetas desde apuntes",
+  "fc.gen.title": "Crea tarjetas desde tus apuntes",
+  "fc.gen.text":
+    "Pega apuntes o un texto. Las líneas como «Pregunta? Respuesta» o «Término: significado» se vuelven tarjetas; las demás frases se vuelven tarjetas de completar.",
+  "fc.gen.label": "Tus apuntes",
+  "fc.gen.preview": "Tarjetas por crear",
+  "fc.gen.none":
+    "Aún no hay tarjetas. Prueba líneas como «Término: significado» o frases más largas.",
   "fc.goCards": "Ir a mis tarjetas",
   "nav.assistant": "Asistente",
   "nav.progress": "Progreso",

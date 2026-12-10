@@ -13,6 +13,14 @@ export const pt: Messages = {
     "Seu próprio baralho para o que quiser guardar: fatos, palavras, datas, fórmulas. Os cartões voltam pouco antes de você esquecer.",
   "fc.tab.cards": "Meus cartões",
   "fc.tab.review": "Revisar",
+  "fc.gen.open": "Criar cartões a partir de anotações",
+  "fc.gen.title": "Crie cartões a partir das suas anotações",
+  "fc.gen.text":
+    "Cole anotações ou um texto. Linhas como “Pergunta? Resposta” ou “Termo: significado” viram cartões; as demais frases viram cartões de completar.",
+  "fc.gen.label": "Suas anotações",
+  "fc.gen.preview": "Cartões a criar",
+  "fc.gen.none":
+    "Nenhum cartão ainda. Tente linhas como “Termo: significado” ou frases mais longas.",
   "fc.goCards": "Ir para meus cartões",
   "nav.assistant": "Assistente",
   "nav.progress": "Progresso",

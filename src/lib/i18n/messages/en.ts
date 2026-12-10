@@ -12,6 +12,13 @@ export const en = {
     "Your own deck for anything you want to keep: facts, words, dates, formulas. Cards come back right before you would forget them.",
   "fc.tab.cards": "My cards",
   "fc.tab.review": "Review",
+  "fc.gen.open": "Make cards from notes",
+  "fc.gen.title": "Make cards from your notes",
+  "fc.gen.text":
+    "Paste notes or a text. Lines like “Question? Answer” or “Term: meaning” become cards; other sentences become fill-in-the-blank cards.",
+  "fc.gen.label": "Your notes",
+  "fc.gen.preview": "Cards to create",
+  "fc.gen.none": "No cards found yet. Try lines like “Term: meaning” or longer sentences.",
   "fc.goCards": "Go to my cards",
   "nav.assistant": "Assistant",
   "nav.progress": "Progress",
