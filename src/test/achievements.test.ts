@@ -16,6 +16,8 @@ const zero: MetricValues = {
   minutes: 0,
   reviews: 0,
   perfect: 0,
+  daily: 0,
+  tier: 0,
 };
 
 describe("achievements", () => {
