@@ -65,6 +65,19 @@ export function namesTier(tier: number) {
   };
 }
 
+export function matchTier(tier: number) {
+  return { pairs: clamp(3 + Math.ceil(tier / 2), 4, 15) };
+}
+
+export function missingTier(tier: number) {
+  const count = clamp(3 + tier, 4, 16);
+  return {
+    count,
+    studyMs: clamp(3500 + count * 600 - tier * 40, 4000, 11000),
+    rounds: clamp(5 + Math.floor(tier / 4), 5, 10),
+  };
+}
+
 export const TIER_PREFIX = "Tier ";
 
 /** What is stored as the session's difficulty, e.g. "Tier 7". */
