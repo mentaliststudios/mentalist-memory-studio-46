@@ -174,6 +174,50 @@ function NamesArt() {
   );
 }
 
+function MatchArt() {
+  const faces = ["🍎", "?", "🌙", "?", "🍎", "🌙"];
+  return (
+    <div className="grid h-full place-items-center p-5">
+      <div className="grid grid-cols-3 gap-2">
+        {faces.map((f, i) => (
+          <span
+            key={i}
+            className="grid size-11 place-items-center rounded-xl bg-card text-xl font-extrabold text-mint-foreground shadow-soft sm:size-12"
+          >
+            {f}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MissingArt() {
+  const { tt } = useI18n();
+  const words = tt("art.words", "lantern|violin|maple|comet|harbor").split("|").slice(0, 4);
+  return (
+    <div className="flex h-full flex-wrap content-center items-center justify-center gap-2 p-5">
+      {words.map((w, i) =>
+        i === 2 ? (
+          <span
+            key={w}
+            className="rounded-lg border-2 border-dashed border-blush-foreground/50 px-6 py-1.5 text-sm font-bold text-blush-foreground"
+          >
+            ?
+          </span>
+        ) : (
+          <span
+            key={w}
+            className="rounded-lg bg-card px-3 py-1.5 text-sm font-bold text-blush-foreground shadow-soft"
+          >
+            {w}
+          </span>
+        ),
+      )}
+    </div>
+  );
+}
+
 const art: Record<TrainingCategoryId, () => React.JSX.Element> = {
   visual: VisualMemoryArt,
   sequence: SequenceArt,
@@ -181,6 +225,8 @@ const art: Record<TrainingCategoryId, () => React.JSX.Element> = {
   association: AssociationArt,
   pattern: PatternArt,
   names: NamesArt,
+  match: MatchArt,
+  missing: MissingArt,
 };
 
 function TrainingCard({

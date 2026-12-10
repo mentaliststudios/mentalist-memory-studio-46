@@ -237,6 +237,15 @@ export const contentPT: Record<string, string> = {
     "Conheça algumas pessoas, lembre o que cada uma faz e ligue nomes a profissões.",
   "train.names.skill0": "Nomes",
   "train.names.skill1": "Ligações",
+  "train.match.name": "Pares de cartas",
+  "train.match.description":
+    "Vire as cartas de duas em duas e encontre todos os pares com o mínimo de erros.",
+  "train.match.skill0": "Memória de posição",
+  "train.match.skill1": "Estratégia",
+  "train.missing.name": "O que sumiu?",
+  "train.missing.description": "Estude um grupo de palavras. Uma desaparece: descubra qual foi.",
+  "train.missing.skill0": "Observação",
+  "train.missing.skill1": "Lembrança",
   "pool.jobs":
     "padeiro|piloto|professor|enfermeiro|cozinheiro|fazendeiro|pintor|cantor|médico|encanador|motorista|dançarino|escritor|alfaiate|pescador|jardineiro|carpinteiro|bombeiro|dentista|juiz|advogado|mecânico|músico|fotógrafo|marinheiro|cientista|soldado|garçom|açougueiro|caixa|eletricista|engenheiro|ator|arquiteto|barbeiro|faxineiro|palhaço|detetive|florista|guarda|joalheiro|bibliotecário|mineiro|farmacêutico|poeta|oleiro|carteiro|pastor|cirurgião",
   "art.names": "Ana|padeira",

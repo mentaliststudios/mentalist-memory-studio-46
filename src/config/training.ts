@@ -1,4 +1,14 @@
-import { Eye, Grid3x3, Link2, ListOrdered, Users, WholeWord, type LucideIcon } from "lucide-react";
+import {
+  CircleHelp,
+  Copy,
+  Eye,
+  Grid3x3,
+  Link2,
+  ListOrdered,
+  Users,
+  WholeWord,
+  type LucideIcon,
+} from "lucide-react";
 
 import type { Accent } from "@/lib/accents";
 
@@ -8,7 +18,9 @@ export type TrainingCategoryId =
   | "words"
   | "association"
   | "pattern"
-  | "names";
+  | "names"
+  | "match"
+  | "missing";
 
 export interface TrainingCategory {
   id: TrainingCategoryId;
@@ -68,6 +80,22 @@ export const trainingCategories: TrainingCategory[] = [
     skills: ["Names", "Linking"],
     icon: Users,
     accent: "brand",
+  },
+  {
+    id: "match",
+    name: "Card Match",
+    description: "Flip the cards two at a time and find every pair with as few misses as you can.",
+    skills: ["Position memory", "Strategy"],
+    icon: Copy,
+    accent: "mint",
+  },
+  {
+    id: "missing",
+    name: "What's Missing?",
+    description: "Study a set of words. One disappears: spot which one it was.",
+    skills: ["Observation", "Recall"],
+    icon: CircleHelp,
+    accent: "blush",
   },
 ];
 
