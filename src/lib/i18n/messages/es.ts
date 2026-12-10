@@ -1223,6 +1223,11 @@ export const es: Messages = {
   "iq.newBest": "¡Nuevo récord!",
   "iq.resultNote":
     "Una escala de práctica, corregida por los aciertos por suerte (responder al azar da cerca de 0). No es una puntuación de CI ni se compara con otras personas. Tus resultados se guardan solo en este navegador.",
+  "iq.share": "Compartir mi resultado",
+  "iq.shareText": "Mi puntuación mental en Mentalist: {score}. ¿Puedes superarla?",
+  "iq.shareSaved": "Imagen guardada",
+  "iq.shareError": "No se pudo crear la imagen",
+  "iq.shareFooter": "Una prueba de memoria y razonamiento, no un test de CI clínico",
   "iq.eyebrow": "Test",
   "iq.title": "Test de CI",
   "legal.back": "Volver a iniciar sesión",

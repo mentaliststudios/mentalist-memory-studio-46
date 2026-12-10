@@ -1191,6 +1191,11 @@ export const en = {
   "iq.newBest": "New best!",
   "iq.resultNote":
     "A practice scale, corrected for lucky guesses (random answers score about 0). It is not an IQ score and is not compared with other people. Your results are saved only in this browser.",
+  "iq.share": "Share my result",
+  "iq.shareText": "My Mentalist brain score: {score}. Can you beat it?",
+  "iq.shareSaved": "Image saved",
+  "iq.shareError": "Could not create the image",
+  "iq.shareFooter": "A memory and thinking check, not a clinical IQ test",
   "iq.eyebrow": "Test",
   "iq.title": "IQ Test",
   "legal.back": "Back to sign in",
