@@ -223,9 +223,9 @@ export const contentES: Record<string, string> = {
   "train.association.skill0": "Vincular",
   "train.association.skill1": "Creatividad",
   "pool.words":
-    "linterna|violín|arce|cometa|puerto|almohada|ancla|botón|prado|vela|pimienta|escalera|mármol|orquídea|montura|trueno|nuez|halcón|manta|brújula|delfín|pluma|glaciar|martillo|isla|selva|tetera|limón|imán|aguja|ostra|lápiz|cuarzo|cinta|araña|túnel|terciopelo|ventana|yogur|cremallera",
+    "linterna|violín|arce|cometa|puerto|almohada|ancla|botón|prado|vela|pimienta|escalera|mármol|orquídea|montura|trueno|nuez|halcón|manta|brújula|delfín|pluma|glaciar|martillo|isla|selva|tetera|limón|imán|aguja|ostra|lápiz|cuarzo|cinta|araña|túnel|terciopelo|ventana|yogur|cremallera|paraguas|castillo|espejo|arcoíris|zanahoria|puente|nube|libélula|elefante|fuente|jardín|guitarra|casco|miel|iceberg|chaqueta|llave|lámpara|faro|montaña|seta|collar|océano|loro|melocotón|pingüino|pirámide|conejo|río|cohete|velero|tijeras|sombra|muñeco de nieve|girasol|espada|telescopio|tigre|tractor|tortuga|jarrón|volcán|cascada|ballena|mago|cubo|botella|pan|escoba|mariposa|cactus|cámara|canoa|queso|reloj|coco|corona|diamante|puerta|tambor|águila|sobre|bandera|tenedor|rana|jirafa|globo|sombrero|erizo|caballo|canguro|caballero|hoja|biblioteca|león|mapa|medalla|luna|nido|cuaderno|cebolla|búho|pincel|palmera|perla|piano|piña|pirata|planeta|calabaza|rompecabezas|rosa|sierra|bufanda|concha|escudo|pala|caracol|nieve|sofá|cuchara|estrella|fresa|maleta|sol|cisne|mesa|tienda|tomate|torre|tren|tesoro|trompeta|unicornio|violeta|reloj de pulsera|rueda|molino|lobo|cebra|acordeón|campana|caramelo|chimenea|galleta|desierto|hogar|flauta|fantasma|hamaca",
   "pool.pairs":
-    "Canguro~Reloj de bolsillo|Cuchara~Trueno|Faro~Plátano|Piano~Glaciar|Bufanda~Cohete|Cactus~Violín|Ancla~Tortita|Telescopio~Sándwich|Bicicleta~Volcán|Almohada~Dragón|Brújula~Limón|Escalera~Pulpo",
+    "Canguro~Reloj de bolsillo|Cuchara~Trueno|Faro~Plátano|Piano~Glaciar|Bufanda~Cohete|Cactus~Violín|Ancla~Tortita|Telescopio~Sándwich|Bicicleta~Volcán|Almohada~Dragón|Brújula~Limón|Escalera~Pulpo|Pingüino~Trombón|Luna~Espagueti|Cebra~Paraguas|Castillo~Zapatilla|Robot~Piña|Ballena~Lámpara de araña|Tigre~Máquina de escribir|Muñeco de nieve~Guitarra|Pirata~Cepillo de dientes|Elefante~Globo|Arcoíris~Martillo|Dinosaurio~Tetera|Sirena~Calculadora|León~Pincel|Jirafa~Maleta|Montaña~Rosquilla|Rana~Corona|Vela~Submarino|Caballero~Pizza|Delfín~Reloj|Nube~Tenedor|Oso~Monopatín|Camello~Micrófono|Astronauta~Zanahoria|Tortuga~Lámpara|Cometa~Queso|Caracol~Casco|Zorro~Teléfono|Loro~Sofá|Puente~Fresa|Cisne~Llave inglesa|Vaca~Montaña rusa|Tractor~Flamenco|Seta~Campana|Medusa~Estantería|Tren~Calabaza|Pavo real~Sartén|Koala~Bañera|Águila~Galleta|Alce~Sandía|Mariquita~Tambor|Caballito de mar~Radio|Gorila~Tulipán",
   "art.words": "linterna|violín|arce|cometa|puerto",
   "train.pattern.name": "Camino de patrones",
   "train.pattern.description":
@@ -238,7 +238,7 @@ export const contentES: Record<string, string> = {
   "train.names.skill0": "Nombres",
   "train.names.skill1": "Vínculos",
   "pool.jobs":
-    "panadero|piloto|maestro|enfermero|cocinero|granjero|pintor|cantante|médico|fontanero|conductor|bailarín|escritor|sastre|pescador|jardinero",
+    "panadero|piloto|maestro|enfermero|cocinero|granjero|pintor|cantante|médico|fontanero|conductor|bailarín|escritor|sastre|pescador|jardinero|carpintero|bombero|dentista|juez|abogado|mecánico|músico|fotógrafo|marinero|científico|soldado|camarero|carnicero|cajero|electricista|ingeniero|actor|arquitecto|barbero|limpiador|payaso|detective|florista|guardia|joyero|bibliotecario|minero|farmacéutico|poeta|alfarero|cartero|pastor|cirujano",
   "art.names": "Ana|panadera",
   "art.pair": "Canguro|Reloj de bolsillo",
   "lesson.memory-palace.title": "Palacio de la memoria",
