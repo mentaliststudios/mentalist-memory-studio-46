@@ -1,3 +1,5 @@
+import { DailyGoalCard } from "@/components/dashboard/DailyGoalCard";
+import { WeeklySummaryCard } from "@/components/dashboard/WeeklySummaryCard";
 import { FeaturedChallenges } from "@/components/dashboard/FeaturedChallenges";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -38,8 +40,10 @@ import { accentStyles, type Accent } from "@/lib/accents";
 import { useSessionUser } from "@/lib/auth/use-session-user";
 import { activityQuery, type ActivitySnapshot } from "@/lib/data/activity";
 import { myProfileQuery } from "@/lib/data/profile";
-import { formatDuration, formatShortDate, weekKeys } from "@/lib/data/stats";
+import { currentStreak, formatDuration, formatShortDate, weekKeys } from "@/lib/data/stats";
 import { summarizePractice } from "@/lib/data/summary";
+import { freezeStore } from "@/lib/goals/freeze";
+import { weeklySummary } from "@/lib/goals/weekly";
 import { weekdayLabels } from "@/lib/i18n/format";
 import { useI18n } from "@/lib/i18n/preferences";
 import type { MessageKey } from "@/lib/i18n";
@@ -145,6 +149,16 @@ function DashboardPage() {
   const timeZone = profile?.timezone ?? "UTC";
   const summary = useMemo(() => summarizePractice(activity, timeZone), [activity, timeZone]);
   const week = weekKeys(summary.today);
+  const [frozen] = freezeStore.useValue();
+  // A frozen day keeps the streak alive; it does not count as a practice day anywhere else.
+  const streak = useMemo(
+    () => currentStreak(new Set([...summary.practiceDays.keys(), ...frozen]), summary.today),
+    [summary, frozen],
+  );
+  const weekly = useMemo(
+    () => weeklySummary(activity.sessions, timeZone, summary.today),
+    [activity, timeZone, summary.today],
+  );
   const entries = recentEntries(activity, t, tt);
   const firstName = profile?.display_name?.trim().split(/\s+/)[0] ?? null;
   const hasSessions = summary.sessionCount > 0;
@@ -154,7 +168,7 @@ function DashboardPage() {
   return (
     <div className="space-y-10 md:space-y-12">
       <StreakHero
-        current={summary.currentStreak}
+        current={streak}
         longest={summary.longestStreak}
         practicedToday={summary.practiceDays.has(summary.today)}
         hasSessions={hasSessions}
@@ -167,6 +181,15 @@ function DashboardPage() {
           };
         })}
       />
+
+      <div className="grid gap-5 md:grid-cols-2">
+        <DailyGoalCard
+          done={summary.practiceDays.get(summary.today) ?? 0}
+          today={summary.today}
+          practicedDays={new Set(summary.practiceDays.keys())}
+        />
+        <WeeklySummaryCard {...weekly} />
+      </div>
 
       <LevelCard info={level} />
 
