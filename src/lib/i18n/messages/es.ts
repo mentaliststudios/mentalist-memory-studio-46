@@ -174,6 +174,17 @@ export const es: Messages = {
   "dash.qa.training.title": "Empezar el entrenamiento de memoria",
   "dash.qa.training.text": "Ejercicios cortos y enfocados para tu recuerdo.",
   "dash.qa.techniques.title": "Explorar técnicas",
+  "dash.feat.title": "Ponte a prueba",
+  "dash.feat.iq.badge": "Test gratuito",
+  "dash.feat.iq.title": "Test de CI",
+  "dash.feat.iq.text":
+    "Cinco partes cortas inspiradas en pruebas oficiales: lógica, patrones, memoria y velocidad. Mira dónde estás.",
+  "dash.feat.iq.cta": "Hacer el test",
+  "dash.feat.skills.badge": "Avance",
+  "dash.feat.skills.title": "Mentalist Skills",
+  "dash.feat.skills.text":
+    "Observación, cálculo mental y pensamiento rápido: las habilidades de un mentalista. Avances dentro, más pronto.",
+  "dash.feat.skills.cta": "Ver avances",
   "dash.qa.techniques.text": "Aprende los métodos que usan los campeones de memoria.",
   "dash.daily": "Práctica diaria",
   "dash.dailyTitle": "Un poco cada día llega muy lejos",

@@ -1,9 +1,7 @@
 import {
   Castle,
-  Eye,
   House,
   Lightbulb,
-  Puzzle,
   Sparkles,
   Target,
   TrendingUp,
@@ -41,18 +39,4 @@ export const primaryNavigation: NavigationEntry[] = [
   { titleKey: "nav.training", shortKey: "nav.short.training", to: "/training", icon: Target },
   { titleKey: "nav.assistant", shortKey: "nav.short.assistant", to: "/assistant", icon: Sparkles },
   { titleKey: "nav.progress", shortKey: "nav.short.progress", to: "/progress", icon: TrendingUp },
-];
-
-export type SecondaryPath = "/skills" | "/iq-test";
-
-export interface SecondaryEntry {
-  titleKey: MessageKey;
-  to: SecondaryPath;
-  icon: LucideIcon;
-}
-
-/** Sections that are planned but not built yet; reachable from the sidebar and the account menu. */
-export const secondaryNavigation: SecondaryEntry[] = [
-  { titleKey: "nav.skills", to: "/skills", icon: Eye },
-  { titleKey: "nav.iq", to: "/iq-test", icon: Puzzle },
 ];

@@ -168,6 +168,17 @@ export const en = {
   "dash.qa.training.title": "Start Memory Training",
   "dash.qa.training.text": "Short, focused exercises for your recall.",
   "dash.qa.techniques.title": "Explore Techniques",
+  "dash.feat.title": "Challenge yourself",
+  "dash.feat.iq.badge": "Free test",
+  "dash.feat.iq.title": "IQ Test",
+  "dash.feat.iq.text":
+    "Five short parts inspired by official tests: logic, patterns, memory and speed. See where you stand.",
+  "dash.feat.iq.cta": "Take the test",
+  "dash.feat.skills.badge": "Preview",
+  "dash.feat.skills.title": "Mentalist Skills",
+  "dash.feat.skills.text":
+    "Observation, mental maths and quick thinking: the skills of a mentalist. Previews inside, more coming.",
+  "dash.feat.skills.cta": "See previews",
   "dash.qa.techniques.text": "Learn the methods memory champions use.",
   "dash.daily": "Daily practice",
   "dash.dailyTitle": "A little every day goes a long way",
