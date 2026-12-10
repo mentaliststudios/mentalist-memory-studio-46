@@ -12,19 +12,22 @@ import {
   type TrainingResult,
 } from "@/lib/training/exercises";
 import { useI18n } from "@/lib/i18n/preferences";
+import { visualTier } from "@/lib/training/tiers";
 import { cn } from "@/lib/utils";
 
 type Phase = "ready" | "show" | "recall" | "result";
 
 interface GameProps {
   level: TrainingLevel;
+  /** Climb mode: when set, the difficulty comes from this tier instead of the level. */
+  tier?: number;
   onFinish: (result: TrainingResult) => void;
 }
 
 /** A grid flashes some squares; tap the ones you saw. Wrong taps cancel right ones. */
-export function VisualGame({ level, onFinish }: GameProps) {
+export function VisualGame({ level, tier, onFinish }: GameProps) {
   const { t } = useI18n();
-  const cfg = VISUAL_LEVELS[level];
+  const cfg = tier ? visualTier(tier) : VISUAL_LEVELS[level];
   const [round, setRound] = useState(0);
   const [targets, setTargets] = useState(() =>
     Array.from({ length: cfg.rounds }, () => pickCells(cfg.size, cfg.lit)),
@@ -98,7 +101,8 @@ export function VisualGame({ level, onFinish }: GameProps) {
                     })}
                     onClick={() => toggle(cell)}
                     className={cn(
-                      "size-12 rounded-xl border-2 transition-colors duration-150 sm:size-14",
+                      cfg.size >= 6 ? "size-9 sm:size-12" : "size-12 sm:size-14",
+                      "rounded-xl border-2 transition-colors duration-150",
                       lit ? "border-primary bg-primary shadow-glow" : "border-border bg-card",
                       wrong && "border-destructive bg-destructive/40",
                       phase === "result" && isPicked && isTarget && "ring-2 ring-foreground/60",

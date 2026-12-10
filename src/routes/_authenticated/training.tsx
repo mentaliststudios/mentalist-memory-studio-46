@@ -18,6 +18,7 @@ import { trainingText } from "@/lib/i18n/content";
 import { Stars } from "@/components/training/Stars";
 import { useSessionUser } from "@/lib/auth/use-session-user";
 import { activityQuery } from "@/lib/data/activity";
+import { highestTierCleared } from "@/lib/training/tiers";
 import {
   LEVEL_ORDER,
   MAX_STARS,
@@ -184,10 +185,12 @@ const art: Record<TrainingCategoryId, () => React.JSX.Element> = {
 function TrainingCard({
   category,
   best,
+  cleared,
   onStart,
 }: {
   category: TrainingCategory;
   best: BestByLevel;
+  cleared: number;
   onStart: (id: TrainingCategoryId) => void;
 }) {
   const { t, tt } = useI18n();
@@ -243,6 +246,9 @@ function TrainingCard({
           <p className="mt-2 text-xs font-semibold text-muted-foreground">
             {t("tr.mastery", { stars: totalStars(best), max: MAX_STARS })}
           </p>
+          <p className="mt-1 text-xs font-bold text-primary">
+            {cleared ? t("tr.climb.best", { n: cleared }) : t("tr.climb.none")}
+          </p>
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
@@ -294,6 +300,7 @@ function TrainingPage() {
             key={c.id}
             category={c}
             best={activity ? bestByLevel(activity.sessions, c.id) : {}}
+            cleared={activity ? highestTierCleared(activity.sessions, c.id) : 0}
             onStart={setActive}
           />
         ))}

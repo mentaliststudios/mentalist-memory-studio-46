@@ -12,19 +12,23 @@ import {
   type TrainingLevel,
   type TrainingResult,
 } from "@/lib/training/exercises";
+import { sequenceTier } from "@/lib/training/tiers";
 
 type Phase = "ready" | "show" | "recall" | "result";
 
 /** Digits appear one at a time. Type them back, or backwards on the Advanced level. */
 export function SequenceGame({
   level,
+  tier,
   onFinish,
 }: {
   level: TrainingLevel;
+  /** Climb mode: when set, the difficulty comes from this tier instead of the level. */
+  tier?: number;
   onFinish: (result: TrainingResult) => void;
 }) {
   const { t } = useI18n();
-  const cfg = SEQUENCE_LEVELS[level];
+  const cfg = tier ? sequenceTier(tier) : SEQUENCE_LEVELS[level];
   const [round, setRound] = useState(0);
   const [sequences, setSequences] = useState(() => cfg.lengths.map((n) => makeSequence(n)));
   const [phase, setPhase] = useState<Phase>("ready");

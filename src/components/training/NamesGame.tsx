@@ -14,6 +14,7 @@ import {
   type TrainingLevel,
   type TrainingResult,
 } from "@/lib/training/exercises";
+import { namesTier } from "@/lib/training/tiers";
 import { cn } from "@/lib/utils";
 
 type Phase = "ready" | "study" | "quiz";
@@ -21,13 +22,16 @@ type Phase = "ready" | "study" | "quiz";
 /** Study who does what, then pick each person's job from four choices. */
 export function NamesGame({
   level,
+  tier,
   onFinish,
 }: {
   level: TrainingLevel;
+  /** Climb mode: when set, the difficulty comes from this tier instead of the level. */
+  tier?: number;
   onFinish: (result: TrainingResult) => void;
 }) {
   const { t, tt } = useI18n();
-  const cfg = NAME_LEVELS[level];
+  const cfg = tier ? namesTier(tier) : NAME_LEVELS[level];
   const jobs = useMemo(() => jobPool(tt), [tt]);
   const [round, setRound] = useState(0);
   const [groups] = useState(() =>

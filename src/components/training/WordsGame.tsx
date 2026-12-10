@@ -15,6 +15,7 @@ import {
 } from "@/lib/training/exercises";
 import { useI18n } from "@/lib/i18n/preferences";
 import { wordPool } from "@/lib/i18n/content";
+import { wordsTier } from "@/lib/training/tiers";
 import { cn } from "@/lib/utils";
 
 type Phase = "ready" | "study" | "recall" | "result";
@@ -22,13 +23,16 @@ type Phase = "ready" | "study" | "recall" | "result";
 /** Study a list, then write what you remember. Advanced asks for the list backwards. */
 export function WordsGame({
   level,
+  tier,
   onFinish,
 }: {
   level: TrainingLevel;
+  /** Climb mode: when set, the difficulty comes from this tier instead of the level. */
+  tier?: number;
   onFinish: (result: TrainingResult) => void;
 }) {
   const { t, tt } = useI18n();
-  const cfg = WORD_LEVELS[level];
+  const cfg = tier ? wordsTier(tier) : WORD_LEVELS[level];
   const [round, setRound] = useState(0);
   const [lists, setLists] = useState(() =>
     Array.from({ length: cfg.rounds }, () => pickWords(cfg.count, Math.random, wordPool(tt))),
