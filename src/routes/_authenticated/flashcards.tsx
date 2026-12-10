@@ -1,11 +1,12 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Layers } from "lucide-react";
+import { Layers, Wand2 } from "lucide-react";
 import { useState } from "react";
 
 import { EmptyState } from "@/components/common/EmptyState";
 import { PageHeader } from "@/components/common/PageHeader";
 import { PageError, PageLoading } from "@/components/common/PageStatus";
+import { GenerateCardsDialog } from "@/components/methods/GenerateCardsDialog";
 import { MethodCollection } from "@/components/methods/MethodCollection";
 import { MethodReview } from "@/components/methods/MethodReview";
 import { ReviewSetup, type ReviewPlan } from "@/components/methods/ReviewSetup";
@@ -33,6 +34,7 @@ function FlashcardsPage() {
   const { data: items } = useSuspenseQuery(methodItemsQuery(user.id, FLASHCARDS_ID));
   const spec = spaceText(tt, FLASHCARDS_ID, flashcardsSpace);
   const [tab, setTab] = useState("collection");
+  const [generating, setGenerating] = useState(false);
   // The deck is captured when a review starts, so saving results doesn't reshuffle it mid-way.
   const [plan, setPlan] = useState<ReviewPlan | null>(null);
   const due = items.filter((i) => isDue(i));
@@ -45,6 +47,19 @@ function FlashcardsPage() {
         icon={Layers}
         accent="mint"
         description={t("fc.desc")}
+      />
+
+      <div className="flex flex-wrap gap-2">
+        <Button variant="soft" onClick={() => setGenerating(true)}>
+          <Wand2 aria-hidden="true" /> {t("fc.gen.open")}
+        </Button>
+      </div>
+      <GenerateCardsDialog
+        userId={user.id}
+        techniqueId={FLASHCARDS_ID}
+        open={generating}
+        savedCount={items.length}
+        onClose={() => setGenerating(false)}
       />
 
       <Tabs
