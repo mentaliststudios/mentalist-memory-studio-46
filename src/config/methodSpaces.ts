@@ -189,4 +189,36 @@ export const methodSpaces: Record<string, MethodSpace> = {
   },
 };
 
+/** The free-form flashcard deck. Not a technique, so it lives outside methodSpaces. */
+export const FLASHCARDS_ID = "flashcards";
+
+export const flashcardsSpace: MethodSpace = {
+  noun: "card",
+  plural: "cards",
+  promptLabel: "Front (question)",
+  promptPlaceholder: "What is the capital of France?",
+  answerLabel: "Back (answer)",
+  answerPlaceholder: "Paris",
+  notesLabel: "Hint (optional)",
+  notesPlaceholder: "A tower made of iron",
+  reviewLead: "Answer from memory",
+  emptyText:
+    "Add anything you want to keep in your head: facts, words, dates, formulas. Review it a little each day.",
+  example: { prompt: "What is the capital of France?", answer: "Paris" },
+  extras: [
+    { prompt: "What is the capital of Japan?", answer: "Tokyo" },
+    { prompt: "What is the chemical symbol for gold?", answer: "Au" },
+    { prompt: "Which is the largest planet in the solar system?", answer: "Jupiter" },
+    { prompt: "Who painted the Mona Lisa?", answer: "Leonardo da Vinci" },
+    { prompt: "How do you say “hello” in Spanish?", answer: "Hola" },
+    { prompt: "What is the powerhouse of the cell?", answer: "The mitochondria" },
+    { prompt: "In what year did the Berlin Wall fall?", answer: "1989" },
+    { prompt: "What is the square root of 144?", answer: "12" },
+    { prompt: "What is the capital of Australia?", answer: "Canberra" },
+    { prompt: "At what temperature does water boil at sea level?", answer: "100 °C" },
+    { prompt: "How many continents are there?", answer: "Seven" },
+    { prompt: "What gas do plants absorb from the air?", answer: "Carbon dioxide" },
+  ],
+};
+
 export const METHOD_FIELD_MAX_LENGTH = 300;

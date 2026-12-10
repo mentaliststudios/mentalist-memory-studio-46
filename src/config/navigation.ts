@@ -1,5 +1,6 @@
 import {
   Castle,
+  Layers,
   House,
   Lightbulb,
   Sparkles,
@@ -15,6 +16,7 @@ export type NavigationPath =
   | "/memory-palace"
   | "/techniques"
   | "/training"
+  | "/flashcards"
   | "/assistant"
   | "/progress";
 
@@ -37,6 +39,12 @@ export const primaryNavigation: NavigationEntry[] = [
     icon: Lightbulb,
   },
   { titleKey: "nav.training", shortKey: "nav.short.training", to: "/training", icon: Target },
+  {
+    titleKey: "nav.flashcards",
+    shortKey: "nav.short.flashcards",
+    to: "/flashcards",
+    icon: Layers,
+  },
   { titleKey: "nav.assistant", shortKey: "nav.short.assistant", to: "/assistant", icon: Sparkles },
   { titleKey: "nav.progress", shortKey: "nav.short.progress", to: "/progress", icon: TrendingUp },
 ];

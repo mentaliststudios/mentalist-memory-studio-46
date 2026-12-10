@@ -19,6 +19,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAssistantRouteImport } from './routes/_authenticated/assistant'
 import { Route as AuthenticatedSkillsRouteImport } from './routes/_authenticated/skills'
+import { Route as AuthenticatedFlashcardsRouteImport } from './routes/_authenticated/flashcards'
 import { Route as AuthenticatedIqTestRouteImport } from './routes/_authenticated/iq-test'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedMemoryPalaceRouteImport } from './routes/_authenticated/memory-palace'
@@ -78,6 +79,11 @@ const AuthenticatedSkillsRoute = AuthenticatedSkillsRouteImport.update({
   path: '/skills',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedFlashcardsRoute = AuthenticatedFlashcardsRouteImport.update({
+  id: '/flashcards',
+  path: '/flashcards',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedIqTestRoute = AuthenticatedIqTestRouteImport.update({
   id: '/iq-test',
   path: '/iq-test',
@@ -135,6 +141,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/assistant': typeof AuthenticatedAssistantRoute
   '/skills': typeof AuthenticatedSkillsRoute
+  '/flashcards': typeof AuthenticatedFlashcardsRoute
   '/iq-test': typeof AuthenticatedIqTestRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/memory-palace': typeof AuthenticatedMemoryPalaceRoute
@@ -155,6 +162,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/assistant': typeof AuthenticatedAssistantRoute
   '/skills': typeof AuthenticatedSkillsRoute
+  '/flashcards': typeof AuthenticatedFlashcardsRoute
   '/iq-test': typeof AuthenticatedIqTestRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/memory-palace': typeof AuthenticatedMemoryPalaceRoute
@@ -177,6 +185,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/_authenticated/assistant': typeof AuthenticatedAssistantRoute
   '/_authenticated/skills': typeof AuthenticatedSkillsRoute
+  '/_authenticated/flashcards': typeof AuthenticatedFlashcardsRoute
   '/_authenticated/iq-test': typeof AuthenticatedIqTestRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/memory-palace': typeof AuthenticatedMemoryPalaceRoute
@@ -199,6 +208,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/assistant'
     | '/skills'
+    | '/flashcards'
     | '/iq-test'
     | '/dashboard'
     | '/memory-palace'
@@ -219,6 +229,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/assistant'
     | '/skills'
+    | '/flashcards'
     | '/iq-test'
     | '/dashboard'
     | '/memory-palace'
@@ -240,6 +251,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/_authenticated/assistant'
     | '/_authenticated/skills'
+    | '/_authenticated/flashcards'
     | '/_authenticated/iq-test'
     | '/_authenticated/dashboard'
     | '/_authenticated/memory-palace'
@@ -334,6 +346,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSkillsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/flashcards': {
+      id: '/_authenticated/flashcards'
+      path: '/flashcards'
+      fullPath: '/flashcards'
+      preLoaderRoute: typeof AuthenticatedFlashcardsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/iq-test': {
       id: '/_authenticated/iq-test'
       path: '/iq-test'
@@ -403,6 +422,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAssistantRoute: typeof AuthenticatedAssistantRoute
   AuthenticatedSkillsRoute: typeof AuthenticatedSkillsRoute
+  AuthenticatedFlashcardsRoute: typeof AuthenticatedFlashcardsRoute
   AuthenticatedIqTestRoute: typeof AuthenticatedIqTestRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedMemoryPalaceRoute: typeof AuthenticatedMemoryPalaceRoute
@@ -417,6 +437,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAssistantRoute: AuthenticatedAssistantRoute,
   AuthenticatedSkillsRoute: AuthenticatedSkillsRoute,
+  AuthenticatedFlashcardsRoute: AuthenticatedFlashcardsRoute,
   AuthenticatedIqTestRoute: AuthenticatedIqTestRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedMemoryPalaceRoute: AuthenticatedMemoryPalaceRoute,
