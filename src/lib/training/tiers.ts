@@ -27,21 +27,21 @@ export function sequenceTier(tier: number) {
 }
 
 export function wordsTier(tier: number) {
-  const count = clamp(5 + tier, 6, 24);
+  const count = clamp(5 + tier, 6, 40);
   return {
     count,
-    studyMs: clamp(14000 + count * 1000, 20000, 45000),
+    studyMs: clamp(14000 + count * 1000, 20000, 60000),
     backward: backwardAt(tier),
     rounds: 2,
   };
 }
 
 export function associationTier(tier: number) {
-  const pairs = clamp(3 + tier, 4, 12);
+  const pairs = clamp(3 + tier, 4, 20);
   const extra = Math.max(0, tier - 9);
   return {
     pairs,
-    studyMs: clamp(15000 + pairs * 2500 - extra * 2000, 18000, 45000),
+    studyMs: clamp(15000 + pairs * 2500 - extra * 2000, 18000, 60000),
     rounds: clamp(2 + Math.floor(extra / 3), 2, 5),
   };
 }
@@ -57,10 +57,10 @@ export function patternTier(tier: number) {
 }
 
 export function namesTier(tier: number) {
-  const people = clamp(2 + tier, 3, 12);
+  const people = clamp(2 + tier, 3, 16);
   return {
     people,
-    studyMs: clamp(10000 + people * 3000, 18000, 50000),
+    studyMs: clamp(10000 + people * 3000, 18000, 60000),
     rounds: tier >= 10 ? 3 : 2,
   };
 }
