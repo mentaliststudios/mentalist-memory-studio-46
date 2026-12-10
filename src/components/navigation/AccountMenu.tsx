@@ -1,27 +1,63 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ChevronsUpDown, LogOut, Monitor, Moon, Sun, UserRound } from "lucide-react";
+import { Check, ChevronsUpDown, LogOut, Monitor, Moon, Sun, UserRound } from "lucide-react";
+import type { ReactNode } from "react";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { secondaryNavigation } from "@/config/navigation";
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { myProfileQuery } from "@/lib/data/profile";
-import { LOCALES, LOCALE_NAMES, parseLocale } from "@/lib/i18n/locales";
+import { LOCALES, LOCALE_NAMES } from "@/lib/i18n/locales";
 import { setPreferences, useI18n } from "@/lib/i18n/preferences";
 import { useSaveRegionPreferences } from "@/lib/data/profile";
-import { parsePreference, useThemePreference } from "@/lib/theme/theme";
+import { ACCENTS, ACCENT_SWATCH, useAccent } from "@/lib/theme/accent";
+import { useThemePreference } from "@/lib/theme/theme";
 import { cn } from "@/lib/utils";
+
+const themeOptions = [
+  { value: "dark", icon: Moon, label: "menu.dark" },
+  { value: "light", icon: Sun, label: "menu.light" },
+  { value: "system", icon: Monitor, label: "menu.device" },
+] as const;
+
+function MenuGroup({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="space-y-2">
+      <p className="text-[11px] font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
+        {label}
+      </p>
+      {children}
+    </div>
+  );
+}
+
+function ChoiceButton({
+  selected,
+  onClick,
+  children,
+}: {
+  selected: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={selected}
+      className={cn(
+        "flex min-h-10 items-center justify-center gap-1.5 rounded-xl border-2 px-2 text-xs font-bold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/25",
+        selected
+          ? "border-primary bg-primary/10 text-foreground"
+          : "border-border bg-card text-muted-foreground hover:border-border-strong hover:text-foreground",
+      )}
+    >
+      {children}
+    </button>
+  );
+}
 
 interface AccountMenuProps {
   variant: "sidebar" | "header";
@@ -32,6 +68,7 @@ export function AccountMenu({ variant }: AccountMenuProps) {
   const { user, signOut } = useAuth();
   const [signingOut, setSigningOut] = useState(false);
   const { preference, setPreference } = useThemePreference();
+  const { accent, setAccent } = useAccent();
   const { t, locale } = useI18n();
   const saveRegion = useSaveRegionPreferences(user?.id ?? "");
   const profile = useQuery({ ...myProfileQuery(user?.id ?? ""), enabled: Boolean(user) });
@@ -61,8 +98,8 @@ export function AccountMenu({ variant }: AccountMenuProps) {
   );
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
+    <Popover>
+      <PopoverTrigger
         aria-label={t("menu.account")}
         className={cn(
           "flex items-center gap-3 rounded-xl text-left transition-colors hover:bg-surface-2",
@@ -84,86 +121,96 @@ export function AccountMenu({ variant }: AccountMenuProps) {
             />
           </>
         ) : null}
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
+      </PopoverTrigger>
+      <PopoverContent
         align={variant === "sidebar" ? "start" : "end"}
         side={variant === "sidebar" ? "top" : "bottom"}
-        className="w-60 rounded-xl"
+        className="w-72 space-y-4 rounded-2xl p-4"
       >
-        <DropdownMenuLabel className="font-normal">
-          <span className="block truncate text-sm font-bold text-foreground">
-            {name ?? t("menu.yourAccount")}
+        <div className="flex items-center gap-3">
+          {avatar}
+          <span className="min-w-0">
+            <span className="block truncate text-sm font-bold text-foreground">
+              {name ?? t("menu.yourAccount")}
+            </span>
+            <span className="block truncate text-xs text-muted-foreground">{email}</span>
           </span>
-          <span className="block truncate text-xs text-muted-foreground">{email}</span>
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem asChild className="cursor-pointer gap-2 font-semibold">
+        </div>
+
+        <Button asChild variant="soft" size="sm" className="w-full justify-start">
           <Link to="/profile">
-            <UserRound className="size-4" aria-hidden="true" />
+            <UserRound aria-hidden="true" />
             {t("menu.profile")}
           </Link>
-        </DropdownMenuItem>
-        {secondaryNavigation.map(({ to, titleKey, icon: Icon }) => (
-          <DropdownMenuItem key={to} asChild className="cursor-pointer gap-2 font-semibold">
-            <Link to={to}>
-              <Icon className="size-4" aria-hidden="true" />
-              {t(titleKey)}
-            </Link>
-          </DropdownMenuItem>
-        ))}
-        <DropdownMenuSeparator />
-        <DropdownMenuLabel className="text-xs font-semibold text-muted-foreground">
-          {t("menu.appearance")}
-        </DropdownMenuLabel>
-        <DropdownMenuRadioGroup
-          value={preference}
-          onValueChange={(value) => setPreference(parsePreference(value))}
-        >
-          <DropdownMenuRadioItem value="dark" className="cursor-pointer gap-2 font-semibold">
-            <Moon className="size-4" aria-hidden="true" />
-            {t("menu.dark")}
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="light" className="cursor-pointer gap-2 font-semibold">
-            <Sun className="size-4" aria-hidden="true" />
-            {t("menu.light")}
-          </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="system" className="cursor-pointer gap-2 font-semibold">
-            <Monitor className="size-4" aria-hidden="true" />
-            {t("menu.device")}
-          </DropdownMenuRadioItem>
-        </DropdownMenuRadioGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuLabel className="text-xs font-semibold text-muted-foreground">
-          {t("menu.language")}
-        </DropdownMenuLabel>
-        <DropdownMenuRadioGroup
-          value={locale}
-          onValueChange={(value) => {
-            const next = parseLocale(value);
-            if (!next) return;
-            setPreferences({ locale: next });
-            saveRegion.mutate({ locale: next });
-          }}
-        >
-          {LOCALES.map((code) => (
-            <DropdownMenuRadioItem key={code} value={code} className="cursor-pointer font-semibold">
-              {LOCALE_NAMES[code]}
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem
+        </Button>
+
+        <MenuGroup label={t("menu.appearance")}>
+          <div className="grid grid-cols-3 gap-1.5">
+            {themeOptions.map(({ value, icon: Icon, label }) => (
+              <ChoiceButton
+                key={value}
+                selected={preference === value}
+                onClick={() => setPreference(value)}
+              >
+                <Icon className="size-4" aria-hidden="true" />
+                {t(label)}
+              </ChoiceButton>
+            ))}
+          </div>
+        </MenuGroup>
+
+        <MenuGroup label={t("appearance.accent")}>
+          <div className="flex items-center gap-2.5">
+            {ACCENTS.map((value) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setAccent(value)}
+                aria-pressed={accent === value}
+                aria-label={t(`appearance.accent.${value}` as "appearance.accent.crimson")}
+                title={t(`appearance.accent.${value}` as "appearance.accent.crimson")}
+                style={{ backgroundColor: ACCENT_SWATCH[value] }}
+                className={cn(
+                  "grid size-8 place-items-center rounded-full ring-offset-2 ring-offset-popover transition-transform duration-150 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground",
+                  accent === value && "ring-2 ring-foreground",
+                )}
+              >
+                {accent === value ? (
+                  <Check className="size-4 text-white" aria-hidden="true" />
+                ) : null}
+              </button>
+            ))}
+          </div>
+        </MenuGroup>
+
+        <MenuGroup label={t("menu.language")}>
+          <div className="grid grid-cols-3 gap-1.5">
+            {LOCALES.map((code) => (
+              <ChoiceButton
+                key={code}
+                selected={locale === code}
+                onClick={() => {
+                  setPreferences({ locale: code });
+                  saveRegion.mutate({ locale: code });
+                }}
+              >
+                {LOCALE_NAMES[code]}
+              </ChoiceButton>
+            ))}
+          </div>
+        </MenuGroup>
+
+        <Button
+          variant="outline"
+          size="sm"
+          className="w-full justify-start"
           disabled={signingOut}
-          onSelect={(event) => {
-            event.preventDefault();
-            void handleSignOut();
-          }}
-          className="cursor-pointer gap-2 font-semibold"
+          onClick={() => void handleSignOut()}
         >
-          <LogOut className="size-4" aria-hidden="true" />
+          <LogOut aria-hidden="true" />
           {signingOut ? t("menu.signingOut") : t("menu.signOut")}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </Button>
+      </PopoverContent>
+    </Popover>
   );
 }

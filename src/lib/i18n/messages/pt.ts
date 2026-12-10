@@ -172,6 +172,17 @@ export const pt: Messages = {
   "dash.qa.training.title": "Começar o treino de memória",
   "dash.qa.training.text": "Exercícios curtos e focados para a sua lembrança.",
   "dash.qa.techniques.title": "Explorar técnicas",
+  "dash.feat.title": "Desafie-se",
+  "dash.feat.iq.badge": "Teste gratuito",
+  "dash.feat.iq.title": "Teste de QI",
+  "dash.feat.iq.text":
+    "Cinco partes curtas inspiradas em testes oficiais: lógica, padrões, memória e velocidade. Veja onde você está.",
+  "dash.feat.iq.cta": "Fazer o teste",
+  "dash.feat.skills.badge": "Prévia",
+  "dash.feat.skills.title": "Mentalist Skills",
+  "dash.feat.skills.text":
+    "Observação, cálculo mental e raciocínio rápido: as habilidades de um mentalista. Prévias dentro, mais em breve.",
+  "dash.feat.skills.cta": "Ver prévias",
   "dash.qa.techniques.text": "Aprenda os métodos usados pelos campeões de memória.",
   "dash.daily": "Prática diária",
   "dash.dailyTitle": "Um pouco por dia leva muito longe",

@@ -1,3 +1,4 @@
+import { FeaturedChallenges } from "@/components/dashboard/FeaturedChallenges";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
@@ -206,6 +207,8 @@ function DashboardPage() {
           </div>
         </div>
       </section>
+
+      <FeaturedChallenges />
 
       {/* Quick actions */}
       <section aria-labelledby="quick-actions">
