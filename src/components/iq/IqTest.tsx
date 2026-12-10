@@ -13,6 +13,7 @@ import {
   weightedIndex,
   type AssessmentScore,
 } from "@/lib/iq/build";
+import { ShareResult } from "@/components/iq/ShareResult";
 import { addResult, loadResults, saveResults, type IqResult } from "@/lib/iq/history";
 import { speedIndex, SPEED_SECONDS } from "@/lib/iq/speed";
 import { DOMAINS, type Domain } from "@/lib/iq/types";
@@ -201,10 +202,23 @@ export function IqTest() {
           <br />
           {t("iq.weak", { area: t(`iq.d.${score.weakest}`) })}
         </p>
-        <Button onClick={start}>
-          <RotateCcw aria-hidden="true" />
-          {t("iq.again")}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={start}>
+            <RotateCcw aria-hidden="true" />
+            {t("iq.again")}
+          </Button>
+          <ShareResult
+            text={t("iq.shareText", { score: score.overall })}
+            card={{
+              brand: "Mentalist",
+              label: t("iq.resultLabel"),
+              overall: score.overall,
+              band: t(`iq.band.${score.band}`),
+              rows: score.domains.map((d) => ({ label: t(`iq.d.${d.domain}`), index: d.index })),
+              footer: t("iq.shareFooter"),
+            }}
+          />
+        </div>
         <p className="text-[13px] text-muted-foreground">{t("iq.resultNote")}</p>
       </section>
     );

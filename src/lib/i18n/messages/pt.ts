@@ -1210,6 +1210,11 @@ export const pt: Messages = {
   "iq.newBest": "Novo recorde!",
   "iq.resultNote":
     "Uma escala de prática, corrigida por acertos na sorte (responder ao acaso dá perto de 0). Não é uma pontuação de QI e não é comparada com outras pessoas. Seus resultados ficam salvos só neste navegador.",
+  "iq.share": "Compartilhar meu resultado",
+  "iq.shareText": "Minha pontuação mental no Mentalist: {score}. Consegue superar?",
+  "iq.shareSaved": "Imagem salva",
+  "iq.shareError": "Não foi possível criar a imagem",
+  "iq.shareFooter": "Um teste de memória e raciocínio, não um teste de QI clínico",
   "iq.eyebrow": "Teste",
   "iq.title": "Teste de QI",
   "legal.back": "Voltar para o login",
