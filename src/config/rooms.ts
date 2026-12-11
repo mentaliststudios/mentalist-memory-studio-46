@@ -7,6 +7,7 @@ export const ROOM_TYPES = [
   { id: "hallway", label: "Hallway" },
   { id: "bathroom", label: "Bathroom" },
   { id: "garden", label: "Garden" },
+  { id: "classroom", label: "Classroom" },
   { id: "other", label: "Other" },
 ] as const;
 
