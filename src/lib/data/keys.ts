@@ -7,5 +7,7 @@ export const queryKeys = {
   methodItems: (userId: string, techniqueId: string) =>
     ["method-items", userId, techniqueId] as const,
   methodSummary: (userId: string) => ["method-summary", userId] as const,
+  leaderboardMe: (userId: string) => ["leaderboard-me", userId] as const,
+  leaderboardDay: (day: string) => ["leaderboard-day", day] as const,
   dueReviews: (userId: string) => ["due-reviews", userId] as const,
 };

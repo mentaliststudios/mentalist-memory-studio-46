@@ -72,3 +72,18 @@ describe("daily workout", () => {
     expect(dailyStreak(complete, "2026-12-10")).toBe(0); // a missed day resets it
   });
 });
+
+describe("daily points", () => {
+  it("adds the best score of each Daily game that day, capped at 300", async () => {
+    const { dailyPoints } = await import("@/lib/training/daily");
+    const mk = (key: string, correct: number): CompletedSession => ({
+      ...daily(key, "2026-12-10"),
+      id: `${key}${correct}`,
+      correct_items: correct,
+      total_items: 10,
+    });
+    const list = [mk("visual", 5), mk("visual", 9), mk("words", 7), daily("names", "2026-12-09")];
+    expect(dailyPoints(list, "2026-12-10", "UTC")).toBe(90 + 70);
+    expect(dailyPoints([], "2026-12-10", "UTC")).toBe(0);
+  });
+});

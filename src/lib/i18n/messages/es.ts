@@ -491,6 +491,22 @@ export const es: Messages = {
   "ach.trail-1": "Ruta completada",
   "ach.trail-3": "Maestro de rutas",
   "ach.d.trails": "Completa {count} rutas guiadas",
+  "rank.title": "Ranking diario",
+  "rank.desc":
+    "Compara tus puntos del entrenamiento diario con los de otras personas hoy. Opcional.",
+  "rank.nickname": "Elige un apodo público (3-20 letras, números, . - _)",
+  "rank.join": "Unirme al ranking",
+  "rank.privacy":
+    "Solo se muestran tu apodo y los puntos de hoy, nunca tu nombre ni correo. Puedes salir cuando quieras y tus puntos se borran.",
+  "rank.taken": "Ese apodo ya está en uso. Prueba otro.",
+  "rank.error": "No se pudo unir al ranking. Inténtalo de nuevo.",
+  "rank.mine": "Eres {nick}. Puntos de hoy: {points} de 300",
+  "rank.listAria": "Mejores jugadores de hoy",
+  "rank.empty":
+    "Aún no hay puntuaciones hoy. Termina un juego del entrenamiento diario para aparecer aquí.",
+  "rank.leave": "Salir del ranking",
+  "rank.leaveAsk": "¿Salir y borrar tus datos del ranking?",
+  "rank.leaveYes": "Sí, salir",
   "tr.firstTime": "Primera vez en este nivel. ¡Buen comienzo!",
   "tr.newBest": "¡Nuevo récord personal! Tu récord anterior era {prev}%.",
   "tr.yourBest": "Tu mejor marca en este nivel es {best}%. Supérala la próxima vez.",
