@@ -105,3 +105,22 @@ export function dailyStreak(complete: ReadonlySet<DayKey>, today: DayKey): numbe
   }
   return n;
 }
+
+/** Points for a day: the best score (0-100) in each Daily game finished that day, added up (max 300). */
+export function dailyPoints(
+  sessions: readonly CompletedSession[],
+  day: DayKey,
+  timeZone: string,
+): number {
+  const best = new Map<string, number>();
+  for (const s of sessions) {
+    if (s.session_type !== "training" || !isDailyDifficulty(s.difficulty)) continue;
+    if (dayKey(s.completed_at, timeZone) !== day || !s.total_items) continue;
+    const pct = Math.round(((s.correct_items ?? 0) / s.total_items) * 100);
+    best.set(s.activity_key, Math.max(best.get(s.activity_key) ?? 0, pct));
+  }
+  return Math.min(
+    300,
+    [...best.values()].reduce((a, b) => a + b, 0),
+  );
+}

@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { PageHeader } from "@/components/common/PageHeader";
 import { IllustrationContainer } from "@/components/common/IllustrationContainer";
+import { RankingCard } from "@/components/training/RankingCard";
 import { TrailsSection } from "@/components/training/TrailsSection";
 import { DailyWorkout } from "@/components/training/DailyWorkout";
 import { TrainingDialog } from "@/components/training/TrainingDialog";
@@ -328,6 +329,8 @@ function TrainingPage() {
       />
 
       <DailyWorkout onStart={(id, tier) => setDaily({ id, tier })} />
+
+      <RankingCard />
 
       <TrailsSection
         sessions={activity?.sessions ?? []}

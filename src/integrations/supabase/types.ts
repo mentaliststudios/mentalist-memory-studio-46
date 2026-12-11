@@ -14,6 +14,61 @@ export type Database = {
   }
   public: {
     Tables: {
+      daily_scores: {
+        Row: {
+          day: string
+          score: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          day: string
+          score: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          day?: string
+          score?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "daily_scores_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "leaderboard_profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      leaderboard_profiles: {
+        Row: {
+          created_at: string
+          nickname: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          nickname: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          nickname?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "leaderboard_profiles_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       memory_items: {
         Row: {
           archived_at: string | null
