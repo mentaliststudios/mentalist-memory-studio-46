@@ -21,7 +21,12 @@ export function buildChoiceParts(
     options: q.options.map((text) => ({ kind: "text", text })),
     answer: q.answer,
   });
-  const similarities = VERBAL_QUESTIONS.filter((q) => q.group === "similarities").map(verbalItem);
+  // One similarity per difficulty step, drawn from a bigger bank so tests differ.
+  const similarities = LEVELS.flatMap((weight) => {
+    const pool = VERBAL_QUESTIONS.filter((q) => q.group === "similarities" && q.weight === weight);
+    const pick = shuffle(pool, rng)[0];
+    return pick ? [verbalItem(pick)] : [];
+  });
   const logic = shuffle(
     VERBAL_QUESTIONS.filter((q) => q.group === "logic"),
     rng,
