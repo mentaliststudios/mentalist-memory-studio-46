@@ -21,6 +21,10 @@ describe("assistant topics", () => {
     expect(matchTopic("como estudar para a prova de amanhã")).toBe("study");
     expect(matchTopic("quiero recordar un número de teléfono")).toBe("numbers");
     expect(matchTopic("how do I keep my streak going")).toBe("habit");
+    expect(matchTopic("does sleep help me learn")).toBe("sleep");
+    expect(matchTopic("quiero concentrarme más")).toBe("focus");
+    expect(matchTopic("como lembrar datas da história")).toBe("dates");
+    expect(matchTopic("por que eu esqueço tudo")).toBe("forget");
     expect(matchTopic("what is the weather")).toBeNull();
   });
 

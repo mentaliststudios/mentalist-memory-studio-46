@@ -999,6 +999,36 @@ export const en = {
   "asst.a.habit.s3":
     "If you miss a day, restart the next one without guilt; consistency beats perfection.",
   "asst.a.habit.cta": "See your progress",
+  "asst.a.sleep.title": "Sleep on it",
+  "asst.a.sleep.s0":
+    "Sleep locks in what you studied: aim for a full night, especially after learning.",
+  "asst.a.sleep.s1":
+    "Study the hard material earlier in the day, then do a quick review before bed.",
+  "asst.a.sleep.s2": "Avoid all-nighters: tired brains store and recall far less.",
+  "asst.a.sleep.s3":
+    "Next morning, try to recall first, then check. Sleep plus recall is a strong pair.",
+  "asst.a.sleep.cta": "See your progress",
+  "asst.a.focus.title": "Focus better",
+  "asst.a.focus.s0": "Pick one thing to memorize and put the phone out of reach.",
+  "asst.a.focus.s1": "Work in short blocks of about 20 minutes, then rest for 5.",
+  "asst.a.focus.s2": "Say what you are about to learn in one sentence before you begin.",
+  "asst.a.focus.s3": "Finish each block with a quick recall test: it keeps your attention honest.",
+  "asst.a.focus.cta": "Start training",
+  "asst.a.dates.title": "Remember dates",
+  "asst.a.dates.s0": "Split the date into pieces: century or year, month, day.",
+  "asst.a.dates.s1":
+    "Turn the year into a word or image (Major System sounds help) and the event into a scene.",
+  "asst.a.dates.s2":
+    "Link the two in one vivid picture, like a king juggling the number-shaped objects.",
+  "asst.a.dates.s3":
+    "Place that picture at a stop in your palace, and review it on a spaced schedule.",
+  "asst.a.dates.cta": "Open Number Systems",
+  "asst.a.forget.title": "Why we forget",
+  "asst.a.forget.s0": "Forgetting is normal: memories fade fast unless you use them again.",
+  "asst.a.forget.s1": "What you only reread feels familiar but fades; what you recall sticks.",
+  "asst.a.forget.s2": "Make it vivid and link it to something you already know.",
+  "asst.a.forget.s3": "Review right before you would forget: the schedule does the work for you.",
+  "asst.a.forget.cta": "Start training",
   "asst.more": "More ideas",
   "asst.less": "Fewer ideas",
   "asst.preview": "Messages stay on this page and aren't sent or stored.",
