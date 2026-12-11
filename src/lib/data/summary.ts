@@ -1,6 +1,8 @@
 import { techniques } from "@/config/techniques";
 import { trainingCategories } from "@/config/training";
 import { completedDailyDays, dailyStreak } from "@/lib/training/daily";
+import { trails } from "@/config/trails";
+import { completedTrails } from "@/lib/training/trails";
 import { highestTierCleared } from "@/lib/training/tiers";
 import type { ActivitySnapshot } from "./activity";
 import { accuracyByActivity, currentStreak, dayKey, longestStreak, type DayKey } from "./stats";
@@ -21,6 +23,8 @@ export interface PracticeSummary {
   dailyStreak: number;
   /** Highest Climb tier cleared in any game. */
   bestTier: number;
+  /** Guided trails finished. */
+  trailsDone: number;
 }
 
 const techniqueIds = new Set(techniques.map((x) => x.id));
@@ -55,6 +59,7 @@ export function summarizePractice(
     ).size,
     dailyDays: dailyComplete.size,
     dailyStreak: dailyStreak(dailyComplete, today),
+    trailsDone: completedTrails(trails, snapshot.sessions),
     bestTier: Math.max(0, ...categoryIds.map((id) => highestTierCleared(snapshot.sessions, id))),
   };
 }
