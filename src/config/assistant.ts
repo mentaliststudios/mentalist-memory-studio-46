@@ -1,10 +1,14 @@
 import {
   BookOpen,
+  Brain,
+  CalendarDays,
   Castle,
+  Crosshair,
   Flame,
   GraduationCap,
   Hash,
   Mic,
+  Moon,
   Orbit,
   Quote,
   Repeat,
@@ -35,4 +39,8 @@ export const suggestedPrompts: AssistantPrompt[] = [
   { text: "Help me remember my shopping list.", icon: ShoppingCart, accent: "mint" },
   { text: "How often should I review?", icon: Repeat, accent: "blush" },
   { text: "How do I stay motivated?", icon: Flame, accent: "sun" },
+  { text: "Does sleep help my memory?", icon: Moon, accent: "brand" },
+  { text: "Help me concentrate better.", icon: Crosshair, accent: "mint" },
+  { text: "Help me remember dates.", icon: CalendarDays, accent: "blush" },
+  { text: "Why do I forget things?", icon: Brain, accent: "sun" },
 ];

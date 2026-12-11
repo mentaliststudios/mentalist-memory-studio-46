@@ -14,6 +14,10 @@ export const ASSISTANT_TOPICS = [
   "shopping",
   "review",
   "habit",
+  "sleep",
+  "focus",
+  "dates",
+  "forget",
 ] as const;
 export type AssistantTopic = (typeof ASSISTANT_TOPICS)[number];
 
@@ -28,12 +32,16 @@ export const TOPIC_METHOD: Partial<Record<AssistantTopic, string>> = {
   names: "visual-association",
   vocab: "active-recall",
   study: "active-recall",
+  dates: "number-systems",
 };
 
 /** Topics that open an app section instead of a method (default: the Memory Palace). */
 export const TOPIC_ROUTE: Partial<Record<AssistantTopic, "/training" | "/progress">> = {
   review: "/training",
   habit: "/progress",
+  sleep: "/progress",
+  focus: "/training",
+  forget: "/training",
 };
 
 // Checked in order, on accent-free lowercase text, so "Palácio" and "palace" both match.
@@ -50,6 +58,10 @@ const MATCHERS: [AssistantTopic, RegExp][] = [
   ["shopping", /compra|shopping|grocer|supermerc/],
   ["review", /revis|review|repas|repet|spaced/],
   ["habit", /motiv|habit|rotina|routine|rutina|racha|streak/],
+  ["sleep", /sleep|\bsono\b|sueno|dormi/],
+  ["focus", /concentr|focus|\bfoco\b|enfoc/],
+  ["dates", /\bdates?\b|fechas?\b|\bdatas?\b/],
+  ["forget", /forget|olvid|esquec|esquez/],
 ];
 
 /** Finds the guided answer that fits what the person typed, or null when none does. */

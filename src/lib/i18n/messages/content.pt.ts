@@ -721,6 +721,10 @@ export const contentPT: Record<string, string> = {
   "asst.prompt.9": "Ajude-me a lembrar a lista de compras.",
   "asst.prompt.10": "Com que frequência devo revisar?",
   "asst.prompt.11": "Como me manter motivado?",
+  "asst.prompt.12": "O sono ajuda minha memória?",
+  "asst.prompt.13": "Ajude-me a me concentrar melhor.",
+  "asst.prompt.14": "Ajude-me a lembrar datas.",
+  "asst.prompt.15": "Por que eu esqueço as coisas?",
   "iq.q1":
     "Todas as rosas são flores. Algumas flores murcham rápido. Qual afirmação precisa ser verdadeira?",
   "iq.q1.o0": "Todas as rosas murcham rápido",

@@ -1027,6 +1027,37 @@ export const es: Messages = {
   "asst.a.habit.s3":
     "Si fallas un día, retoma al siguiente sin culpa; la constancia vale más que la perfección.",
   "asst.a.habit.cta": "Ver tu progreso",
+  "asst.a.sleep.title": "Duerme sobre ello",
+  "asst.a.sleep.s0":
+    "El sueño fija lo que estudiaste: busca una noche completa, sobre todo tras aprender.",
+  "asst.a.sleep.s1": "Estudia lo difícil más temprano y haz un repaso corto antes de dormir.",
+  "asst.a.sleep.s2": "Evita las noches en vela: un cerebro cansado guarda y recuerda mucho menos.",
+  "asst.a.sleep.s3":
+    "Al día siguiente, intenta recordar primero y comprueba después. Sueño y recuerdo activo se refuerzan.",
+  "asst.a.sleep.cta": "Ver tu progreso",
+  "asst.a.focus.title": "Concéntrate mejor",
+  "asst.a.focus.s0": "Elige una sola cosa que memorizar y deja el móvil fuera de alcance.",
+  "asst.a.focus.s1": "Trabaja en bloques cortos de unos 20 minutos y descansa 5.",
+  "asst.a.focus.s2": "Antes de empezar, di en una frase qué vas a aprender.",
+  "asst.a.focus.s3":
+    "Termina cada bloque con una prueba rápida de recuerdo: mantiene tu atención honesta.",
+  "asst.a.focus.cta": "Empezar a entrenar",
+  "asst.a.dates.title": "Recuerda fechas",
+  "asst.a.dates.s0": "Divide la fecha en partes: siglo o año, mes y día.",
+  "asst.a.dates.s1":
+    "Convierte el año en una palabra o imagen (los sonidos del Sistema Mayor ayudan) y el hecho en una escena.",
+  "asst.a.dates.s2":
+    "Une ambas en una imagen vívida, como un rey haciendo malabares con objetos con forma de número.",
+  "asst.a.dates.s3": "Coloca esa imagen en una parada de tu palacio y repásala con espaciado.",
+  "asst.a.dates.cta": "Abrir Sistemas numéricos",
+  "asst.a.forget.title": "Por qué olvidamos",
+  "asst.a.forget.s0":
+    "Olvidar es normal: los recuerdos se desvanecen rápido si no los vuelves a usar.",
+  "asst.a.forget.s1":
+    "Lo que solo relees parece familiar pero se borra; lo que recuerdas se queda.",
+  "asst.a.forget.s2": "Hazlo vívido y enlázalo con algo que ya conoces.",
+  "asst.a.forget.s3": "Repasa justo antes de olvidar: el calendario hace el trabajo por ti.",
+  "asst.a.forget.cta": "Empezar a entrenar",
   "asst.more": "Más ideas",
   "asst.less": "Menos ideas",
   "asst.preview": "Los mensajes se quedan en esta página y no se envían ni se guardan.",
