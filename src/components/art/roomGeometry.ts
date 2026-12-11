@@ -1,5 +1,13 @@
 /** Isometric room line art as plain data: easy to test and to render as SVG polygons. */
-export type RoomId = "bedroom" | "living-room" | "kitchen" | "office" | "hallway";
+export type RoomId =
+  | "bedroom"
+  | "living-room"
+  | "kitchen"
+  | "office"
+  | "hallway"
+  | "bathroom"
+  | "garden"
+  | "classroom";
 export type Tone = "wall" | "floor" | "rug" | "top" | "left" | "right" | "glow";
 export interface Shape {
   tone: Tone;
@@ -89,6 +97,34 @@ const contents: Record<RoomId, Shape[]> = {
     rug(0.4, 0.08, 0.62, 0.92),
     ...box(0.04, 0.6, 0.12, 0.32, 0.22),
     ...box(0.88, 0.06, 0.05, 0.05, 0.8),
+  ],
+  bathroom: [
+    wallR(0.4, 0.7, 0.45, 0.85),
+    ...box(0.0, 0.1, 0.1, 0.8, 0.28),
+    rug(0.4, 0.4, 0.8, 0.85),
+    ...box(0.5, 0.02, 0.24, 0.16, 0.3),
+    ...box(0.84, 0.06, 0.1, 0.1, 0.4),
+    ...box(0.8, 0.7, 0.14, 0.14, 0.14),
+  ],
+  garden: [
+    rug(0.3, 0.1, 0.62, 0.95),
+    ...box(0.04, 0.04, 0.2, 0.1, 0.08),
+    ...box(0.12, 0.7, 0.08, 0.08, 0.7),
+    ...box(0.06, 0.64, 0.2, 0.2, 0.08, 0.7),
+    ...box(0.7, 0.1, 0.24, 0.1, 0.1),
+    ...box(0.72, 0.6, 0.18, 0.08, 0.1),
+    ...box(0.8, 0.82, 0.12, 0.12, 0.06),
+  ],
+  classroom: [
+    wallR(0.15, 0.85, 0.35, 0.8),
+    ...box(0.3, 0.02, 0.4, 0.08, 0.18),
+    rug(0.1, 0.3, 0.9, 0.95),
+    ...box(0.1, 0.35, 0.2, 0.14, 0.14),
+    ...box(0.4, 0.35, 0.2, 0.14, 0.14),
+    ...box(0.7, 0.35, 0.2, 0.14, 0.14),
+    ...box(0.1, 0.7, 0.2, 0.14, 0.14),
+    ...box(0.4, 0.7, 0.2, 0.14, 0.14),
+    ...box(0.7, 0.7, 0.2, 0.14, 0.14),
   ],
 };
 

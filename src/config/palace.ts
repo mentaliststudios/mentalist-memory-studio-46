@@ -66,6 +66,39 @@ export const palaceEnvironments: PalaceEnvironment[] = [
       stops: ["Front door", "Coat rack", "Mirror", "First door", "Staircase", "Last door"],
     },
   },
+  {
+    id: "bathroom",
+    name: "Bathroom",
+    greatFor: "Short facts and daily habits — small room, sharp images.",
+    accent: "sun",
+    starter: {
+      roomName: "Bathroom",
+      roomType: "bathroom",
+      stops: ["Door", "Mirror", "Sink", "Bathtub", "Shower", "Towel rack"],
+    },
+  },
+  {
+    id: "garden",
+    name: "Garden",
+    greatFor: "Nature, biology and anything with a natural order.",
+    accent: "mint",
+    starter: {
+      roomName: "Garden",
+      roomType: "garden",
+      stops: ["Gate", "Flower bed", "Tree", "Bench", "Fountain", "Shed"],
+    },
+  },
+  {
+    id: "classroom",
+    name: "Classroom",
+    greatFor: "Study topics, dates and definitions for exams.",
+    accent: "blush",
+    starter: {
+      roomName: "Classroom",
+      roomType: "classroom",
+      stops: ["Door", "Blackboard", "Teacher's desk", "Front row", "Window", "Back shelf"],
+    },
+  },
 ];
 
 export const futurePalaceTemplates = [
