@@ -52,6 +52,8 @@ interface TrainingDialogProps {
   onClose: () => void;
   /** Opens straight into today's Daily workout game at this tier. */
   daily?: { tier: number };
+  /** Opens straight into a Climb tier (a trail step). */
+  trail?: { tier: number };
 }
 
 type Stage =
@@ -70,14 +72,16 @@ type Stage =
     };
 
 /** Level picker, the exercise, then a summary. A finished session is saved to progress. */
-export function TrainingDialog({ categoryId, onClose, daily }: TrainingDialogProps) {
+export function TrainingDialog({ categoryId, onClose, daily, trail }: TrainingDialogProps) {
   const { t, tt } = useI18n();
   const user = useSessionUser();
   const save = useSaveTraining(user.id);
   const [stage, setStage] = useState<Stage>(() =>
     daily
       ? { name: "play", level: "Beginner", tier: daily.tier, daily: true, startedAt: new Date() }
-      : { name: "level" },
+      : trail
+        ? { name: "play", level: "Beginner", tier: trail.tier, startedAt: new Date() }
+        : { name: "level" },
   );
   const [run, setRun] = useState(0);
   const { data: activity } = useQuery(activityQuery(user.id));

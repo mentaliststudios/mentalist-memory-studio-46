@@ -7,6 +7,7 @@ import {
   Gem,
   Medal,
   Mountain,
+  Route,
   Repeat,
   Star,
   Target,
@@ -29,7 +30,8 @@ export type Metric =
   | "reviews"
   | "perfect"
   | "daily"
-  | "tier";
+  | "tier"
+  | "trails";
 
 export interface AchievementDef {
   id: string;
@@ -64,6 +66,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: "daily-30", metric: "daily", target: 30, icon: CalendarCheck, accent: "blush" },
   { id: "tier-5", metric: "tier", target: 5, icon: Mountain, accent: "brand" },
   { id: "tier-10", metric: "tier", target: 10, icon: Mountain, accent: "sun" },
+  { id: "trail-1", metric: "trails", target: 1, icon: Route, accent: "mint" },
+  { id: "trail-3", metric: "trails", target: 3, icon: Route, accent: "sun" },
   { id: "tier-20", metric: "tier", target: 20, icon: Mountain, accent: "blush" },
 ];
 
@@ -92,6 +96,7 @@ export function metricValues(
     ).length,
     daily: summary.dailyDays,
     tier: summary.bestTier,
+    trails: summary.trailsDone,
   };
 }
 

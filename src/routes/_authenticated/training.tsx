@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { PageHeader } from "@/components/common/PageHeader";
 import { IllustrationContainer } from "@/components/common/IllustrationContainer";
+import { TrailsSection } from "@/components/training/TrailsSection";
 import { DailyWorkout } from "@/components/training/DailyWorkout";
 import { TrainingDialog } from "@/components/training/TrainingDialog";
 import { Badge } from "@/components/ui/badge";
@@ -312,6 +313,7 @@ function TrainingCard({
 function TrainingPage() {
   const { t } = useI18n();
   const [active, setActive] = useState<TrainingCategoryId | null>(null);
+  const [trail, setTrail] = useState<{ id: TrainingCategoryId; tier: number } | null>(null);
   const [daily, setDaily] = useState<{ id: TrainingCategoryId; tier: number } | null>(null);
   const user = useSessionUser();
   const { data: activity } = useQuery(activityQuery(user.id));
@@ -326,6 +328,11 @@ function TrainingPage() {
       />
 
       <DailyWorkout onStart={(id, tier) => setDaily({ id, tier })} />
+
+      <TrailsSection
+        sessions={activity?.sessions ?? []}
+        onPlay={(id, tier) => setTrail({ id, tier })}
+      />
 
       <ol className="flex flex-wrap items-center gap-2 sm:gap-3" aria-label={t("tr.howAria")}>
         {howItWorks.map((step, i) => (
@@ -356,6 +363,14 @@ function TrainingPage() {
         ))}
       </div>
       <TrainingDialog categoryId={active} onClose={() => setActive(null)} />
+      {trail ? (
+        <TrainingDialog
+          key={`trail-${trail.id}-${trail.tier}`}
+          categoryId={trail.id}
+          trail={{ tier: trail.tier }}
+          onClose={() => setTrail(null)}
+        />
+      ) : null}
       {daily ? (
         <TrainingDialog
           key={`${daily.id}-${daily.tier}`}
