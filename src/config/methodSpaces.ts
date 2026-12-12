@@ -53,6 +53,12 @@ export const methodSpaces: Record<string, MethodSpace> = {
         prompt: "Parentheses, Exponents, Multiplication, Division",
         answer: "Please Excuse My Dear",
       },
+      { prompt: "Hydrogen, Helium, Lithium, Beryllium", answer: "Happy Heidi Likes Bananas" },
+      { prompt: "Monday, Tuesday, Wednesday, Thursday", answer: "My Tiny Wolf Trots" },
+      {
+        prompt: "Huron, Ontario, Michigan, Erie, Superior",
+        answer: "Hungry Owls Munch Eggs Slowly",
+      },
     ],
   },
   acronyms: {
@@ -72,6 +78,9 @@ export const methodSpaces: Record<string, MethodSpace> = {
     extras: [
       { prompt: "Read, Evaluate, Apply, Learn", answer: "REAL" },
       { prompt: "Focus, Observe, Connect, Understand, Stay calm", answer: "FOCUS" },
+      { prompt: "Calm, Aware, Ready, Eager", answer: "CARE" },
+      { prompt: "Goal, Observe, Act, Learn", answer: "GOAL" },
+      { prompt: "Dream, Train, Act, Review", answer: "DART" },
     ],
   },
   "first-letter": {
@@ -91,6 +100,9 @@ export const methodSpaces: Record<string, MethodSpace> = {
     extras: [
       { prompt: "Eggs, Milk, Bread, Rice", answer: "Every Morning Brings Rest" },
       { prompt: "Passport, Wallet, Keys, Phone", answer: "Penguins Wear Kilts Proudly" },
+      { prompt: "Toothbrush, Towel, Charger, Shoes", answer: "Tigers Take Cold Showers" },
+      { prompt: "Alpha, Bravo, Charlie, Delta", answer: "A Big Cat Dances" },
+      { prompt: "Math, History, Art, Biology", answer: "Mice Hide Around Bushes" },
     ],
   },
   chunking: {
@@ -154,6 +166,10 @@ export const methodSpaces: Record<string, MethodSpace> = {
       { prompt: "41", answer: "rat", notes: "r + t" },
       { prompt: "05", answer: "soul", notes: "s + l" },
       { prompt: "10", answer: "toes", notes: "t + s" },
+      { prompt: "12", answer: "tin", notes: "t + n" },
+      { prompt: "21", answer: "net", notes: "n + t" },
+      { prompt: "33", answer: "mom", notes: "m + m" },
+      { prompt: "99", answer: "pie", notes: "p + p" },
     ],
   },
   "visual-association": {
@@ -183,6 +199,13 @@ export const methodSpaces: Record<string, MethodSpace> = {
         answer: "Ankara",
         notes: "A turkey driving a car with an anchor in the trunk",
       },
+      { prompt: "Capital of Peru", answer: "Lima", notes: "A giant lime sitting on a llama" },
+      {
+        prompt: "Capital of Italy",
+        answer: "Rome",
+        notes: "A Roman gladiator roaming the streets",
+      },
+      { prompt: "Capital of Japan", answer: "Tokyo", notes: "A giant toe turning a key" },
     ],
   },
   "active-recall": {
