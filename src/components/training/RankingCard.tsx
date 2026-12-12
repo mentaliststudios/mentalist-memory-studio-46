@@ -137,7 +137,12 @@ export function RankingCard() {
                 size="sm"
                 variant="outline"
                 disabled={leave.isPending}
-                onClick={() => void leave.mutateAsync().then(() => setConfirmLeave(false))}
+                onClick={() =>
+                  void leave
+                    .mutateAsync()
+                    .then(() => setConfirmLeave(false))
+                    .catch(() => toast.error(t("rank.error")))
+                }
               >
                 {t("rank.leaveYes")}
               </Button>
