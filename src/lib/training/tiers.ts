@@ -78,6 +78,24 @@ export function missingTier(tier: number) {
   };
 }
 
+export function orderTier(tier: number) {
+  const count = clamp(3 + tier, 4, 14);
+  return {
+    count,
+    studyMs: clamp(3000 + count * 700, 4500, 11000),
+    rounds: tier >= 8 ? 5 : 4,
+  };
+}
+
+export function codesTier(tier: number) {
+  const pairs = clamp(2 + Math.ceil(tier * 0.7), 3, 12);
+  return {
+    pairs,
+    studyMs: clamp(4000 + pairs * 1800, 7000, 24000),
+    rounds: 2,
+  };
+}
+
 export const TIER_PREFIX = "Tier ";
 
 /** What is stored as the session's difficulty, e.g. "Tier 7". */

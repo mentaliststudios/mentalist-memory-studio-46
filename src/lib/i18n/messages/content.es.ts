@@ -292,6 +292,16 @@ export const contentES: Record<string, string> = {
     "Voltea las cartas de dos en dos y encuentra todas las parejas con los menos fallos posibles.",
   "train.match.skill0": "Memoria de posición",
   "train.match.skill1": "Estrategia",
+  "train.order.name": "En orden",
+  "train.order.description":
+    "Estudia palabras en orden y tócalas de nuevo exactamente en ese orden.",
+  "train.order.skill0": "Memoria de orden",
+  "train.order.skill1": "Secuencias",
+  "train.codes.name": "Códigos numéricos",
+  "train.codes.description":
+    "Aprende qué código de dos cifras corresponde a cada palabra y recuérdalo.",
+  "train.codes.skill0": "Emparejar",
+  "train.codes.skill1": "Memoria numérica",
   "train.missing.name": "¿Qué falta?",
   "train.missing.description": "Estudia un grupo de palabras. Una desaparece: descubre cuál fue.",
   "train.missing.skill0": "Observación",

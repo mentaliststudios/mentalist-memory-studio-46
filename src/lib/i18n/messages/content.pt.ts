@@ -292,6 +292,16 @@ export const contentPT: Record<string, string> = {
     "Vire as cartas de duas em duas e encontre todos os pares com o mínimo de erros.",
   "train.match.skill0": "Memória de posição",
   "train.match.skill1": "Estratégia",
+  "train.order.name": "Na ordem",
+  "train.order.description":
+    "Estude palavras em ordem e toque nelas de novo exatamente nessa ordem.",
+  "train.order.skill0": "Memória de ordem",
+  "train.order.skill1": "Sequências",
+  "train.codes.name": "Códigos numéricos",
+  "train.codes.description":
+    "Aprenda qual código de dois dígitos pertence a cada palavra e lembre-se deles.",
+  "train.codes.skill0": "Associar pares",
+  "train.codes.skill1": "Memória numérica",
   "train.missing.name": "O que sumiu?",
   "train.missing.description": "Estude um grupo de palavras. Uma desaparece: descubra qual foi.",
   "train.missing.skill0": "Observação",

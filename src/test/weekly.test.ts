@@ -9,7 +9,18 @@ import {
   weeklyChallenges,
 } from "@/lib/training/weekly";
 
-const IDS = ["visual", "sequence", "words", "association", "pattern", "names", "match", "missing"];
+const IDS = [
+  "visual",
+  "sequence",
+  "words",
+  "association",
+  "pattern",
+  "names",
+  "match",
+  "missing",
+  "order",
+  "codes",
+];
 let n = 0;
 const session = (iso: string, over: Partial<CompletedSession> = {}): CompletedSession => ({
   id: `s${n++}`,
