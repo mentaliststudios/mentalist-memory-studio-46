@@ -1,38 +1,51 @@
 import { describe, expect, it } from "vitest";
 
-import { aggregateScores, standingOf } from "@/lib/data/leaderboardMath";
 import { RANK_FROM_LEVEL, rankForLevel } from "@/lib/achievements";
+import { checkAddFriend, classifyFriendships } from "@/lib/data/friendsLogic";
+import { standingOf } from "@/lib/data/leaderboardMath";
 
-describe("leaderboard math", () => {
+describe("leaderboard standing", () => {
   const rows = [
-    { userId: "a", nickname: "Ana", score: 100 },
-    { userId: "b", nickname: "Bob", score: 150 },
-    { userId: "a", nickname: "Ana", score: 80 },
+    { userId: "a", nickname: "Ana", score: 180 },
     { userId: "c", nickname: "Cy", score: 180 },
+    { userId: "b", nickname: "Bob", score: 150 },
   ];
 
-  it("adds each person's days and sorts, ties by nickname", () => {
-    const totals = aggregateScores(rows);
-    expect(totals.map((r) => [r.nickname, r.score])).toEqual([
-      ["Ana", 180],
-      ["Cy", 180],
-      ["Bob", 150],
-    ]);
-  });
-
-  it("does not change the rows it is given", () => {
-    aggregateScores(rows);
-    expect(rows[0].score).toBe(100);
-  });
-
   it("tells the place and the points needed to pass the next person", () => {
-    const totals = aggregateScores(rows);
-    expect(standingOf(totals, "b")).toEqual({
+    expect(standingOf(rows, "b")).toEqual({
       position: 3,
       toPass: { points: 31, nickname: "Cy" },
     });
-    expect(standingOf(totals, "a")).toEqual({ position: 1, toPass: null });
-    expect(standingOf(totals, "zzz")).toEqual({ position: null, toPass: null });
+    expect(standingOf(rows, "a")).toEqual({ position: 1, toPass: null });
+    expect(standingOf(rows, "zzz")).toEqual({ position: null, toPass: null });
+  });
+});
+
+describe("friendships", () => {
+  const rows = [
+    { requesterId: "me", addresseeId: "a", status: "accepted" as const },
+    { requesterId: "b", addresseeId: "me", status: "accepted" as const },
+    { requesterId: "c", addresseeId: "me", status: "pending" as const },
+    { requesterId: "me", addresseeId: "d", status: "pending" as const },
+    { requesterId: "x", addresseeId: "y", status: "accepted" as const },
+  ];
+
+  it("sorts rows into friends, incoming and outgoing for me only", () => {
+    expect(classifyFriendships(rows, "me")).toEqual({
+      friends: ["a", "b"],
+      incoming: ["c"],
+      outgoing: ["d"],
+    });
+  });
+
+  it("only allows a new request to someone found, not me, not already linked", () => {
+    const lists = classifyFriendships(rows, "me");
+    expect(checkAddFriend("me", null, lists)).toBe("not-found");
+    expect(checkAddFriend("me", "me", lists)).toBe("self");
+    expect(checkAddFriend("me", "a", lists)).toBe("already");
+    expect(checkAddFriend("me", "c", lists)).toBe("already");
+    expect(checkAddFriend("me", "d", lists)).toBe("already");
+    expect(checkAddFriend("me", "new", lists)).toBe("ok");
   });
 });
 

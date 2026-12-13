@@ -1,24 +1,5 @@
 import type { RankRow } from "./leaderboard";
 
-export interface DayScoreRow {
-  userId: string;
-  nickname: string;
-  score: number;
-}
-
-/** Adds each person's scores over the rows given, highest total first (ties by nickname). */
-export function aggregateScores(rows: readonly DayScoreRow[]): RankRow[] {
-  const totals = new Map<string, RankRow>();
-  for (const row of rows) {
-    const current = totals.get(row.userId);
-    if (current) current.score += row.score;
-    else totals.set(row.userId, { userId: row.userId, nickname: row.nickname, score: row.score });
-  }
-  return [...totals.values()].sort(
-    (a, b) => b.score - a.score || a.nickname.localeCompare(b.nickname),
-  );
-}
-
 export interface Standing {
   /** 1-based place, or null when the person has no score in this list. */
   position: number | null;
