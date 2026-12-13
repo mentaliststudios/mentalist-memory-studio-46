@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { FriendsPanel } from "@/components/training/FriendsPanel";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { useSessionUser } from "@/lib/auth/use-session-user";
@@ -13,14 +14,16 @@ import {
   isNicknameTaken,
   isValidNickname,
   type RankRange,
+  type RankScope,
   myRankingProfileQuery,
-  rangeScoresQuery,
+  rankingTotalsQuery,
   useJoinRanking,
   useLeaveRanking,
   useSubmitScore,
 } from "@/lib/data/leaderboard";
 import { myProfileQuery } from "@/lib/data/profile";
-import { aggregateScores, standingOf } from "@/lib/data/leaderboardMath";
+import { friendsQuery } from "@/lib/data/friends";
+import { standingOf } from "@/lib/data/leaderboardMath";
 import { addDays, dayKey } from "@/lib/data/stats";
 import { useI18n } from "@/lib/i18n/preferences";
 import { dailyPoints } from "@/lib/training/daily";
@@ -42,9 +45,23 @@ export function RankingCard() {
   const [nickname, setNickname] = useState("");
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [range, setRange] = useState<RankRange>("today");
-  const from = range === "today" ? today : addDays(today, range === "week" ? -6 : -29);
-  const board = useQuery({ ...rangeScoresQuery(from, today), enabled: Boolean(me.data) });
-  const rows = useMemo(() => aggregateScores(board.data ?? []), [board.data]);
+  const [scope, setScope] = useState<RankScope>("everyone");
+  const friends = useQuery({ ...friendsQuery(user.id), enabled: Boolean(me.data) });
+  const from =
+    range === "today"
+      ? today
+      : range === "all"
+        ? "2000-01-01"
+        : addDays(today, range === "week" ? -6 : -29);
+  const friendIds = useMemo(
+    () => (scope === "friends" ? [user.id, ...(friends.data?.lists.friends ?? [])] : null),
+    [scope, user.id, friends.data],
+  );
+  const board = useQuery({
+    ...rankingTotalsQuery(from, today, friendIds),
+    enabled: Boolean(me.data) && (scope === "everyone" || friends.isSuccess),
+  });
+  const rows = board.data ?? [];
   const standing = standingOf(rows, user.id);
 
   const points = useMemo(
@@ -122,6 +139,13 @@ export function RankingCard() {
               <TabsTrigger value="today">{t("rank.today")}</TabsTrigger>
               <TabsTrigger value="week">{t("rank.week")}</TabsTrigger>
               <TabsTrigger value="month">{t("rank.month")}</TabsTrigger>
+              <TabsTrigger value="all">{t("rank.all")}</TabsTrigger>
+            </TabsList>
+          </Tabs>
+          <Tabs value={scope} onValueChange={(value) => setScope(value as RankScope)}>
+            <TabsList>
+              <TabsTrigger value="everyone">{t("rank.everyone")}</TabsTrigger>
+              <TabsTrigger value="friends">{t("rank.friends")}</TabsTrigger>
             </TabsList>
           </Tabs>
           {standing.position !== null ? (
@@ -155,8 +179,13 @@ export function RankingCard() {
               ))}
             </ol>
           ) : (
-            <p className="text-sm text-muted-foreground">{t("rank.empty")}</p>
+            <p className="text-sm text-muted-foreground">
+              {scope === "friends" && (friends.data?.lists.friends.length ?? 0) === 0
+                ? t("rank.noFriends")
+                : t("rank.empty")}
+            </p>
           )}
+          <FriendsPanel userId={user.id} />
           {confirmLeave ? (
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm text-muted-foreground">{t("rank.leaveAsk")}</span>

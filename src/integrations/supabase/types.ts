@@ -43,6 +43,39 @@ export type Database = {
           },
         ]
       }
+      friendships: {
+        Row: {
+          addressee_id: string
+          created_at: string
+          requester_id: string
+          status: string
+        }
+        Insert: {
+          addressee_id: string
+          created_at?: string
+          requester_id: string
+          status?: string
+        }
+        Update: {
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "friendships_addressee_id_fkey"
+            columns: ["addressee_id"]
+            isOneToOne: false
+            referencedRelation: "leaderboard_profiles"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "friendships_requester_id_fkey"
+            columns: ["requester_id"]
+            isOneToOne: false
+            referencedRelation: "leaderboard_profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       leaderboard_profiles: {
         Row: {
           created_at: string
@@ -552,6 +585,19 @@ export type Database = {
     Functions: {
       delete_my_account: { Args: never; Returns: undefined }
       ensure_my_profile: { Args: never; Returns: undefined }
+      ranking_totals: {
+        Args: {
+          p_from: string
+          p_limit?: number
+          p_to: string
+          p_user_ids?: string[]
+        }
+        Returns: {
+          nickname: string
+          total: number
+          user_id: string
+        }[]
+      }
       profile_display_name_from_metadata: {
         Args: { meta: Json }
         Returns: string
