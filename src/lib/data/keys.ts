@@ -9,5 +9,6 @@ export const queryKeys = {
   methodSummary: (userId: string) => ["method-summary", userId] as const,
   leaderboardMe: (userId: string) => ["leaderboard-me", userId] as const,
   leaderboardDay: (day: string) => ["leaderboard-day", day] as const,
+  leaderboardRange: (from: string, to: string) => ["leaderboard-day", "range", from, to] as const,
   dueReviews: (userId: string) => ["due-reviews", userId] as const,
 };

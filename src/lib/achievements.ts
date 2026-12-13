@@ -114,8 +114,21 @@ export interface LevelInfo {
   /** XP gained inside the current level and the size of that level. */
   into: number;
   span: number;
-  /** 0 to 4, picks the rank title. */
+  /** 0 to 11, picks the rank title (see RANK_FROM_LEVEL). */
   rank: number;
+  /** Level at which the next title unlocks, or null at the top title. */
+  nextRankLevel: number | null;
+}
+
+/** The level at which each title (ach.rank.N) is earned, in order. */
+export const RANK_FROM_LEVEL = [1, 2, 3, 5, 7, 9, 12, 15, 19, 24, 30, 40] as const;
+
+export function rankForLevel(level: number): number {
+  let rank = 0;
+  RANK_FROM_LEVEL.forEach((from, i) => {
+    if (level >= from) rank = i;
+  });
+  return rank;
 }
 
 const xpForLevel = (level: number) => 50 * level * (level - 1);
@@ -135,6 +148,7 @@ export function levelFor(values: MetricValues, earnedCount: number): LevelInfo {
     xp,
     into: xp - start,
     span: xpForLevel(level + 1) - start,
-    rank: Math.min(4, Math.floor((level - 1) / 3)),
+    rank: rankForLevel(level),
+    nextRankLevel: RANK_FROM_LEVEL[rankForLevel(level) + 1] ?? null,
   };
 }
