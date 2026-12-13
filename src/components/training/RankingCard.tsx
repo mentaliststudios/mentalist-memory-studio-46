@@ -23,6 +23,7 @@ import {
 } from "@/lib/data/leaderboard";
 import { myProfileQuery } from "@/lib/data/profile";
 import { friendsQuery } from "@/lib/data/friends";
+import { nicknameProblem } from "@/lib/data/nicknameFilter";
 import { standingOf } from "@/lib/data/leaderboardMath";
 import { addDays, dayKey } from "@/lib/data/stats";
 import { useI18n } from "@/lib/i18n/preferences";
@@ -84,6 +85,10 @@ export function RankingCard() {
   const onJoin = async (event: FormEvent) => {
     event.preventDefault();
     if (!isValidNickname(nickname)) return;
+    if (nicknameProblem(nickname)) {
+      toast.error(t("rank.blocked"));
+      return;
+    }
     try {
       await join.mutateAsync(nickname);
       setNickname("");
