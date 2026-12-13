@@ -31,7 +31,8 @@ export type Metric =
   | "perfect"
   | "daily"
   | "tier"
-  | "trails";
+  | "trails"
+  | "weeks";
 
 export interface AchievementDef {
   id: string;
@@ -69,6 +70,9 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: "trail-1", metric: "trails", target: 1, icon: Route, accent: "mint" },
   { id: "trail-3", metric: "trails", target: 3, icon: Route, accent: "sun" },
   { id: "tier-20", metric: "tier", target: 20, icon: Mountain, accent: "blush" },
+  { id: "weekly-1", metric: "weeks", target: 1, icon: Medal, accent: "mint" },
+  { id: "weekly-4", metric: "weeks", target: 4, icon: Crown, accent: "sun" },
+  { id: "weekly-12", metric: "weeks", target: 12, icon: Gem, accent: "blush" },
 ];
 
 export interface AchievementState extends AchievementDef {
@@ -97,6 +101,7 @@ export function metricValues(
     daily: summary.dailyDays,
     tier: summary.bestTier,
     trails: summary.trailsDone,
+    weeks: summary.weeksCleared,
   };
 }
 

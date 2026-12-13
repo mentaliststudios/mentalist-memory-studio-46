@@ -8,6 +8,7 @@ import { IllustrationContainer } from "@/components/common/IllustrationContainer
 import { RankingCard } from "@/components/training/RankingCard";
 import { TrailsSection } from "@/components/training/TrailsSection";
 import { DailyWorkout } from "@/components/training/DailyWorkout";
+import { WeeklyChallenges } from "@/components/training/WeeklyChallenges";
 import { TrainingDialog } from "@/components/training/TrainingDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -329,6 +330,8 @@ function TrainingPage() {
       />
 
       <DailyWorkout onStart={(id, tier) => setDaily({ id, tier })} />
+
+      <WeeklyChallenges />
 
       <RankingCard />
 

@@ -19,6 +19,7 @@ const zero: MetricValues = {
   daily: 0,
   tier: 0,
   trails: 0,
+  weeks: 0,
 };
 
 describe("achievements", () => {

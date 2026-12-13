@@ -12,7 +12,7 @@ export const isDailyDifficulty = (difficulty: string | null | undefined) =>
   /^Daily \d{1,3}$/.test(difficulty ?? "");
 
 /** Small seeded generator so a given date always gives the same plan. */
-function seeded(seed: string): () => number {
+export function seeded(seed: string): () => number {
   let h = 2166136261;
   for (let i = 0; i < seed.length; i++) {
     h ^= seed.charCodeAt(i);
