@@ -3,6 +3,7 @@ import { trainingCategories } from "@/config/training";
 import { completedDailyDays, dailyStreak } from "@/lib/training/daily";
 import { trails } from "@/config/trails";
 import { completedTrails } from "@/lib/training/trails";
+import { summarizeWeekly } from "@/lib/training/weekly";
 import { highestTierCleared } from "@/lib/training/tiers";
 import type { ActivitySnapshot } from "./activity";
 import { accuracyByActivity, currentStreak, dayKey, longestStreak, type DayKey } from "./stats";
@@ -25,6 +26,9 @@ export interface PracticeSummary {
   bestTier: number;
   /** Guided trails finished. */
   trailsDone: number;
+  /** Weeks in which all three weekly challenges were finished, and the run of them in a row. */
+  weeksCleared: number;
+  weekStreak: number;
 }
 
 const techniqueIds = new Set(techniques.map((x) => x.id));
@@ -46,6 +50,7 @@ export function summarizePractice(
   const today = dayKey(now, timeZone);
   const categoryIds = trainingCategories.map((c) => c.id);
   const dailyComplete = completedDailyDays(snapshot.sessions, categoryIds, timeZone);
+  const weekly = summarizeWeekly(snapshot.sessions, categoryIds, timeZone, today);
   return {
     today,
     practiceDays,
@@ -60,6 +65,8 @@ export function summarizePractice(
     dailyDays: dailyComplete.size,
     dailyStreak: dailyStreak(dailyComplete, today),
     trailsDone: completedTrails(trails, snapshot.sessions),
+    weeksCleared: weekly.weeksCleared,
+    weekStreak: weekly.weekStreak,
     bestTier: Math.max(0, ...categoryIds.map((id) => highestTierCleared(snapshot.sessions, id))),
   };
 }
