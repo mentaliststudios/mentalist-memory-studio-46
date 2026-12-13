@@ -221,6 +221,45 @@ function MissingArt() {
   );
 }
 
+function OrderArt() {
+  const { tt } = useI18n();
+  const words = tt("art.words", "lantern|violin|maple|comet|harbor").split("|").slice(0, 4);
+  return (
+    <div className="flex h-full flex-wrap content-center items-center justify-center gap-2 p-5">
+      {words.map((w, i) => (
+        <span
+          key={w}
+          className="rounded-lg bg-card px-3 py-1.5 text-sm font-bold text-sun-foreground shadow-soft"
+        >
+          <span className="mr-1.5 text-primary">{i + 1}</span>
+          {w}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function CodesArt() {
+  const { tt } = useI18n();
+  const words = tt("art.words", "lantern|violin|maple|comet|harbor").split("|").slice(0, 3);
+  const codes = ["27", "84", "51"];
+  return (
+    <div className="grid h-full place-items-center p-5">
+      <ul className="w-full max-w-48 space-y-2">
+        {words.map((w, i) => (
+          <li
+            key={w}
+            className="flex items-center justify-between rounded-lg bg-card px-3 py-1.5 text-sm font-bold text-foreground shadow-soft"
+          >
+            <span>{w}</span>
+            <span className="font-display text-lg text-primary">{codes[i]}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 const art: Record<TrainingCategoryId, () => React.JSX.Element> = {
   visual: VisualMemoryArt,
   sequence: SequenceArt,
@@ -230,6 +269,8 @@ const art: Record<TrainingCategoryId, () => React.JSX.Element> = {
   names: NamesArt,
   match: MatchArt,
   missing: MissingArt,
+  order: OrderArt,
+  codes: CodesArt,
 };
 
 function TrainingCard({

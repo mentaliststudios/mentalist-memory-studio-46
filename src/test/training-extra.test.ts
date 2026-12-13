@@ -2,13 +2,16 @@ import { describe, expect, it } from "vitest";
 
 import { WORD_POOL } from "@/lib/training/exercises";
 import {
+  makeCodesRound,
   makeDeck,
   makeMissingRound,
+  makeOrderRound,
   matchColumns,
   matchResult,
+  orderResult,
   SYMBOLS,
 } from "@/lib/training/extra";
-import { matchTier, missingTier } from "@/lib/training/tiers";
+import { codesTier, matchTier, missingTier, orderTier } from "@/lib/training/tiers";
 
 describe("card match", () => {
   it("builds a deck with exactly two cards per symbol", () => {
@@ -47,6 +50,45 @@ describe("what's missing", () => {
       const others = round.options.filter((o) => o !== round.missing);
       expect(others.every((o) => !round.all.includes(o))).toBe(true);
       expect(new Set(round.options).size).toBe(4);
+    }
+  });
+});
+
+describe("order up", () => {
+  it("shows N distinct words and a different tapping order", () => {
+    for (let t = 1; t <= 40; t++) {
+      const { count } = orderTier(t);
+      const round = makeOrderRound(count, WORD_POOL);
+      expect(round.sequence).toHaveLength(count);
+      expect(new Set(round.sequence).size).toBe(count);
+      expect([...round.shuffled].sort()).toEqual([...round.sequence].sort());
+      expect(round.shuffled).not.toEqual(round.sequence);
+      expect(count).toBeLessThanOrEqual(WORD_POOL.length);
+    }
+  });
+
+  it("counts every wrong tap against the player", () => {
+    expect(orderResult(5, 0)).toEqual({ correct: 5, total: 5 });
+    expect(orderResult(5, 2)).toEqual({ correct: 3, total: 5 });
+    expect(orderResult(3, 9)).toEqual({ correct: 0, total: 3 });
+  });
+});
+
+describe("number codes", () => {
+  it("gives every word its own two-digit code and a question with 4 different options", () => {
+    for (let t = 1; t <= 40; t++) {
+      const { pairs: n } = codesTier(t);
+      const round = makeCodesRound(n, WORD_POOL);
+      expect(round.pairs).toHaveLength(n);
+      expect(new Set(round.pairs.map((p) => p.code)).size).toBe(n);
+      expect(round.pairs.every((p) => /^[1-9]\d$/.test(p.code))).toBe(true);
+      expect(round.questions).toHaveLength(n);
+      for (const q of round.questions) {
+        expect(q.options).toHaveLength(4);
+        expect(new Set(q.options).size).toBe(4);
+        expect(q.options).toContain(q.answer);
+        expect(round.pairs.find((p) => p.word === q.word)?.code).toBe(q.answer);
+      }
     }
   });
 });

@@ -130,3 +130,106 @@ export function makeMissingRound(
     options: shuffle([missing, ...decoys], random),
   };
 }
+
+/* ---------- Order Up: study words in order, then tap them back in that order ---------- */
+
+export const ORDER_LEVELS: Record<
+  TrainingLevel,
+  { count: number; studyMs: number; rounds: number }
+> = {
+  Beginner: { count: 4, studyMs: 5000, rounds: 4 },
+  Intermediate: { count: 5, studyMs: 6000, rounds: 4 },
+  Advanced: { count: 7, studyMs: 7500, rounds: 4 },
+  Expert: { count: 9, studyMs: 9000, rounds: 5 },
+};
+
+export interface OrderRound {
+  /** The words in the order they were shown. */
+  sequence: string[];
+  /** The same words in a different order, to tap from. */
+  shuffled: string[];
+}
+
+export function makeOrderRound(
+  count: number,
+  pool: readonly string[],
+  random: Random = Math.random,
+): OrderRound {
+  const sequence = shuffle(pool, random).slice(0, count);
+  let shuffled = shuffle(sequence, random);
+  // With two or more words the tapping order must differ from the shown order.
+  for (let tries = 0; sequence.length > 1 && tries < 20; tries++) {
+    if (shuffled.some((word, i) => word !== sequence[i])) break;
+    shuffled = shuffle(sequence, random);
+  }
+  return { sequence, shuffled };
+}
+
+/** Each position counts once: right on the first tap is a point, a wrong tap is a miss. */
+export function orderResult(positions: number, misses: number) {
+  return { correct: Math.max(0, positions - misses), total: positions };
+}
+
+/* ---------- Number Codes: learn word-and-number pairs, then recall the number ---------- */
+
+export const CODES_LEVELS: Record<
+  TrainingLevel,
+  { pairs: number; studyMs: number; rounds: number }
+> = {
+  Beginner: { pairs: 3, studyMs: 7000, rounds: 2 },
+  Intermediate: { pairs: 4, studyMs: 9000, rounds: 2 },
+  Advanced: { pairs: 5, studyMs: 11000, rounds: 2 },
+  Expert: { pairs: 7, studyMs: 14000, rounds: 2 },
+};
+
+export interface CodePair {
+  word: string;
+  /** Two digits, 10 to 99. */
+  code: string;
+}
+
+export interface CodeQuestion {
+  word: string;
+  answer: string;
+  options: string[];
+}
+
+export interface CodesRound {
+  pairs: CodePair[];
+  questions: CodeQuestion[];
+}
+
+const twoDigits = (random: Random) => String(10 + Math.floor(random() * 90));
+
+export function makeCodesRound(
+  pairCount: number,
+  pool: readonly string[],
+  random: Random = Math.random,
+): CodesRound {
+  const words = shuffle(pool, random).slice(0, pairCount);
+  const used = new Set<string>();
+  const pairs = words.map((word) => {
+    let code = twoDigits(random);
+    while (used.has(code)) code = twoDigits(random);
+    used.add(code);
+    return { word, code };
+  });
+  const questions = shuffle(pairs, random).map((pair) => {
+    // The other codes of the round make the best wrong answers; random ones fill the gaps.
+    const others = shuffle(
+      pairs.filter((p) => p !== pair).map((p) => p.code),
+      random,
+    ).slice(0, 3);
+    const options = new Set(others);
+    while (options.size < 3) {
+      const code = twoDigits(random);
+      if (code !== pair.code) options.add(code);
+    }
+    return {
+      word: pair.word,
+      answer: pair.code,
+      options: shuffle([pair.code, ...options], random),
+    };
+  });
+  return { pairs, questions };
+}

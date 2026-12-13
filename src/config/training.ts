@@ -1,8 +1,10 @@
 import {
+  ArrowDownUp,
   CircleHelp,
   Copy,
   Eye,
   Grid3x3,
+  KeyRound,
   Link2,
   ListOrdered,
   Users,
@@ -20,7 +22,9 @@ export type TrainingCategoryId =
   | "pattern"
   | "names"
   | "match"
-  | "missing";
+  | "missing"
+  | "order"
+  | "codes";
 
 export interface TrainingCategory {
   id: TrainingCategoryId;
@@ -96,6 +100,22 @@ export const trainingCategories: TrainingCategory[] = [
     skills: ["Observation", "Recall"],
     icon: CircleHelp,
     accent: "blush",
+  },
+  {
+    id: "order",
+    name: "Order Up",
+    description: "Study words in order, then tap them back in exactly the same order.",
+    skills: ["Order memory", "Sequencing"],
+    icon: ArrowDownUp,
+    accent: "sun",
+  },
+  {
+    id: "codes",
+    name: "Number Codes",
+    description: "Learn which two-digit code belongs to each word, then recall the codes.",
+    skills: ["Pairing", "Number memory"],
+    icon: KeyRound,
+    accent: "brand",
   },
 ];
 
