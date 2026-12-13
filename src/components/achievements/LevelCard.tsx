@@ -36,6 +36,14 @@ export function LevelCard({ info }: { info: LevelInfo }) {
         <p className="text-xs font-semibold text-muted-foreground">
           {t("ach.xp", { into: info.into, span: info.span, next: info.level + 1 })}
         </p>
+        <p className="text-xs font-semibold text-primary">
+          {info.nextRankLevel === null
+            ? t("ach.topTitle")
+            : t("ach.nextTitle", {
+                title: t(`ach.rank.${info.rank + 1}` as "ach.rank.0"),
+                level: info.nextRankLevel,
+              })}
+        </p>
       </div>
     </section>
   );

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { useSessionUser } from "@/lib/auth/use-session-user";
 import { activityQuery } from "@/lib/data/activity";
@@ -11,13 +12,16 @@ import {
   dayRankingQuery,
   isNicknameTaken,
   isValidNickname,
+  type RankRange,
   myRankingProfileQuery,
+  rangeScoresQuery,
   useJoinRanking,
   useLeaveRanking,
   useSubmitScore,
 } from "@/lib/data/leaderboard";
 import { myProfileQuery } from "@/lib/data/profile";
-import { dayKey } from "@/lib/data/stats";
+import { aggregateScores, standingOf } from "@/lib/data/leaderboardMath";
+import { addDays, dayKey } from "@/lib/data/stats";
 import { useI18n } from "@/lib/i18n/preferences";
 import { dailyPoints } from "@/lib/training/daily";
 import { cn } from "@/lib/utils";
@@ -37,6 +41,11 @@ export function RankingCard() {
   const submit = useSubmitScore(user.id);
   const [nickname, setNickname] = useState("");
   const [confirmLeave, setConfirmLeave] = useState(false);
+  const [range, setRange] = useState<RankRange>("today");
+  const from = range === "today" ? today : addDays(today, range === "week" ? -6 : -29);
+  const board = useQuery({ ...rangeScoresQuery(from, today), enabled: Boolean(me.data) });
+  const rows = useMemo(() => aggregateScores(board.data ?? []), [board.data]);
+  const standing = standingOf(rows, user.id);
 
   const points = useMemo(
     () => (activity ? dailyPoints(activity.sessions, today, timeZone) : 0),
@@ -108,9 +117,27 @@ export function RankingCard() {
           <p className="text-sm font-bold text-foreground">
             {t("rank.mine", { nick: me.data, points })}
           </p>
-          {ranking.data && ranking.data.length > 0 ? (
+          <Tabs value={range} onValueChange={(value) => setRange(value as RankRange)}>
+            <TabsList>
+              <TabsTrigger value="today">{t("rank.today")}</TabsTrigger>
+              <TabsTrigger value="week">{t("rank.week")}</TabsTrigger>
+              <TabsTrigger value="month">{t("rank.month")}</TabsTrigger>
+            </TabsList>
+          </Tabs>
+          {standing.position !== null ? (
+            <p className="text-sm font-semibold text-primary" aria-live="polite">
+              {standing.toPass
+                ? t("rank.toPass", {
+                    place: standing.position,
+                    points: standing.toPass.points,
+                    nick: standing.toPass.nickname,
+                  })
+                : t("rank.leading")}
+            </p>
+          ) : null}
+          {rows.length > 0 ? (
             <ol className="space-y-1.5" aria-label={t("rank.listAria")}>
-              {ranking.data.slice(0, 10).map((row, i) => (
+              {rows.slice(0, 10).map((row, i) => (
                 <li
                   key={row.userId}
                   className={cn(
