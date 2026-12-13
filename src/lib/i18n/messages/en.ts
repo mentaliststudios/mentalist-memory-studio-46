@@ -503,6 +503,7 @@ export const en = {
   "rank.join": "Join the ranking",
   "rank.privacy":
     "Only your nickname and today's points are shown to other people, never your name or email. You can leave at any time and your points are deleted.",
+  "rank.blocked": "That nickname is not allowed. Choose another one.",
   "rank.taken": "That nickname is taken. Try another.",
   "rank.error": "Could not join the ranking. Try again.",
   "rank.mine": "You are {nick}. Today's points: {points} of 300",

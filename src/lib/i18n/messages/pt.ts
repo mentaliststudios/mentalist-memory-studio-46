@@ -510,6 +510,7 @@ export const pt: Messages = {
   "rank.join": "Entrar no ranking",
   "rank.privacy":
     "Só seu apelido e os pontos de hoje aparecem para os outros, nunca seu nome ou e-mail. Você pode sair a qualquer momento e seus pontos são apagados.",
+  "rank.blocked": "Esse apelido não é permitido. Escolha outro.",
   "rank.taken": "Esse apelido já está em uso. Tente outro.",
   "rank.error": "Não foi possível entrar no ranking. Tente de novo.",
   "rank.mine": "Você é {nick}. Pontos de hoje: {points} de 300",

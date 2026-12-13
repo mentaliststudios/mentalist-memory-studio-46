@@ -2,10 +2,15 @@ import { queryOptions, useMutation, useQueryClient } from "@tanstack/react-query
 
 import { supabase } from "@/integrations/supabase/client";
 import { queryKeys } from "./keys";
+import { nicknameProblem } from "./nicknameFilter";
 
 /** Same rule as the database check: 3-20 letters, digits, dot, dash or underscore. */
 export const NICKNAME_PATTERN = /^[A-Za-z0-9_.-]{3,20}$/;
 export const isValidNickname = (value: string) => NICKNAME_PATTERN.test(value);
+
+/** Valid shape and not blocked by the nickname filter. */
+export const isNicknameAllowed = (value: string) =>
+  isValidNickname(value) && nicknameProblem(value) === null;
 
 type One<T> = T | T[] | null;
 const one = <T>(value: One<T>): T | null => (Array.isArray(value) ? (value[0] ?? null) : value);

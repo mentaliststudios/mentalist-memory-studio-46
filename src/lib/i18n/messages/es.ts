@@ -515,6 +515,7 @@ export const es: Messages = {
   "rank.join": "Unirme al ranking",
   "rank.privacy":
     "Solo se muestran tu apodo y los puntos de hoy, nunca tu nombre ni correo. Puedes salir cuando quieras y tus puntos se borran.",
+  "rank.blocked": "Ese apodo no está permitido. Elige otro.",
   "rank.taken": "Ese apodo ya está en uso. Prueba otro.",
   "rank.error": "No se pudo unir al ranking. Inténtalo de nuevo.",
   "rank.mine": "Eres {nick}. Puntos de hoy: {points} de 300",
