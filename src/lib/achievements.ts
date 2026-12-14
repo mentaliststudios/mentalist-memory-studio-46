@@ -69,6 +69,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: "tier-10", metric: "tier", target: 10, icon: Mountain, accent: "sun" },
   { id: "trail-1", metric: "trails", target: 1, icon: Route, accent: "mint" },
   { id: "trail-3", metric: "trails", target: 3, icon: Route, accent: "sun" },
+  { id: "trail-6", metric: "trails", target: 6, icon: Route, accent: "blush" },
   { id: "tier-20", metric: "tier", target: 20, icon: Mountain, accent: "blush" },
   { id: "sessions-25", metric: "sessions", target: 25, icon: Zap, accent: "brand" },
   { id: "sessions-250", metric: "sessions", target: 250, icon: Trophy, accent: "sun" },
