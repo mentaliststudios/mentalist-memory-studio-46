@@ -7,7 +7,7 @@ export interface TrailStep {
 }
 
 export interface Trail {
-  id: "kickstart" | "numbers" | "words";
+  id: "kickstart" | "numbers" | "words" | "order" | "codes" | "master";
   steps: TrailStep[];
 }
 
@@ -47,6 +47,43 @@ export const trails: Trail[] = [
       { category: "words", tier: 6 },
       { category: "association", tier: 7 },
       { category: "words", tier: 9 },
+    ],
+  },
+  {
+    id: "order",
+    steps: [
+      { category: "order", tier: 1 },
+      { category: "missing", tier: 2 },
+      { category: "order", tier: 3 },
+      { category: "match", tier: 4 },
+      { category: "order", tier: 5 },
+      { category: "missing", tier: 6 },
+      { category: "order", tier: 8 },
+    ],
+  },
+  {
+    id: "codes",
+    steps: [
+      { category: "codes", tier: 1 },
+      { category: "sequence", tier: 3 },
+      { category: "codes", tier: 3 },
+      { category: "pattern", tier: 4 },
+      { category: "codes", tier: 5 },
+      { category: "sequence", tier: 7 },
+      { category: "codes", tier: 7 },
+    ],
+  },
+  {
+    id: "master",
+    steps: [
+      { category: "visual", tier: 6 },
+      { category: "words", tier: 8 },
+      { category: "names", tier: 7 },
+      { category: "association", tier: 8 },
+      { category: "order", tier: 10 },
+      { category: "codes", tier: 9 },
+      { category: "missing", tier: 10 },
+      { category: "pattern", tier: 10 },
     ],
   },
 ];
