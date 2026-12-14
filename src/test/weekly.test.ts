@@ -20,6 +20,7 @@ const IDS = [
   "missing",
   "order",
   "codes",
+  "story",
 ];
 let n = 0;
 const session = (iso: string, over: Partial<CompletedSession> = {}): CompletedSession => ({

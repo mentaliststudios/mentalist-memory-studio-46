@@ -240,6 +240,19 @@ function OrderArt() {
   );
 }
 
+function StoryArt() {
+  return (
+    <div className="grid h-full place-items-center p-5">
+      <div className="w-full max-w-48 space-y-2 rounded-xl bg-card p-3 shadow-soft">
+        <div className="h-2 w-4/5 rounded-full bg-primary/60" />
+        <div className="h-2 w-full rounded-full bg-border" />
+        <div className="h-2 w-11/12 rounded-full bg-border" />
+        <div className="h-2 w-3/5 rounded-full bg-border" />
+      </div>
+    </div>
+  );
+}
+
 function CodesArt() {
   const { tt } = useI18n();
   const words = tt("art.words", "lantern|violin|maple|comet|harbor").split("|").slice(0, 3);
@@ -272,6 +285,7 @@ const art: Record<TrainingCategoryId, () => React.JSX.Element> = {
   missing: MissingArt,
   order: OrderArt,
   codes: CodesArt,
+  story: StoryArt,
 };
 
 function TrainingCard({

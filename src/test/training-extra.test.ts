@@ -1,17 +1,20 @@
 import { describe, expect, it } from "vitest";
 
+import { stories } from "@/config/stories";
 import { WORD_POOL } from "@/lib/training/exercises";
 import {
   makeCodesRound,
   makeDeck,
   makeMissingRound,
   makeOrderRound,
+  makeStoryRounds,
   matchColumns,
   matchResult,
   orderResult,
+  STORY_LEVELS,
   SYMBOLS,
 } from "@/lib/training/extra";
-import { codesTier, matchTier, missingTier, orderTier } from "@/lib/training/tiers";
+import { codesTier, matchTier, missingTier, orderTier, storyTier } from "@/lib/training/tiers";
 
 describe("card match", () => {
   it("builds a deck with exactly two cards per symbol", () => {
@@ -90,5 +93,32 @@ describe("number codes", () => {
         expect(round.pairs.find((p) => p.word === q.word)?.code).toBe(q.answer);
       }
     }
+  });
+});
+
+describe("short story", () => {
+  it("every story has 3 questions with 4 distinct options", () => {
+    expect(stories.length).toBeGreaterThanOrEqual(6);
+    for (const story of stories) {
+      expect(story.questions).toHaveLength(3);
+      for (const q of story.questions) expect(new Set(q.options).size).toBe(4);
+    }
+  });
+
+  it("picks distinct stories and shuffles every option list", () => {
+    for (const count of [2, 3]) {
+      const rounds = makeStoryRounds(stories, count);
+      expect(new Set(rounds.map((r) => r.storyId)).size).toBe(count);
+      for (const r of rounds) {
+        expect(r.questions).toHaveLength(3);
+        for (const q of r.questions) expect([...q.order].sort()).toEqual([0, 1, 2, 3]);
+      }
+    }
+  });
+
+  it("never asks for more stories than exist, at any level or tier", () => {
+    for (const level of Object.values(STORY_LEVELS))
+      expect(level.stories).toBeLessThanOrEqual(stories.length);
+    for (let t = 1; t <= 40; t++) expect(storyTier(t).stories).toBeLessThanOrEqual(stories.length);
   });
 });

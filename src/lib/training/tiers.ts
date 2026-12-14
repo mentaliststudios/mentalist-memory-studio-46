@@ -131,3 +131,10 @@ export const TIER_OF_LEVEL: Record<TrainingLevel, number> = {
   Advanced: 6,
   Expert: 9,
 };
+
+export function storyTier(tier: number) {
+  return {
+    stories: tier >= 6 ? 3 : 2,
+    readMs: clamp(42000 - tier * 1800, 15000, 42000),
+  };
+}
