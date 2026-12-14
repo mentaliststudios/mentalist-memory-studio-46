@@ -6,6 +6,7 @@ import {
   Grid3x3,
   KeyRound,
   Link2,
+  BookOpenText,
   ListOrdered,
   Users,
   WholeWord,
@@ -24,7 +25,8 @@ export type TrainingCategoryId =
   | "match"
   | "missing"
   | "order"
-  | "codes";
+  | "codes"
+  | "story";
 
 export interface TrainingCategory {
   id: TrainingCategoryId;
@@ -116,6 +118,14 @@ export const trainingCategories: TrainingCategory[] = [
     skills: ["Pairing", "Number memory"],
     icon: KeyRound,
     accent: "brand",
+  },
+  {
+    id: "story",
+    name: "Short Story",
+    description: "Read a mini-story, then answer questions about its details.",
+    skills: ["Comprehension", "Detail recall"],
+    icon: BookOpenText,
+    accent: "mint",
   },
 ];
 

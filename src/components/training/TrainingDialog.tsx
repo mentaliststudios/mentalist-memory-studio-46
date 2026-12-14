@@ -6,6 +6,7 @@ import { AssociationGame } from "@/components/training/AssociationGame";
 import { MatchGame } from "@/components/training/MatchGame";
 import { MissingGame } from "@/components/training/MissingGame";
 import { NamesGame } from "@/components/training/NamesGame";
+import { StoryGame } from "@/components/training/StoryGame";
 import { OrderGame } from "@/components/training/OrderGame";
 import { PatternGame } from "@/components/training/PatternGame";
 import { SequenceGame } from "@/components/training/SequenceGame";
@@ -49,6 +50,7 @@ const games: Record<TrainingCategoryId, Game> = {
   missing: MissingGame,
   order: OrderGame,
   codes: CodesGame,
+  story: StoryGame,
 };
 
 interface TrainingDialogProps {

@@ -233,3 +233,41 @@ export function makeCodesRound(
   });
   return { pairs, questions };
 }
+
+/* ---------- Short Story: read a mini-story, then answer questions about it ---------- */
+
+export const STORY_LEVELS: Record<TrainingLevel, { stories: number; readMs: number }> = {
+  Beginner: { stories: 2, readMs: 40000 },
+  Intermediate: { stories: 2, readMs: 30000 },
+  Advanced: { stories: 3, readMs: 24000 },
+  Expert: { stories: 3, readMs: 18000 },
+};
+
+export interface StoryQuestionRound {
+  /** Index of the question inside the story, used to find its translated text. */
+  index: number;
+  /** The options in display order, as indexes into the original option list (0 = right one). */
+  order: number[];
+}
+
+export interface StoryRound {
+  storyId: string;
+  questions: StoryQuestionRound[];
+}
+
+/** Picks distinct stories and shuffles each question's options. Option 0 is always the answer. */
+export function makeStoryRounds(
+  stories: readonly { id: string; questions: readonly unknown[] }[],
+  count: number,
+  random: Random = Math.random,
+): StoryRound[] {
+  return shuffle(stories, random)
+    .slice(0, count)
+    .map((story) => ({
+      storyId: story.id,
+      questions: story.questions.map((_, index) => ({
+        index,
+        order: shuffle([0, 1, 2, 3], random),
+      })),
+    }));
+}
