@@ -48,19 +48,18 @@ export function weeklyChallenges(start: DayKey): Challenge[] {
   }));
 }
 
-/** How far the week's sessions get toward each challenge. */
-function progressFor(
-  challenges: readonly Challenge[],
+/** Raw figures for one week's sessions, one per kind of challenge. */
+export function weekValues(
   weekSessions: readonly CompletedSession[],
   timeZone: string,
   dailyDaysInWeek: number,
-): ChallengeProgress[] {
+): Record<ChallengeKind, number> {
   const days = new Set(weekSessions.map((s) => dayKey(s.completed_at, timeZone)));
   const games = new Set(
     weekSessions.filter((s) => s.session_type === "training").map((s) => s.activity_key),
   );
   const seconds = weekSessions.reduce((sum, s) => sum + s.duration_seconds, 0);
-  const values: Record<ChallengeKind, number> = {
+  return {
     sessions: weekSessions.length,
     days: days.size,
     games: games.size,
@@ -70,11 +69,33 @@ function progressFor(
     ).length,
     daily: dailyDaysInWeek,
   };
+}
+
+/** How far the week's sessions get toward each challenge. */
+function progressFor(
+  challenges: readonly Challenge[],
+  weekSessions: readonly CompletedSession[],
+  timeZone: string,
+  dailyDaysInWeek: number,
+): ChallengeProgress[] {
+  const values = weekValues(weekSessions, timeZone, dailyDaysInWeek);
   return challenges.map((c) => ({
     ...c,
     value: Math.min(values[c.kind], c.target),
     done: values[c.kind] >= c.target,
   }));
+}
+
+/** This week's figures for the given sessions (used by the person's own goals). */
+export function currentWeekValues(
+  sessions: readonly CompletedSession[],
+  categoryIds: readonly string[],
+  timeZone: string,
+  today: DayKey,
+): Record<ChallengeKind, number> {
+  const start = weekStart(today);
+  const inWeek = groupByWeek(sessions, timeZone).get(start) ?? [];
+  return weekValues(inWeek, timeZone, completedDailyDays(inWeek, categoryIds, timeZone).size);
 }
 
 function groupByWeek(sessions: readonly CompletedSession[], timeZone: string) {
