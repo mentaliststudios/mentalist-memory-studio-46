@@ -47,6 +47,9 @@ export interface Wallet {
   bonus: number;
   /** Last day a chest was opened. */
   chestDay: DayKey | null;
+  /** Quests claimed on `questDay`. */
+  questDay: DayKey | null;
+  questsClaimed: string[];
 }
 
 export const EMPTY_WALLET: Wallet = {
@@ -56,6 +59,8 @@ export const EMPTY_WALLET: Wallet = {
   repaired: [],
   bonus: 0,
   chestDay: null,
+  questDay: null,
+  questsClaimed: [],
 };
 
 const count = (v: unknown) =>
@@ -76,6 +81,11 @@ export function parseWallet(raw: unknown): Wallet {
     bonus: count(r.bonus),
     chestDay:
       typeof r.chestDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.chestDay) ? r.chestDay : null,
+    questDay:
+      typeof r.questDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.questDay) ? r.questDay : null,
+    questsClaimed: Array.isArray(r.questsClaimed)
+      ? r.questsClaimed.filter((x): x is string => typeof x === "string").slice(0, 10)
+      : [],
   };
 }
 
@@ -140,4 +150,15 @@ export const chestReady = (w: Wallet, day: DayKey) => w.chestDay !== day;
 export function openChest(w: Wallet, day: DayKey): Wallet | null {
   if (!chestReady(w, day)) return null;
   return { ...w, bonus: w.bonus + chestReward(day), chestDay: day };
+}
+
+/** Quests already claimed today (the list resets on a new day). */
+export const claimedToday = (w: Wallet, day: DayKey): string[] =>
+  w.questDay === day ? w.questsClaimed : [];
+
+/** Claims one quest reward once per day; returns null when it was already claimed. */
+export function claimQuest(w: Wallet, day: DayKey, questId: string, reward: number): Wallet | null {
+  const claimed = claimedToday(w, day);
+  if (claimed.includes(questId)) return null;
+  return { ...w, bonus: w.bonus + reward, questDay: day, questsClaimed: [...claimed, questId] };
 }

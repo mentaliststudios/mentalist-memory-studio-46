@@ -5,6 +5,8 @@ import {
   buyFreeze,
   buyRepair,
   chestReady,
+  claimQuest,
+  claimedToday,
   chestReward,
   coinsEarned,
   EMPTY_WALLET,
@@ -72,6 +74,8 @@ describe("coins", () => {
       repaired: ["2026-12-01"],
       bonus: 0,
       chestDay: null,
+      questDay: null,
+      questsClaimed: [],
     });
   });
 
@@ -96,5 +100,15 @@ describe("coins", () => {
     expect(chestReady(opened!, "2026-12-14")).toBe(false);
     expect(openChest(opened!, "2026-12-14")).toBeNull();
     expect(chestReady(opened!, "2026-12-15")).toBe(true);
+  });
+
+  it("claims each quest reward once a day and resets on a new day", () => {
+    const a = claimQuest(EMPTY_WALLET, "2026-12-14", "sessions", 10);
+    expect(a?.bonus).toBe(10);
+    expect(claimQuest(a!, "2026-12-14", "sessions", 10)).toBeNull();
+    const b = claimQuest(a!, "2026-12-14", "games", 10);
+    expect(claimedToday(b!, "2026-12-14")).toEqual(["sessions", "games"]);
+    expect(claimedToday(b!, "2026-12-15")).toEqual([]);
+    expect(claimQuest(b!, "2026-12-15", "sessions", 10)?.bonus).toBe(20);
   });
 });
