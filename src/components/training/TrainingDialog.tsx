@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { Coins, Zap } from "lucide-react";
 import { useMemo, useState, type ComponentType } from "react";
 
 import { CodesGame } from "@/components/training/CodesGame";
@@ -25,6 +26,7 @@ import { useSessionUser } from "@/lib/auth/use-session-user";
 import { Stars } from "@/components/training/Stars";
 import { activityQuery } from "@/lib/data/activity";
 import { bestByLevel, CLEAR_PERCENT, recommendedLevel, starsFor } from "@/lib/training/mastery";
+import { coinsEarned } from "@/lib/goals/coins";
 import { dailyLabel } from "@/lib/training/daily";
 import { highestTierCleared, nextTier, tierLabel } from "@/lib/training/tiers";
 import { useSaveTraining } from "@/lib/data/training";
@@ -264,6 +266,26 @@ export function TrainingDialog({ categoryId, onClose, daily, trail }: TrainingDi
                     ? t("tr.savedOk")
                     : ""}
             </p>
+            {save.isSuccess ? (
+              <p className="flex flex-wrap items-center gap-2 text-sm font-extrabold text-foreground animate-rise">
+                <span className="flex items-center gap-1 rounded-lg bg-primary/15 px-2.5 py-1">
+                  <Zap className="size-4 text-primary" aria-hidden="true" />
+                  {t("cel.xp", {
+                    n: 20 + Math.floor((Date.now() - stage.startedAt.getTime()) / 60000),
+                  })}
+                </span>
+                <span className="flex items-center gap-1 rounded-lg bg-primary/15 px-2.5 py-1">
+                  <Coins className="size-4 text-primary" aria-hidden="true" />
+                  {t("cel.coins", {
+                    n: coinsEarned(
+                      [{ total_items: stage.result.total, correct_items: stage.result.correct }],
+                      0,
+                      0,
+                    ),
+                  })}
+                </span>
+              </p>
+            ) : null}
             <div className="flex flex-wrap gap-2">
               {save.isError ? (
                 <Button

@@ -1,8 +1,10 @@
-import { Check, Snowflake, Target } from "lucide-react";
+import { Check, Gift, Snowflake, Target } from "lucide-react";
+
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import type { DayKey } from "@/lib/data/stats";
-import { useExtraFreeze, walletStore } from "@/lib/goals/coins";
+import { chestReady, chestReward, openChest, useExtraFreeze, walletStore } from "@/lib/goals/coins";
 import { freezableDay, freezeStore, freezesLeft } from "@/lib/goals/freeze";
 import { GOAL_OPTIONS, goalProgress, goalStore } from "@/lib/goals/goal";
 import { useI18n } from "@/lib/i18n/preferences";
@@ -93,6 +95,25 @@ export function DailyGoalCard({ done, today, practicedDays }: Props) {
           </button>
         ))}
       </div>
+
+      {progress.reached && chestReady(wallet, today) ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-primary bg-primary/10 p-3">
+          <p className="text-sm font-bold text-foreground">{t("cel.chestReady")}</p>
+          <Button
+            size="sm"
+            onClick={() => {
+              const next = openChest(wallet, today);
+              if (next) {
+                setWallet(next);
+                toast.success(t("cel.chestOpened", { n: chestReward(today) }));
+              }
+            }}
+          >
+            <Gift aria-hidden="true" />
+            {t("cel.chestOpen")}
+          </Button>
+        </div>
+      ) : null}
 
       {canFreeze ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface-2 p-3">

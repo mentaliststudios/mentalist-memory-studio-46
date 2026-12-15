@@ -43,9 +43,20 @@ export interface Wallet {
   extraFreezes: number;
   /** Days covered by a streak repair. */
   repaired: DayKey[];
+  /** Coins from daily chests. */
+  bonus: number;
+  /** Last day a chest was opened. */
+  chestDay: DayKey | null;
 }
 
-export const EMPTY_WALLET: Wallet = { peak: 0, spent: 0, extraFreezes: 0, repaired: [] };
+export const EMPTY_WALLET: Wallet = {
+  peak: 0,
+  spent: 0,
+  extraFreezes: 0,
+  repaired: [],
+  bonus: 0,
+  chestDay: null,
+};
 
 const count = (v: unknown) =>
   typeof v === "number" && Number.isFinite(v) && v > 0 ? Math.floor(v) : 0;
@@ -62,12 +73,15 @@ export function parseWallet(raw: unknown): Wallet {
           (x): x is string => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x),
         )
       : [],
+    bonus: count(r.bonus),
+    chestDay:
+      typeof r.chestDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.chestDay) ? r.chestDay : null,
   };
 }
 
 export const walletStore = createLocalStore<Wallet>("mentalist-wallet", EMPTY_WALLET, parseWallet);
 
-export const balanceOf = (w: Wallet) => Math.max(0, w.peak - w.spent);
+export const balanceOf = (w: Wallet) => Math.max(0, w.peak + w.bonus - w.spent);
 
 /** Raises the stored peak when new earnings are higher; returns the same wallet when nothing changes. */
 export function syncPeak(w: Wallet, earned: number): Wallet {
@@ -111,4 +125,19 @@ export function buyRepair(w: Wallet, days: readonly DayKey[]): Wallet | null {
   const price = repairPrice(days);
   if (days.length === 0 || balanceOf(w) < price) return null;
   return { ...w, spent: w.spent + price, repaired: [...new Set([...w.repaired, ...days])] };
+}
+
+/** The daily chest holds 15 to 40 coins, fixed by the date so reloading cannot reroll it. */
+export function chestReward(day: DayKey): number {
+  let h = 0;
+  for (const ch of day) h = (h * 31 + ch.charCodeAt(0)) % 997;
+  return 15 + (h % 26);
+}
+
+export const chestReady = (w: Wallet, day: DayKey) => w.chestDay !== day;
+
+/** Opens today's chest once; returns null when it was already opened. */
+export function openChest(w: Wallet, day: DayKey): Wallet | null {
+  if (!chestReady(w, day)) return null;
+  return { ...w, bonus: w.bonus + chestReward(day), chestDay: day };
 }
