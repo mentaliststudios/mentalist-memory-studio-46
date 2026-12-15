@@ -25,10 +25,11 @@ export function freezableDay(
   practiced: ReadonlySet<DayKey>,
   frozen: readonly DayKey[],
   today: DayKey,
+  extra = 0,
 ): DayKey | null {
   const yesterday = addDays(today, -1);
   const covered = (d: DayKey) => practiced.has(d) || frozen.includes(d);
   if (covered(yesterday) || practiced.has(today)) return null;
   if (!covered(addDays(today, -2))) return null;
-  return freezesLeft(frozen, today) > 0 ? yesterday : null;
+  return freezesLeft(frozen, today) + extra > 0 ? yesterday : null;
 }

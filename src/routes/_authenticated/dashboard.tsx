@@ -1,3 +1,4 @@
+import { CoinShopCard } from "@/components/dashboard/CoinShopCard";
 import { DailyGoalCard } from "@/components/dashboard/DailyGoalCard";
 import { WeeklySummaryCard } from "@/components/dashboard/WeeklySummaryCard";
 import { FeaturedChallenges } from "@/components/dashboard/FeaturedChallenges";
@@ -42,6 +43,7 @@ import { activityQuery, type ActivitySnapshot } from "@/lib/data/activity";
 import { myProfileQuery } from "@/lib/data/profile";
 import { currentStreak, formatDuration, formatShortDate, weekKeys } from "@/lib/data/stats";
 import { summarizePractice } from "@/lib/data/summary";
+import { coinsEarned, walletStore } from "@/lib/goals/coins";
 import { freezeStore } from "@/lib/goals/freeze";
 import { weeklySummary } from "@/lib/goals/weekly";
 import { weekdayLabels } from "@/lib/i18n/format";
@@ -150,10 +152,15 @@ function DashboardPage() {
   const summary = useMemo(() => summarizePractice(activity, timeZone), [activity, timeZone]);
   const week = weekKeys(summary.today);
   const [frozen] = freezeStore.useValue();
+  const [wallet] = walletStore.useValue();
   // A frozen day keeps the streak alive; it does not count as a practice day anywhere else.
   const streak = useMemo(
-    () => currentStreak(new Set([...summary.practiceDays.keys(), ...frozen]), summary.today),
-    [summary, frozen],
+    () =>
+      currentStreak(
+        new Set([...summary.practiceDays.keys(), ...frozen, ...wallet.repaired]),
+        summary.today,
+      ),
+    [summary, frozen, wallet.repaired],
   );
   const weekly = useMemo(
     () => weeklySummary(activity.sessions, timeZone, summary.today),
@@ -163,7 +170,13 @@ function DashboardPage() {
   const firstName = profile?.display_name?.trim().split(/\s+/)[0] ?? null;
   const hasSessions = summary.sessionCount > 0;
   const values = metricValues(summary, activity);
-  const level = levelFor(values, evaluateAchievements(values).filter((x) => x.earned).length);
+  const achievementsEarned = evaluateAchievements(values).filter((x) => x.earned).length;
+  const level = levelFor(values, achievementsEarned);
+  const coins = coinsEarned(activity.sessions, achievementsEarned, summary.dailyDays);
+  const practicedWithRepairs = useMemo(
+    () => new Set([...summary.practiceDays.keys(), ...wallet.repaired]),
+    [summary, wallet.repaired],
+  );
 
   return (
     <div className="space-y-10 md:space-y-12">
@@ -186,10 +199,12 @@ function DashboardPage() {
         <DailyGoalCard
           done={summary.practiceDays.get(summary.today) ?? 0}
           today={summary.today}
-          practicedDays={new Set(summary.practiceDays.keys())}
+          practicedDays={practicedWithRepairs}
         />
         <WeeklySummaryCard {...weekly} />
       </div>
+
+      <CoinShopCard earned={coins} today={summary.today} practicedDays={practicedWithRepairs} />
 
       <LevelCard info={level} />
 

@@ -2,6 +2,7 @@ import { Check, Snowflake, Target } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import type { DayKey } from "@/lib/data/stats";
+import { useExtraFreeze, walletStore } from "@/lib/goals/coins";
 import { freezableDay, freezeStore, freezesLeft } from "@/lib/goals/freeze";
 import { GOAL_OPTIONS, goalProgress, goalStore } from "@/lib/goals/goal";
 import { useI18n } from "@/lib/i18n/preferences";
@@ -23,7 +24,9 @@ export function DailyGoalCard({ done, today, practicedDays }: Props) {
   const [goal, setGoal] = goalStore.useValue();
   const [frozen, setFrozen] = freezeStore.useValue();
   const progress = goalProgress(done, goal);
-  const canFreeze = freezableDay(practicedDays, frozen, today);
+  const [wallet, setWallet] = walletStore.useValue();
+  const canFreeze = freezableDay(practicedDays, frozen, today, wallet.extraFreezes);
+  const monthlyLeft = freezesLeft(frozen, today);
 
   return (
     <section aria-labelledby="goal-title" className="panel space-y-4 p-5 md:p-6">
@@ -94,9 +97,16 @@ export function DailyGoalCard({ done, today, practicedDays }: Props) {
       {canFreeze ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface-2 p-3">
           <p className="text-sm text-muted-foreground">{t("goal.freezeHint")}</p>
-          <Button size="sm" variant="soft" onClick={() => setFrozen([...frozen, canFreeze])}>
+          <Button
+            size="sm"
+            variant="soft"
+            onClick={() => {
+              if (monthlyLeft === 0) setWallet(useExtraFreeze(wallet));
+              setFrozen([...frozen, canFreeze]);
+            }}
+          >
             <Snowflake aria-hidden="true" />
-            {t("goal.freeze", { n: freezesLeft(frozen, today) })}
+            {t("goal.freeze", { n: monthlyLeft + wallet.extraFreezes })}
           </Button>
         </div>
       ) : null}
