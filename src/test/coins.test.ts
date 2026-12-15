@@ -1,0 +1,79 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  balanceOf,
+  buyFreeze,
+  buyRepair,
+  coinsEarned,
+  EMPTY_WALLET,
+  FREEZE_PRICE,
+  parseWallet,
+  repairableDays,
+  syncPeak,
+} from "@/lib/goals/coins";
+import { freezableDay } from "@/lib/goals/freeze";
+
+describe("coins", () => {
+  it("earns from sessions, quality, achievements and daily workouts", () => {
+    const sessions = [
+      { total_items: 10, correct_items: 10 }, // 5 + 5 + 5
+      { total_items: 10, correct_items: 8 }, // 5 + 5
+      { total_items: 10, correct_items: 3 }, // 5
+      { total_items: null, correct_items: null }, // 5
+    ];
+    expect(coinsEarned(sessions, 2, 1)).toBe(15 + 10 + 5 + 5 + 40 + 10);
+  });
+
+  it("never lets the peak go down and never shows a negative balance", () => {
+    const w = syncPeak(EMPTY_WALLET, 100);
+    expect(syncPeak(w, 60)).toBe(w);
+    expect(balanceOf({ ...w, spent: 500 })).toBe(0);
+  });
+
+  it("buys a freeze only with enough coins", () => {
+    expect(buyFreeze({ ...EMPTY_WALLET, peak: FREEZE_PRICE - 1 })).toBeNull();
+    const next = buyFreeze({ ...EMPTY_WALLET, peak: 100 });
+    expect(next?.extraFreezes).toBe(1);
+    expect(balanceOf(next!)).toBe(100 - FREEZE_PRICE);
+  });
+
+  it("finds a repairable gap of 1-3 days when the streak was alive before it", () => {
+    const practiced = new Set(["2026-12-01", "2026-12-02", "2026-12-03"]);
+    expect(repairableDays(practiced, [], "2026-12-05")).toEqual(["2026-12-04"]);
+    expect(repairableDays(practiced, [], "2026-12-07")).toEqual([
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06",
+    ]);
+    expect(repairableDays(practiced, [], "2026-12-08")).toEqual([]); // 4 days missed
+    expect(repairableDays(new Set([...practiced, "2026-12-05"]), [], "2026-12-05")).toEqual([]);
+    expect(repairableDays(new Set(), [], "2026-12-05")).toEqual([]); // no streak to save
+  });
+
+  it("charges per missed day and records the repaired days", () => {
+    const days = ["2026-12-04", "2026-12-05"];
+    expect(buyRepair({ ...EMPTY_WALLET, peak: 99 }, days)).toBeNull();
+    const next = buyRepair({ ...EMPTY_WALLET, peak: 120 }, days);
+    expect(next?.repaired).toEqual(days);
+    expect(balanceOf(next!)).toBe(20);
+  });
+
+  it("parses bad stored data safely", () => {
+    expect(parseWallet("x")).toEqual(EMPTY_WALLET);
+    expect(
+      parseWallet({ peak: -4, spent: "a", extraFreezes: 2.7, repaired: ["bad", "2026-12-01"] }),
+    ).toEqual({
+      peak: 0,
+      spent: 0,
+      extraFreezes: 2,
+      repaired: ["2026-12-01"],
+    });
+  });
+
+  it("lets a bought freeze cover yesterday when the monthly ones are used", () => {
+    const practiced = new Set(["2026-12-01", "2026-12-02", "2026-12-03"]);
+    const used = ["2026-12-10", "2026-12-11"];
+    expect(freezableDay(practiced, used, "2026-12-05")).toBeNull();
+    expect(freezableDay(practiced, used, "2026-12-05", 1)).toBe("2026-12-04");
+  });
+});
