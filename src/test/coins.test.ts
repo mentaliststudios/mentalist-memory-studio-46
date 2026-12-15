@@ -4,9 +4,12 @@ import {
   balanceOf,
   buyFreeze,
   buyRepair,
+  chestReady,
+  chestReward,
   coinsEarned,
   EMPTY_WALLET,
   FREEZE_PRICE,
+  openChest,
   parseWallet,
   repairableDays,
   syncPeak,
@@ -67,6 +70,8 @@ describe("coins", () => {
       spent: 0,
       extraFreezes: 2,
       repaired: ["2026-12-01"],
+      bonus: 0,
+      chestDay: null,
     });
   });
 
@@ -75,5 +80,21 @@ describe("coins", () => {
     const used = ["2026-12-10", "2026-12-11"];
     expect(freezableDay(practiced, used, "2026-12-05")).toBeNull();
     expect(freezableDay(practiced, used, "2026-12-05", 1)).toBe("2026-12-04");
+  });
+
+  it("opens the daily chest once, with a fixed reward between 15 and 40", () => {
+    for (let d = 1; d <= 28; d++) {
+      const day = `2026-12-${String(d).padStart(2, "0")}`;
+      const reward = chestReward(day);
+      expect(reward).toBeGreaterThanOrEqual(15);
+      expect(reward).toBeLessThanOrEqual(40);
+      expect(chestReward(day)).toBe(reward);
+    }
+    const opened = openChest(EMPTY_WALLET, "2026-12-14");
+    expect(opened?.bonus).toBe(chestReward("2026-12-14"));
+    expect(balanceOf(opened!)).toBe(opened!.bonus);
+    expect(chestReady(opened!, "2026-12-14")).toBe(false);
+    expect(openChest(opened!, "2026-12-14")).toBeNull();
+    expect(chestReady(opened!, "2026-12-15")).toBe(true);
   });
 });

@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo } from "react";
 import { toast } from "sonner";
 
-import { evaluateAchievements, metricValues } from "@/lib/achievements";
+import { evaluateAchievements, levelFor, metricValues } from "@/lib/achievements";
 import { activityQuery } from "@/lib/data/activity";
 import { myProfileQuery } from "@/lib/data/profile";
 import { summarizePractice } from "@/lib/data/summary";
@@ -22,9 +22,11 @@ export function useAchievementToasts(userId: string) {
   const earned = useMemo(() => {
     if (!activity) return null;
     const values = metricValues(summarizePractice(activity, timeZone), activity);
-    return evaluateAchievements(values)
+    const ids = evaluateAchievements(values)
       .filter((a) => a.earned)
       .map((a) => a.id);
+    const info = levelFor(values, ids.length);
+    return { ids, level: info.level, rank: info.rank };
   }, [activity, timeZone]);
 
   useEffect(() => {
@@ -34,7 +36,7 @@ export function useAchievementToasts(userId: string) {
       const raw = localStorage.getItem(key);
       const seen = new Set<string>(raw ? (JSON.parse(raw) as string[]) : []);
       if (raw !== null) {
-        for (const id of earned) {
+        for (const id of earned.ids) {
           if (!seen.has(id)) {
             toast.success(t("ach.unlocked"), {
               description: t(`ach.${id}` as "ach.first-session"),
@@ -42,7 +44,26 @@ export function useAchievementToasts(userId: string) {
           }
         }
       }
-      localStorage.setItem(key, JSON.stringify(earned));
+      localStorage.setItem(key, JSON.stringify(earned.ids));
+
+      // Level and title ups use the same rule: the first visit on a device only records.
+      const levelKey = `mentalist.level.${userId}`;
+      const prevRaw = localStorage.getItem(levelKey);
+      if (prevRaw !== null) {
+        const prev = JSON.parse(prevRaw) as { level?: number; rank?: number };
+        if (typeof prev.level === "number" && earned.level > prev.level) {
+          toast.success(t("cel.levelUp", { n: earned.level }));
+        }
+        if (typeof prev.rank === "number" && earned.rank > prev.rank) {
+          toast.success(
+            t("cel.newTitle", { title: t(`ach.rank.${earned.rank}` as "ach.rank.0") }),
+            {
+              duration: 8000,
+            },
+          );
+        }
+      }
+      localStorage.setItem(levelKey, JSON.stringify({ level: earned.level, rank: earned.rank }));
     } catch {
       // Storage unavailable: skip the celebration rather than risk repeating it.
     }
