@@ -1,5 +1,6 @@
 import { Sparkles } from "lucide-react";
 
+import { MindOrb } from "@/components/achievements/MindOrb";
 import { useI18n } from "@/lib/i18n/preferences";
 import type { LevelInfo } from "@/lib/achievements";
 
@@ -12,9 +13,9 @@ export function LevelCard({ info }: { info: LevelInfo }) {
       aria-label={t("ach.levelAria", { level: info.level })}
       className="panel flex items-center gap-4 p-5"
     >
-      <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-primary/15 font-display text-3xl font-extrabold text-primary shadow-glow">
+      <MindOrb rank={info.rank} className="size-20">
         {info.level}
-      </span>
+      </MindOrb>
       <div className="min-w-0 flex-1 space-y-2">
         <p className="flex items-center gap-1.5 text-sm font-bold text-foreground">
           <Sparkles className="size-4 text-primary" aria-hidden="true" />
