@@ -1,9 +1,17 @@
 import { VERBAL_QUESTIONS } from "@/config/reasoning";
 
 import { makeMatrixItem } from "./matrix";
+import { makeQuantItems } from "./quant";
 import { makeRotationItem } from "./rotation";
 import { makeSeriesItem } from "./series";
-import { DOMAINS, shuffle, type ChoiceItem, type Domain, type Rng } from "./types";
+import {
+  domainsFor,
+  shuffle,
+  type ChoiceItem,
+  type Domain,
+  type Rng,
+  type TestMode,
+} from "./types";
 
 export const LEVELS = [1, 2, 3, 4, 5, 6];
 /** How many of the 4 logic puzzles from the verbal bank go into a test. */
@@ -12,7 +20,10 @@ export const LOGIC_PER_TEST = 4;
 /** The test in the order it is taken: each part has its items from easy to hard. */
 export function buildChoiceParts(
   rng: Rng = Math.random,
-): Record<"verbal" | "fluid" | "spatial", ChoiceItem[]> {
+  mode: TestMode = "quick",
+): Record<"verbal" | "fluid" | "quant" | "spatial", ChoiceItem[]> {
+  const full = mode === "full";
+  const perLevel = full ? 2 : 1;
   const verbalItem = (q: (typeof VERBAL_QUESTIONS)[number]): ChoiceItem => ({
     id: `v${q.id}`,
     domain: "verbal",
@@ -24,23 +35,27 @@ export function buildChoiceParts(
   // One similarity per difficulty step, drawn from a bigger bank so tests differ.
   const similarities = LEVELS.flatMap((weight) => {
     const pool = VERBAL_QUESTIONS.filter((q) => q.group === "similarities" && q.weight === weight);
-    const pick = shuffle(pool, rng)[0];
-    return pick ? [verbalItem(pick)] : [];
+    return shuffle(pool, rng).slice(0, perLevel).map(verbalItem);
   });
   const logic = shuffle(
     VERBAL_QUESTIONS.filter((q) => q.group === "logic"),
     rng,
   )
-    .slice(0, LOGIC_PER_TEST)
+    .slice(0, full ? LOGIC_PER_TEST + 2 : LOGIC_PER_TEST)
     .map(verbalItem);
   const byWeight = (a: ChoiceItem, b: ChoiceItem) => a.weight - b.weight;
   return {
     verbal: [...similarities, ...logic].sort(byWeight),
     fluid: [
-      ...LEVELS.map((level) => makeMatrixItem(level, rng)),
+      ...LEVELS.flatMap((level) =>
+        Array.from({ length: perLevel }, () => makeMatrixItem(level, rng)),
+      ),
       ...LEVELS.map((level) => makeSeriesItem(level, rng)),
     ],
-    spatial: LEVELS.map((level) => makeRotationItem(level, rng)),
+    quant: full ? makeQuantItems(rng) : [],
+    spatial: LEVELS.flatMap((level) =>
+      Array.from({ length: perLevel }, () => makeRotationItem(level, rng)),
+    ),
   };
 }
 
@@ -94,8 +109,11 @@ export function bandFor(overall: number): Band {
   return "warmup";
 }
 
-export function summarize(indices: Record<Domain, number>): AssessmentScore {
-  const domains = DOMAINS.map((domain) => ({ domain, index: indices[domain] }));
+export function summarize(
+  indices: Partial<Record<Domain, number>>,
+  mode: TestMode = "quick",
+): AssessmentScore {
+  const domains = domainsFor(mode).map((domain) => ({ domain, index: indices[domain] ?? 0 }));
   const overall = Math.round(domains.reduce((sum, d) => sum + d.index, 0) / domains.length);
   const sorted = [...domains].sort((a, b) => b.index - a.index);
   return {

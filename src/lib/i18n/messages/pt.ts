@@ -251,6 +251,59 @@ export const pt: Messages = {
   "fab.iqText": "Teste de raciocínio baseado na ciência",
   "fab.mentalist": "Habilidades Mentalist",
   "fab.mentalistText": "As habilidades de um mentalista de verdade. Em breve",
+  "iq.fullOnly": "teste completo",
+  "iq.mode.quick": "Teste rápido",
+  "iq.mode.quickText": "5 partes, cerca de 12 minutos. Uma boa primeira olhada.",
+  "iq.mode.full": "Teste completo",
+  "iq.mode.fullText":
+    "7 partes e quase o dobro de perguntas, de 35 a 40 minutos. A versão mais completa.",
+  "iq.d.quant": "Raciocínio quantitativo",
+  "iq.d.recall": "Memória associativa",
+  "iq.dHint.quant": "Resolva problemas curtos com números que pedem raciocínio, não fórmulas.",
+  "iq.dHint.recall":
+    "Aprenda pares de símbolos e códigos e lembre qual código ia com cada símbolo.",
+  "iq.ask.recall": "Qual código ia com este símbolo?",
+  "iq.recall.study": "Aprenda estes pares",
+  "iq.recall.pairs": "Pares de símbolo e código",
+  "iq.recall.hint":
+    "Os pares somem após {seconds} segundos. Você pode continuar antes quando estiver pronto.",
+  "iq.recall.ready": "Estou pronto",
+  "iq.count.recall": "Aprenda {count} pares em {seconds} segundos e responda {count} perguntas",
+  "iq.qt.1": "{a} canetas custam {b}. Quanto custam {c} canetas?",
+  "iq.qt.2":
+    "Um trem percorre {a} km em {b} horas em velocidade constante. Quantos km percorre em {c} horas?",
+  "iq.qt.3":
+    "Um reservatório comporta {a} litros e está {b}% cheio. Quantos litros de água há nele?",
+  "iq.qt.4": "A soma de três números inteiros consecutivos é {a}. Qual é o maior deles?",
+  "iq.qt.5": "Penso em um número, multiplico por {a}, subtraio {b} e obtenho {c}. Qual é o número?",
+  "iq.qt.6": "A média de quatro números é {a}. Três deles são {b}, {c} e {d}. Qual é o quarto?",
+  "iq.qt.7":
+    "{a} máquinas fazem {b} peças em {c} horas. Quantas peças {d} máquinas fazem em {e} horas?",
+  "iq.qt.8":
+    "Um casaco custa {a}. O preço cai 20% e depois o novo preço cai 25%. Qual é o preço final?",
+  "iq.qt.9":
+    "Ana é {a} anos mais velha que Bia. Daqui a {b} anos a soma das idades delas será {c}. Quantos anos Bia tem agora?",
+  "iq.m.title": "A ciência por trás deste teste",
+  "iq.m.intro":
+    "A estrutura segue o modelo Cattell-Horn-Carroll (CHC), a base da maioria dos testes de inteligência modernos. Todas as perguntas são originais: nenhuma foi copiada de um teste comercial ou clínico.",
+  "iq.m.tableCaption": "Cada parte, a habilidade CHC que ela mede e a tarefa usada",
+  "iq.m.colPart": "Parte",
+  "iq.m.colChc": "Habilidade CHC",
+  "iq.m.colTask": "Tarefa neste teste",
+  "iq.m.chc.verbal": "Gc · Compreensão-conhecimento",
+  "iq.m.chc.fluid": "Gf · Raciocínio fluido",
+  "iq.m.chc.quant": "Gq · Conhecimento quantitativo",
+  "iq.m.chc.spatial": "Gv · Processamento visual",
+  "iq.m.chc.memory": "Gsm · Memória de curto prazo",
+  "iq.m.chc.recall": "Glr · Armazenamento e recuperação de longo prazo",
+  "iq.m.chc.speed": "Gs · Velocidade de processamento",
+  "iq.m.scoreTitle": "Como a pontuação é feita",
+  "iq.m.scoreText":
+    "Perguntas mais difíceis valem mais. As respostas de múltipla escolha são corrigidas por acerto ao acaso, então responder no chute dá cerca de 0. Cada parte vira um índice de 0 a 100 e o resultado geral é a média deles.",
+  "iq.m.notTitle": "O que ele não é",
+  "iq.m.notText":
+    "Não é um teste de QI oficial nem clínico e não dá um número de QI. Um QI de verdade exige normas de milhares de pessoas e um examinador treinado, e testes online sem supervisão não conseguem oferecer isso. Use para ver seus pontos fortes e comparar com seus próprios resultados anteriores.",
+  "iq.m.refs": "Fontes em que a estrutura se baseia",
   "week.title": "Sua semana",
   "week.vs": "Esta semana comparada com a anterior",
   "week.sessions": "Sessões",
@@ -1363,13 +1416,13 @@ export const pt: Messages = {
   "sk.eyebrow": "Habilidades",
   "sk.title": "Habilidades Mentalist",
   "iq.desc":
-    "Uma avaliação de raciocínio em cinco partes baseada nas mesmas áreas dos testes de inteligência profissionais: verbal, raciocínio fluido, visuoespacial, memória de trabalho e velocidade.",
+    "Uma avaliação de raciocínio baseada no modelo Cattell-Horn-Carroll que os testes de inteligência profissionais usam: verbal, raciocínio fluido, quantitativo, visuoespacial, memória e velocidade. Versão rápida ou completa.",
   "iq.introTitle": "Avaliação de raciocínio",
   "iq.about.title": "Como isto se relaciona com os testes de QI oficiais",
   "iq.about.text":
     "Testes profissionais como o WAIS agrupam suas tarefas em cinco áreas amplas: compreensão verbal, raciocínio fluido, visuoespacial, memória de trabalho e velocidade de processamento. Esta avaliação cobre as mesmas cinco áreas com perguntas originais. Um QI de verdade também precisa de normas: os resultados de milhares de pessoas para comparar com você, e um examinador treinado. Um app não consegue oferecer isso, então o Mentalist mostra um índice de prática de 0 a 100 e nunca um número de QI.",
   "iq.how":
-    "Cerca de 25 a 30 minutos · 5 partes · Procure um lugar tranquilo · Sem calculadora, papel ou ajuda. Algumas partes são visuais.",
+    "Teste rápido: cerca de 12 minutos. Teste completo: de 35 a 40 minutos. Procure um lugar tranquilo · Sem calculadora, papel ou ajuda. Algumas partes são visuais.",
   "iq.start": "Começar a avaliação",
   "iq.again": "Fazer de novo",
   "iq.history.title": "Seus resultados recentes",

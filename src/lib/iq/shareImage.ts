@@ -52,7 +52,7 @@ export function drawShareCard(canvas: HTMLCanvasElement, card: ShareCard): void 
   const left = 140;
   const barW = W - left * 2;
   card.rows.forEach((row, i) => {
-    const y = 720 + i * 100;
+    const y = 720 + i * (card.rows.length > 5 ? 78 : 100);
     ctx.textAlign = "left";
     ctx.fillStyle = "#ffffff";
     ctx.font = font(700, 36);

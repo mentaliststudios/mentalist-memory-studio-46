@@ -6,6 +6,8 @@ import { addResult, parseResults } from "@/lib/iq/history";
 import { checkDigits, expectedDigits, makeDigitItems } from "@/lib/iq/memory";
 import { makeMatrixItem } from "@/lib/iq/matrix";
 import { keyOf, makeRotationItem, sameWhenTurned } from "@/lib/iq/rotation";
+import { makeQuantItem, makeQuantItems, QUANT_LEVELS } from "@/lib/iq/quant";
+import { makeRecallRound, RECALL_PAIRS } from "@/lib/iq/recall";
 import { makeSeriesItem } from "@/lib/iq/series";
 import { makeSpeedTrial, speedIndex } from "@/lib/iq/speed";
 import type { Rng } from "@/lib/iq/types";
@@ -147,5 +149,80 @@ describe("assessment", () => {
     let list = [good];
     for (let i = 0; i < 15; i++) list = addResult(list, { ...good, at: i });
     expect(list).toHaveLength(10);
+  });
+});
+
+describe("quantitative items", () => {
+  it("always have a whole-number answer among four distinct positive options", () => {
+    for (let seed = 1; seed <= 300; seed++) {
+      const rng = seeded(seed);
+      for (let level = 1; level <= 6; level++) {
+        const item = makeQuantItem(level, rng);
+        const texts = item.options.map((o) => (o.kind === "text" ? o.text : ""));
+        expect(texts).toHaveLength(4);
+        expect(new Set(texts).size).toBe(4);
+        for (const text of texts) {
+          expect(Number.isInteger(Number(text))).toBe(true);
+          expect(Number(text)).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it("makes the part with eight questions that get harder", () => {
+    const items = makeQuantItems(seeded(4));
+    expect(items).toHaveLength(QUANT_LEVELS.length);
+    expect(items.map((i) => i.weight)).toEqual(QUANT_LEVELS);
+  });
+});
+
+describe("associative recall", () => {
+  it("asks about every pair once and the right code is always an option", () => {
+    for (let seed = 1; seed <= 100; seed++) {
+      const round = makeRecallRound(seeded(seed));
+      expect(round.pairs).toHaveLength(RECALL_PAIRS);
+      expect(new Set(round.pairs.map((p) => p.code)).size).toBe(RECALL_PAIRS);
+      expect(round.items).toHaveLength(RECALL_PAIRS);
+      for (const item of round.items) {
+        if (item.stem.kind !== "recall") throw new Error("wrong stem");
+        const symbol = item.stem.symbol;
+        const pair = round.pairs.find((p) => p.symbol === symbol);
+        const chosen = item.options[item.answer];
+        expect(chosen.kind === "text" && chosen.text).toBe(String(pair?.code));
+        expect(new Set(item.options.map((o) => (o.kind === "text" ? o.text : ""))).size).toBe(4);
+      }
+    }
+  });
+});
+
+describe("full test", () => {
+  it("has more questions than the quick test and adds the quantitative part", () => {
+    const quick = buildChoiceParts(seeded(5), "quick");
+    const full = buildChoiceParts(seeded(5), "full");
+    expect(quick.quant).toHaveLength(0);
+    expect(full.quant).toHaveLength(8);
+    expect(full.verbal.length).toBeGreaterThan(quick.verbal.length);
+    expect(full.fluid.length).toBeGreaterThan(quick.fluid.length);
+    expect(full.spatial).toHaveLength(12);
+    for (const part of [full.verbal, full.fluid, full.spatial, full.quant]) {
+      const weights = part.map((i) => i.weight);
+      expect(part.length).toBeGreaterThan(0);
+      expect(new Set(part.map((i) => i.id)).size).toBeGreaterThan(part.length / 2);
+      expect(weights.every((w) => w >= 1 && w <= 6)).toBe(true);
+    }
+  });
+
+  it("summarizes seven areas in the full mode and keeps old five-area results readable", () => {
+    const full = summarize(
+      { verbal: 80, fluid: 60, quant: 50, spatial: 40, memory: 100, recall: 70, speed: 20 },
+      "full",
+    );
+    expect(full.domains).toHaveLength(7);
+    expect(full.overall).toBe(60);
+    const old = JSON.stringify([
+      { at: 1, overall: 50, domains: { verbal: 1, fluid: 2, spatial: 3, memory: 4, speed: 5 } },
+    ]);
+    expect(parseResults(old)).toHaveLength(1);
+    expect(parseResults(JSON.stringify([{ at: 1, overall: 50, domains: {} }]))).toEqual([]);
   });
 });

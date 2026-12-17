@@ -246,6 +246,60 @@ export const en = {
   "fab.iqText": "Five-part reasoning test based on science",
   "fab.mentalist": "Mentalist Skills",
   "fab.mentalistText": "The skills of a real mentalist. Coming soon",
+  "iq.fullOnly": "full test",
+  "iq.mode.quick": "Quick test",
+  "iq.mode.quickText": "5 parts, about 12 minutes. A good first look.",
+  "iq.mode.full": "Full test",
+  "iq.mode.fullText":
+    "7 parts and about twice the questions, 35 to 40 minutes. The most complete version.",
+  "iq.d.quant": "Quantitative reasoning",
+  "iq.d.recall": "Associative memory",
+  "iq.dHint.quant": "Solve short number problems that need reasoning, not formulas.",
+  "iq.dHint.recall":
+    "Learn pairs of symbols and codes, then recall which code went with which symbol.",
+  "iq.ask.recall": "Which code went with this symbol?",
+  "iq.recall.study": "Learn these pairs",
+  "iq.recall.pairs": "Symbol and code pairs",
+  "iq.recall.hint":
+    "The pairs disappear after {seconds} seconds. You can continue earlier when you are ready.",
+  "iq.recall.ready": "I am ready",
+  "iq.count.recall": "Learn {count} pairs in {seconds} seconds, then answer {count} questions",
+  "iq.qt.1": "{a} pens cost {b}. How much do {c} pens cost?",
+  "iq.qt.2":
+    "A train travels {a} km in {b} hours at a constant speed. How many km does it travel in {c} hours?",
+  "iq.qt.3": "A tank holds {a} liters and is {b}% full. How many liters of water are in it?",
+  "iq.qt.4": "The sum of three consecutive whole numbers is {a}. What is the largest of them?",
+  "iq.qt.5":
+    "I think of a number, multiply it by {a}, subtract {b} and get {c}. What is the number?",
+  "iq.qt.6":
+    "The average of four numbers is {a}. Three of them are {b}, {c} and {d}. What is the fourth?",
+  "iq.qt.7":
+    "{a} machines make {b} items in {c} hours. How many items do {d} machines make in {e} hours?",
+  "iq.qt.8":
+    "A coat costs {a}. Its price is cut by 20%, then the new price is cut by 25%. What is the final price?",
+  "iq.qt.9":
+    "Ana is {a} years older than Bia. In {b} years the sum of their ages will be {c}. How old is Bia now?",
+  "iq.m.title": "The science behind this test",
+  "iq.m.intro":
+    "The structure follows the Cattell-Horn-Carroll (CHC) model, the framework most modern intelligence tests are built on. Every question here is original: none is copied from a commercial or clinical test.",
+  "iq.m.tableCaption": "Each part, the CHC ability it samples and the task used",
+  "iq.m.colPart": "Part",
+  "iq.m.colChc": "CHC ability",
+  "iq.m.colTask": "Task in this test",
+  "iq.m.chc.verbal": "Gc · Comprehension-Knowledge",
+  "iq.m.chc.fluid": "Gf · Fluid reasoning",
+  "iq.m.chc.quant": "Gq · Quantitative knowledge",
+  "iq.m.chc.spatial": "Gv · Visual processing",
+  "iq.m.chc.memory": "Gsm · Short-term memory",
+  "iq.m.chc.recall": "Glr · Long-term storage and retrieval",
+  "iq.m.chc.speed": "Gs · Processing speed",
+  "iq.m.scoreTitle": "How it is scored",
+  "iq.m.scoreText":
+    "Harder questions count more. Multiple-choice answers are corrected for guessing, so answering at random scores about 0. Each part becomes an index from 0 to 100 and the overall result is their average.",
+  "iq.m.notTitle": "What it is not",
+  "iq.m.notText":
+    "It is not an official or clinical IQ test, and it gives no IQ number. A real IQ score needs norms from thousands of people and a trained examiner, and unsupervised online tests cannot offer that. Use it to see your strengths and to compare yourself with your own past results.",
+  "iq.m.refs": "Sources the structure is based on",
   "week.title": "Your week",
   "week.vs": "This week compared with last week",
   "week.sessions": "Sessions",
@@ -1345,13 +1399,13 @@ export const en = {
   "sk.eyebrow": "Skills",
   "sk.title": "Mentalist Skills",
   "iq.desc":
-    "A five-part reasoning assessment built on the same areas as professional intelligence tests: verbal, fluid reasoning, visual-spatial, working memory and speed.",
+    "A reasoning assessment built on the Cattell-Horn-Carroll model that professional intelligence tests use: verbal, fluid reasoning, quantitative, visual-spatial, memory and speed. Quick or full version.",
   "iq.introTitle": "Reasoning assessment",
   "iq.about.title": "How this relates to official IQ tests",
   "iq.about.text":
     "Professional tests such as the WAIS group their tasks into five broad areas: verbal comprehension, fluid reasoning, visual-spatial, working memory and processing speed. This assessment covers the same five areas with original questions. A real IQ score also needs norms: the results of thousands of people to compare you against, and a trained examiner. An app cannot offer that, so Mentalist shows a practice index from 0 to 100 and never an IQ number.",
   "iq.how":
-    "About 25 to 30 minutes · 5 parts · Find a quiet place · No calculator, paper or help. Some parts are visual.",
+    "Quick test: about 12 minutes. Full test: 35 to 40 minutes. Find a quiet place · No calculator, paper or help. Some parts are visual.",
   "iq.start": "Start the assessment",
   "iq.again": "Take it again",
   "iq.history.title": "Your recent results",

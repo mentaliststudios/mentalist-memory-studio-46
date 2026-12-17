@@ -2,7 +2,9 @@ import { RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { ChoicePart } from "@/components/iq/ChoicePart";
+import { IqMethod } from "@/components/iq/IqMethod";
 import { MemoryPart } from "@/components/iq/MemoryPart";
+import { RecallPart } from "@/components/iq/RecallPart";
 import { SpeedPart } from "@/components/iq/SpeedPart";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n/preferences";
@@ -15,8 +17,9 @@ import {
 } from "@/lib/iq/build";
 import { ShareResult } from "@/components/iq/ShareResult";
 import { addResult, loadResults, saveResults, type IqResult } from "@/lib/iq/history";
+import { RECALL_PAIRS, RECALL_STUDY_SECONDS } from "@/lib/iq/recall";
 import { speedIndex, SPEED_SECONDS } from "@/lib/iq/speed";
-import { DOMAINS, type Domain } from "@/lib/iq/types";
+import { DOMAINS, domainsFor, type Domain, type TestMode } from "@/lib/iq/types";
 
 type Parts = ReturnType<typeof buildChoiceParts>;
 type Stage =
@@ -32,12 +35,15 @@ export function IqTest() {
   const [score, setScore] = useState<AssessmentScore | null>(null);
   const [previous, setPrevious] = useState<IqResult[]>([]);
   const [isBest, setIsBest] = useState(false);
+  const [mode, setMode] = useState<TestMode>("quick");
+  const order = domainsFor(mode);
 
   // Saved results live in this browser only; read them after mount.
   useEffect(() => setPrevious(loadResults()), []);
 
-  const start = () => {
-    setParts(buildChoiceParts());
+  const start = (next: TestMode) => {
+    setMode(next);
+    setParts(buildChoiceParts(Math.random, next));
     setIndices({});
     setScore(null);
     setStage({ kind: "part", at: 0, running: false });
@@ -46,19 +52,19 @@ export function IqTest() {
   const finishPart = (domain: Domain, index: number, at: number) => {
     const next = { ...indices, [domain]: index };
     setIndices(next);
-    if (at + 1 < DOMAINS.length) {
+    if (at + 1 < order.length) {
       setStage({ kind: "part", at: at + 1, running: false });
       return;
     }
-    const summary = summarize(next as Record<Domain, number>);
+    const summary = summarize(next, mode);
     const saved = loadResults();
     const result: IqResult = {
       at: Date.now(),
       overall: summary.overall,
-      domains: Object.fromEntries(summary.domains.map((d) => [d.domain, d.index])) as Record<
-        Domain,
-        number
+      domains: Object.fromEntries(summary.domains.map((d) => [d.domain, d.index])) as Partial<
+        Record<Domain, number>
       >,
+      mode,
     };
     setIsBest(saved.length > 0 && summary.overall > Math.max(...saved.map((r) => r.overall)));
     const updated = addResult(saved, result);
@@ -73,10 +79,13 @@ export function IqTest() {
       <div className="space-y-6">
         <section className="panel animate-rise space-y-5 p-6">
           <h2 className="text-xl font-extrabold text-foreground">{t("iq.introTitle")}</h2>
-          <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+          <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {DOMAINS.map((domain, i) => (
               <li key={domain} className="rounded-xl bg-surface-2 px-4 py-3">
-                <span className="text-[13px] font-bold text-primary">{i + 1}</span>
+                <span className="text-[13px] font-bold text-primary">
+                  {i + 1}
+                  {domainsFor("quick").includes(domain) ? "" : ` · ${t("iq.fullOnly")}`}
+                </span>
                 <span className="block font-bold text-foreground">{t(`iq.d.${domain}`)}</span>
                 <span className="block text-[13px] text-muted-foreground">
                   {t(`iq.dHint.${domain}`)}
@@ -85,13 +94,23 @@ export function IqTest() {
             ))}
           </ol>
           <p className="text-sm text-muted-foreground">{t("iq.how")}</p>
-          <Button onClick={start}>{previous.length ? t("iq.again") : t("iq.start")}</Button>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-2 rounded-xl border-2 border-border p-4">
+              <p className="font-extrabold text-foreground">{t("iq.mode.quick")}</p>
+              <p className="text-sm text-muted-foreground">{t("iq.mode.quickText")}</p>
+              <Button variant="soft" onClick={() => start("quick")}>
+                {t("iq.start")}
+              </Button>
+            </div>
+            <div className="space-y-2 rounded-xl border-2 border-primary p-4">
+              <p className="font-extrabold text-foreground">{t("iq.mode.full")}</p>
+              <p className="text-sm text-muted-foreground">{t("iq.mode.fullText")}</p>
+              <Button onClick={() => start("full")}>{t("iq.start")}</Button>
+            </div>
+          </div>
         </section>
 
-        <section className="panel space-y-2 p-6">
-          <h2 className="text-lg font-extrabold text-foreground">{t("iq.about.title")}</h2>
-          <p className="text-sm text-muted-foreground">{t("iq.about.text")}</p>
-        </section>
+        <IqMethod />
 
         {previous.length ? (
           <section className="panel space-y-3 p-6">
@@ -114,11 +133,11 @@ export function IqTest() {
   }
 
   if (stage.kind === "part" && parts) {
-    const domain = DOMAINS[stage.at];
+    const domain = order[stage.at];
     const header = (
       <div>
         <p className="text-[13px] font-bold text-primary">
-          {t("iq.partOf", { current: stage.at + 1, total: DOMAINS.length })}
+          {t("iq.partOf", { current: stage.at + 1, total: order.length })}
         </p>
         <h2 className="text-xl font-extrabold text-foreground">{t(`iq.d.${domain}`)}</h2>
       </div>
@@ -134,7 +153,9 @@ export function IqTest() {
               ? t("iq.count.speed", { seconds: SPEED_SECONDS })
               : domain === "memory"
                 ? t("iq.count.memory", { count: 6 })
-                : t("iq.count.choice", { count: parts[domain].length })}
+                : domain === "recall"
+                  ? t("iq.count.recall", { seconds: RECALL_STUDY_SECONDS, count: RECALL_PAIRS })
+                  : t("iq.count.choice", { count: parts[domain].length })}
           </p>
           <Button onClick={() => setStage({ ...stage, running: true })}>{t("iq.begin")}</Button>
         </section>
@@ -144,13 +165,15 @@ export function IqTest() {
     return (
       <div className="space-y-4">
         <p className="text-[13px] font-bold text-primary">
-          {t("iq.partOf", { current: stage.at + 1, total: DOMAINS.length })} · {t(`iq.d.${domain}`)}
+          {t("iq.partOf", { current: stage.at + 1, total: order.length })} · {t(`iq.d.${domain}`)}
         </p>
         {domain === "memory" ? (
           <MemoryPart
             key={stage.at}
             onDone={(r) => finishPart(domain, weightedIndex(r), stage.at)}
           />
+        ) : domain === "recall" ? (
+          <RecallPart key={stage.at} onDone={(index) => finishPart(domain, index, stage.at)} />
         ) : domain === "speed" ? (
           <SpeedPart
             key={stage.at}
