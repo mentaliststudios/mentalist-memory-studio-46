@@ -8,6 +8,9 @@ import { useI18n } from "@/lib/i18n/preferences";
 import type { ChoiceItem } from "@/lib/iq/types";
 import { cn } from "@/lib/utils";
 
+const quantParams = (params: number[]) =>
+  Object.fromEntries(params.map((p, i) => ["abcde"[i], p])) as Record<string, number>;
+
 /** Multiple-choice items, one at a time. Choosing does not move on by itself: you press Next. */
 export function ChoicePart({
   items,
@@ -45,9 +48,14 @@ export function ChoicePart({
         ? t("iq.ask.matrix")
         : item.stem.kind === "shape"
           ? t("iq.ask.shape")
-          : tt(`iq.q${item.stem.id}`, verbal?.prompt ?? "");
+          : item.stem.kind === "recall"
+            ? t("iq.ask.recall")
+            : item.stem.kind === "quant"
+              ? t(`iq.qt.${item.stem.template}` as "iq.qt.1", quantParams(item.stem.params))
+              : tt(`iq.q${item.stem.id}`, verbal?.prompt ?? "");
   const visualOptions = item.options[0].kind !== "text";
-  const numericOptions = item.stem.kind === "series";
+  const numericOptions =
+    item.stem.kind === "series" || item.stem.kind === "recall" || item.stem.kind === "quant";
 
   return (
     <section key={item.id} className="panel animate-rise space-y-5 p-6">
@@ -86,6 +94,15 @@ export function ChoicePart({
             ?
           </span>
         </div>
+      ) : null}
+      {item.stem.kind === "recall" ? (
+        <p
+          role="img"
+          aria-label={t("iq.ask.recall")}
+          className="grid size-20 place-items-center rounded-2xl bg-surface-2 text-5xl font-extrabold text-primary"
+        >
+          {item.stem.symbol}
+        </p>
       ) : null}
       {item.stem.kind === "matrix" ? <MatrixView cells={item.stem.cells} /> : null}
       {item.stem.kind === "shape" ? (

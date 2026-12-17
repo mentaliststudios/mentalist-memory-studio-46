@@ -1,9 +1,27 @@
 /** A random source in [0, 1). Injectable so tests are repeatable. */
 export type Rng = () => number;
 
-export type Domain = "verbal" | "fluid" | "spatial" | "memory" | "speed";
-/** Same five broad areas that professional tests such as the WAIS group their subtests into. */
-export const DOMAINS: Domain[] = ["verbal", "fluid", "spatial", "memory", "speed"];
+export type Domain = "verbal" | "fluid" | "quant" | "spatial" | "memory" | "recall" | "speed";
+
+/**
+ * Broad abilities of the Cattell-Horn-Carroll model that professional tests also sample:
+ * verbal = Gc, fluid = Gf, quant = Gq, spatial = Gv, memory = Gsm, recall = Glr, speed = Gs.
+ */
+export const DOMAINS: Domain[] = [
+  "verbal",
+  "fluid",
+  "quant",
+  "spatial",
+  "memory",
+  "recall",
+  "speed",
+];
+
+/** The quick test samples these five; the full test adds quant and recall. */
+export const QUICK_DOMAINS: Domain[] = ["verbal", "fluid", "spatial", "memory", "speed"];
+
+export type TestMode = "quick" | "full";
+export const domainsFor = (mode: TestMode): Domain[] => (mode === "full" ? DOMAINS : QUICK_DOMAINS);
 
 /** A figure in a matrix puzzle. Every attribute has three possible values (0, 1, 2). */
 export interface Glyph {
@@ -18,7 +36,9 @@ export type Stem =
   | { kind: "series"; terms: string[] }
   | { kind: "matrix"; cells: (Glyph | null)[] }
   | { kind: "shape"; grid: Grid }
-  | { kind: "verbal"; id: number };
+  | { kind: "verbal"; id: number }
+  | { kind: "quant"; template: number; params: number[] }
+  | { kind: "recall"; symbol: string };
 
 export type Option =
   | { kind: "text"; text: string }

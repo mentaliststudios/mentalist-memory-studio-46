@@ -253,6 +253,60 @@ export const es: Messages = {
   "fab.iqText": "Prueba de razonamiento basada en la ciencia",
   "fab.mentalist": "Habilidades Mentalist",
   "fab.mentalistText": "Las habilidades de un mentalista real. Muy pronto",
+  "iq.fullOnly": "test completo",
+  "iq.mode.quick": "Test rápido",
+  "iq.mode.quickText": "5 partes, unos 12 minutos. Una buena primera mirada.",
+  "iq.mode.full": "Test completo",
+  "iq.mode.fullText":
+    "7 partes y casi el doble de preguntas, de 35 a 40 minutos. La versión más completa.",
+  "iq.d.quant": "Razonamiento cuantitativo",
+  "iq.d.recall": "Memoria asociativa",
+  "iq.dHint.quant": "Resuelve problemas numéricos cortos que piden razonar, no fórmulas.",
+  "iq.dHint.recall":
+    "Aprende pares de símbolos y códigos y recuerda qué código iba con cada símbolo.",
+  "iq.ask.recall": "¿Qué código iba con este símbolo?",
+  "iq.recall.study": "Aprende estos pares",
+  "iq.recall.pairs": "Pares de símbolo y código",
+  "iq.recall.hint":
+    "Los pares desaparecen a los {seconds} segundos. Puedes continuar antes si estás listo.",
+  "iq.recall.ready": "Estoy listo",
+  "iq.count.recall": "Aprende {count} pares en {seconds} segundos y responde {count} preguntas",
+  "iq.qt.1": "{a} bolígrafos cuestan {b}. ¿Cuánto cuestan {c} bolígrafos?",
+  "iq.qt.2":
+    "Un tren recorre {a} km en {b} horas a velocidad constante. ¿Cuántos km recorre en {c} horas?",
+  "iq.qt.3":
+    "Un depósito tiene capacidad para {a} litros y está lleno al {b}%. ¿Cuántos litros de agua hay?",
+  "iq.qt.4": "La suma de tres números enteros consecutivos es {a}. ¿Cuál es el mayor?",
+  "iq.qt.5": "Pienso un número, lo multiplico por {a}, resto {b} y obtengo {c}. ¿Qué número es?",
+  "iq.qt.6":
+    "El promedio de cuatro números es {a}. Tres de ellos son {b}, {c} y {d}. ¿Cuál es el cuarto?",
+  "iq.qt.7":
+    "{a} máquinas hacen {b} piezas en {c} horas. ¿Cuántas piezas hacen {d} máquinas en {e} horas?",
+  "iq.qt.8":
+    "Un abrigo cuesta {a}. Su precio baja un 20% y luego el nuevo precio baja un 25%. ¿Cuál es el precio final?",
+  "iq.qt.9":
+    "Ana tiene {a} años más que Bia. Dentro de {b} años la suma de sus edades será {c}. ¿Cuántos años tiene Bia ahora?",
+  "iq.m.title": "La ciencia detrás de este test",
+  "iq.m.intro":
+    "La estructura sigue el modelo Cattell-Horn-Carroll (CHC), el marco en el que se basan la mayoría de los tests de inteligencia modernos. Todas las preguntas son originales: ninguna está copiada de un test comercial o clínico.",
+  "iq.m.tableCaption": "Cada parte, la habilidad CHC que mide y la tarea usada",
+  "iq.m.colPart": "Parte",
+  "iq.m.colChc": "Habilidad CHC",
+  "iq.m.colTask": "Tarea en este test",
+  "iq.m.chc.verbal": "Gc · Comprensión-conocimiento",
+  "iq.m.chc.fluid": "Gf · Razonamiento fluido",
+  "iq.m.chc.quant": "Gq · Conocimiento cuantitativo",
+  "iq.m.chc.spatial": "Gv · Procesamiento visual",
+  "iq.m.chc.memory": "Gsm · Memoria a corto plazo",
+  "iq.m.chc.recall": "Glr · Almacenamiento y recuperación a largo plazo",
+  "iq.m.chc.speed": "Gs · Velocidad de procesamiento",
+  "iq.m.scoreTitle": "Cómo se puntúa",
+  "iq.m.scoreText":
+    "Las preguntas más difíciles valen más. Las respuestas de opción múltiple se corrigen por azar, así que responder al azar da casi 0. Cada parte se convierte en un índice de 0 a 100 y el resultado general es su promedio.",
+  "iq.m.notTitle": "Lo que no es",
+  "iq.m.notText":
+    "No es un test de CI oficial ni clínico y no da un número de CI. Un CI real necesita baremos de miles de personas y un examinador capacitado, y los tests en línea sin supervisión no pueden ofrecerlo. Úsalo para ver tus puntos fuertes y compararte con tus propios resultados anteriores.",
+  "iq.m.refs": "Fuentes en las que se basa la estructura",
   "week.title": "Tu semana",
   "week.vs": "Esta semana comparada con la anterior",
   "week.sessions": "Sesiones",
@@ -1378,13 +1432,13 @@ export const es: Messages = {
   "sk.eyebrow": "Habilidades",
   "sk.title": "Habilidades Mentalist",
   "iq.desc":
-    "Una evaluación de razonamiento en cinco partes basada en las mismas áreas que los tests de inteligencia profesionales: verbal, razonamiento fluido, visoespacial, memoria de trabajo y velocidad.",
+    "Una evaluación de razonamiento basada en el modelo Cattell-Horn-Carroll que usan los tests de inteligencia profesionales: verbal, razonamiento fluido, cuantitativo, visoespacial, memoria y velocidad. Versión rápida o completa.",
   "iq.introTitle": "Evaluación de razonamiento",
   "iq.about.title": "Cómo se relaciona con los tests de CI oficiales",
   "iq.about.text":
     "Los tests profesionales como el WAIS agrupan sus tareas en cinco áreas amplias: comprensión verbal, razonamiento fluido, visoespacial, memoria de trabajo y velocidad de procesamiento. Esta evaluación cubre las mismas cinco áreas con preguntas originales. Un CI real necesita además baremos: los resultados de miles de personas con los que compararte, y un examinador formado. Una app no puede ofrecerlo, así que Mentalist muestra un índice de práctica de 0 a 100 y nunca un número de CI.",
   "iq.how":
-    "Unos 25 a 30 minutos · 5 partes · Busca un lugar tranquilo · Sin calculadora, papel ni ayuda. Algunas partes son visuales.",
+    "Test rápido: unos 12 minutos. Test completo: de 35 a 40 minutos. Busca un lugar tranquilo · Sin calculadora, papel ni ayuda. Algunas partes son visuales.",
   "iq.start": "Empezar la evaluación",
   "iq.again": "Hacerla de nuevo",
   "iq.history.title": "Tus resultados recientes",

@@ -1,4 +1,4 @@
-import { DOMAINS, type Domain } from "./types";
+import { DOMAINS, type Domain, type TestMode } from "./types";
 
 export const IQ_STORAGE_KEY = "mentalist-iq-v2";
 export const MAX_RESULTS = 10;
@@ -7,7 +7,9 @@ export interface IqResult {
   /** When the test was finished (epoch milliseconds). */
   at: number;
   overall: number;
-  domains: Record<Domain, number>;
+  /** Only the parts that were taken: all five (quick) or all seven (full). */
+  domains: Partial<Record<Domain, number>>;
+  mode?: TestMode;
 }
 
 const isIndex = (v: unknown): v is number =>
@@ -22,14 +24,18 @@ export function parseResults(raw: string | null): IqResult[] {
     for (const entry of list) {
       const e = entry as Partial<IqResult> | null;
       if (!e || typeof e.at !== "number" || !isIndex(e.overall) || !e.domains) continue;
-      const domains = {} as Record<Domain, number>;
-      let ok = true;
+      const domains: Partial<Record<Domain, number>> = {};
       for (const d of DOMAINS) {
         const v = (e.domains as Record<string, unknown>)[d];
         if (isIndex(v)) domains[d] = v;
-        else ok = false;
       }
-      if (ok) out.push({ at: e.at, overall: e.overall, domains });
+      if (Object.keys(domains).length === 0) continue;
+      out.push({
+        at: e.at,
+        overall: e.overall,
+        domains,
+        ...(e.mode === "quick" || e.mode === "full" ? { mode: e.mode } : {}),
+      });
     }
     return out.slice(-MAX_RESULTS);
   } catch {
