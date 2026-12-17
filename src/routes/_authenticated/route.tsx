@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 
 import { useAchievementToasts } from "@/components/achievements/useAchievementToasts";
 import { AuthPending } from "@/components/auth/AuthPending";
+import { FeaturedFab } from "@/components/layout/FeaturedFab";
 import { AppShell } from "@/components/layout/AppShell";
 import { getVerifiedUser } from "@/lib/auth/session";
 import { useSyncProfilePreferences } from "@/lib/data/profile";
@@ -37,6 +38,7 @@ function AuthenticatedLayout() {
       <div key={pathname} className={firstRender.current ? undefined : "animate-page"}>
         <Outlet />
       </div>
+      <FeaturedFab />
     </AppShell>
   );
 }
