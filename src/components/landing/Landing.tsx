@@ -1,5 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import { Brain, Dumbbell, Landmark } from "lucide-react";
+import {
+  Brain,
+  Coins,
+  Dumbbell,
+  Eye,
+  Gauge,
+  Landmark,
+  Route,
+  Trophy,
+  Users,
+  Zap,
+} from "lucide-react";
 
 import { LanguageSelect } from "@/components/common/LanguageSelect";
 import { BrandGlyph } from "@/components/navigation/BrandMark";
@@ -12,6 +23,17 @@ const PILLARS = [
   { icon: Landmark, title: "lp.p1.title", text: "lp.p1.text" },
   { icon: Brain, title: "lp.p2.title", text: "lp.p2.text" },
   { icon: Dumbbell, title: "lp.p3.title", text: "lp.p3.text" },
+] as const;
+
+const FEATURES = [
+  { icon: Dumbbell, key: "games" },
+  { icon: Zap, key: "daily" },
+  { icon: Route, key: "trails" },
+  { icon: Gauge, key: "iq" },
+  { icon: Eye, key: "skills" },
+  { icon: Trophy, key: "rank" },
+  { icon: Users, key: "friends" },
+  { icon: Coins, key: "rewards" },
 ] as const;
 
 const STEPS = [
@@ -91,6 +113,25 @@ export function Landing() {
                 </li>
               );
             })}
+          </ul>
+        </section>
+
+        <section aria-labelledby="lp-all" className="mx-auto max-w-5xl px-4 py-10 sm:px-8">
+          <h2 id="lp-all" className="text-2xl font-extrabold text-foreground sm:text-3xl">
+            {t("lp.allTitle")}
+          </h2>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {FEATURES.map(({ icon: Icon, key }) => (
+              <li key={key} className="panel space-y-2 p-4">
+                <Icon className="size-6 text-primary" aria-hidden="true" />
+                <h3 className="font-extrabold text-foreground">
+                  {t(`lp.f.${key}.title` as "lp.f.games.title")}
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  {t(`lp.f.${key}.text` as "lp.f.games.text")}
+                </p>
+              </li>
+            ))}
           </ul>
         </section>
 
