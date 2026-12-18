@@ -1530,6 +1530,12 @@ export const pt: Messages = {
   "mascot.retry.2": "Calma. Vá mais devagar e imagine com mais detalhes.",
   "mascot.retry.3": "Erros ensinam o cérebro. Mais uma rodada?",
   "mascot.retry.4": "Respire e tente outra imagem na próxima.",
+  "rank.rival": "Rival",
+  "rank.reward": "Posição {place} nesta semana: você ganhou {n} moedas!",
+  "rank.claim": "Resgatar",
+  "rank.rewardToast": "+{n} moedas do ranking semanal!",
+  "rank.rivalNote":
+    "Os rivais são personagens do Mentalist, não pessoas. Deixam o ranking animado.",
   "iq.again": "Fazer de novo",
   "iq.history.title": "Seus resultados recentes",
   "iq.visual": "Desafio visual",

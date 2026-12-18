@@ -25,6 +25,8 @@ import { myProfileQuery } from "@/lib/data/profile";
 import { friendsQuery } from "@/lib/data/friends";
 import { nicknameProblem } from "@/lib/data/nicknameFilter";
 import { standingOf } from "@/lib/data/leaderboardMath";
+import { isRival, weekKey, weeklyPlacementReward, withRivals } from "@/lib/data/rivals";
+import { claimReward, walletStore } from "@/lib/goals/coins";
 import { addDays, dayKey } from "@/lib/data/stats";
 import { useI18n } from "@/lib/i18n/preferences";
 import { dailyPoints } from "@/lib/training/daily";
@@ -62,8 +64,19 @@ export function RankingCard() {
     ...rankingTotalsQuery(from, today, friendIds),
     enabled: Boolean(me.data) && (scope === "everyone" || friends.isSuccess),
   });
-  const rows = board.data ?? [];
+  const realRows = board.data ?? [];
+  const rows = useMemo(
+    () => (scope === "everyone" ? withRivals(realRows, range, today) : realRows),
+    [realRows, scope, range, today],
+  );
+  const [wallet, setWallet] = walletStore.useValue();
   const standing = standingOf(rows, user.id);
+
+  const claimId = weekKey(today);
+  const reward =
+    range === "week" && scope === "everyone" && !wallet.rewardsClaimed.includes(claimId)
+      ? weeklyPlacementReward(standing.position)
+      : 0;
 
   const points = useMemo(
     () => (activity ? dailyPoints(activity.sessions, today, timeZone) : 0),
@@ -164,6 +177,25 @@ export function RankingCard() {
                 : t("rank.leading")}
             </p>
           ) : null}
+          {reward > 0 ? (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-primary px-3 py-2">
+              <p className="text-sm font-bold text-foreground">
+                {t("rank.reward", { place: standing.position ?? 0, n: reward })}
+              </p>
+              <Button
+                size="sm"
+                onClick={() => {
+                  const next = claimReward(wallet, claimId, reward);
+                  if (next) {
+                    setWallet(next);
+                    toast.success(t("rank.rewardToast", { n: reward }));
+                  }
+                }}
+              >
+                {t("rank.claim")}
+              </Button>
+            </div>
+          ) : null}
           {rows.length > 0 ? (
             <ol className="space-y-1.5" aria-label={t("rank.listAria")}>
               {rows.slice(0, 10).map((row, i) => (
@@ -178,6 +210,11 @@ export function RankingCard() {
                 >
                   <span className="font-bold text-foreground">
                     {i + 1}. {row.nickname}
+                    {isRival(row.userId) ? (
+                      <span className="ml-2 rounded-md bg-surface-2 px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+                        {t("rank.rival")}
+                      </span>
+                    ) : null}
                   </span>
                   <span className="font-extrabold text-primary">{row.score}</span>
                 </li>
@@ -190,6 +227,9 @@ export function RankingCard() {
                 : t("rank.empty")}
             </p>
           )}
+          {scope === "everyone" ? (
+            <p className="text-xs text-muted-foreground">{t("rank.rivalNote")}</p>
+          ) : null}
           <FriendsPanel userId={user.id} />
           {confirmLeave ? (
             <div className="flex flex-wrap items-center gap-2">
