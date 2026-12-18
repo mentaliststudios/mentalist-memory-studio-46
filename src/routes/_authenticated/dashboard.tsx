@@ -1,5 +1,6 @@
 import { CoinShopCard } from "@/components/dashboard/CoinShopCard";
 import { DailyQuestsCard } from "@/components/dashboard/DailyQuestsCard";
+import { MindTrickCard } from "@/components/dashboard/MindTrickCard";
 import { DailyGoalCard } from "@/components/dashboard/DailyGoalCard";
 import { WeeklySummaryCard } from "@/components/dashboard/WeeklySummaryCard";
 import { FeaturedChallenges } from "@/components/dashboard/FeaturedChallenges";
@@ -209,6 +210,8 @@ function DashboardPage() {
         <DailyQuestsCard sessions={activity.sessions} timeZone={timeZone} today={summary.today} />
         <CoinShopCard earned={coins} today={summary.today} practicedDays={practicedWithRepairs} />
       </div>
+
+      <MindTrickCard today={summary.today} />
 
       <LevelCard info={level} />
 
