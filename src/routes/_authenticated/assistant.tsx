@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Info, SendHorizontal, Sparkles } from "lucide-react";
+import { SendHorizontal, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { PageHeader } from "@/components/common/PageHeader";
@@ -106,16 +106,10 @@ function AssistantPage() {
         actions={<Badge variant="sun">{t("asst.badge")}</Badge>}
       />
 
-      <div
-        role="note"
-        className="flex items-start gap-3 rounded-2xl border border-sun bg-sun/30 p-4 text-sm leading-relaxed text-foreground"
-      >
-        <Info className="mt-0.5 size-5 shrink-0 text-sun-foreground" aria-hidden="true" />
-        <p>
-          <span className="font-bold">{t("asst.noteStrong")}</span>
-          {t("asst.noteBody")}
-        </p>
-      </div>
+      <p role="note" className="px-1 text-xs text-muted-foreground">
+        <span className="font-semibold">{t("asst.noteStrong")}</span>
+        {t("asst.noteBody")}
+      </p>
 
       <section aria-labelledby="assistant-start" className="panel overflow-hidden">
         {chat.length === 0 ? (

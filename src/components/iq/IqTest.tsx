@@ -110,8 +110,6 @@ export function IqTest() {
           </div>
         </section>
 
-        <IqMethod />
-
         {previous.length ? (
           <section className="panel space-y-3 p-6">
             <h2 className="text-lg font-extrabold text-foreground">{t("iq.history.title")}</h2>
@@ -128,6 +126,15 @@ export function IqTest() {
             </ul>
           </section>
         ) : null}
+
+        <details className="group text-xs text-muted-foreground">
+          <summary className="cursor-pointer px-1 py-2 font-semibold hover:text-foreground">
+            {t("iq.footer.summary")}
+          </summary>
+          <div className="pt-3">
+            <IqMethod />
+          </div>
+        </details>
       </div>
     );
   }

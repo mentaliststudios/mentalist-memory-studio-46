@@ -1527,6 +1527,7 @@ export const es: Messages = {
   "iq.how":
     "Test rápido: unos 12 minutos. Test completo: de 35 a 40 minutos. Busca un lugar tranquilo · Sin calculadora, papel ni ayuda. Algunas partes son visuales.",
   "iq.start": "Empezar la evaluación",
+  "iq.footer.summary": "Sobre esta evaluación, método y referencias",
   "iq.again": "Hacerla de nuevo",
   "iq.history.title": "Tus resultados recientes",
   "iq.visual": "Acertijo visual",
