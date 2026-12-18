@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import { ChoicePart } from "@/components/iq/ChoicePart";
 import { IqMethod } from "@/components/iq/IqMethod";
+import { IqReport } from "@/components/iq/IqReport";
 import { MemoryPart } from "@/components/iq/MemoryPart";
 import { RecallPart } from "@/components/iq/RecallPart";
 import { SpeedPart } from "@/components/iq/SpeedPart";
@@ -227,6 +228,7 @@ export function IqTest() {
             </li>
           ))}
         </ul>
+        <IqReport score={score} mode={mode} />
         <p className="text-sm text-foreground">
           {t("iq.strong", { area: t(`iq.d.${score.strongest}`) })}
           <br />

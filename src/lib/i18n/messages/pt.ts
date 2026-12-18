@@ -1536,6 +1536,88 @@ export const pt: Messages = {
   "rank.rewardToast": "+{n} moedas do ranking semanal!",
   "rank.rivalNote":
     "Os rivais são personagens do Mentalist, não pessoas. Deixam o ranking animado.",
+  "iq.an.title": "Seu perfil detalhado",
+  "iq.an.locked": "incluído na avaliação completa",
+  "iq.an.s.composites": "Capacidades amplas",
+  "iq.an.s.shape": "Formato do perfil",
+  "iq.an.s.domains": "Parte por parte",
+  "iq.an.s.focus": "Onde praticar",
+  "iq.an.s.plan": "Plano de 7 dias",
+  "iq.an.c.reasoning": "Raciocínio",
+  "iq.an.c.verbal": "Linguagem",
+  "iq.an.c.spatial": "Visuoespacial",
+  "iq.an.c.memory": "Memória",
+  "iq.an.c.speed": "Velocidade de processamento",
+  "iq.an.cText.reasoning.low":
+    "Achar regras em problemas novos é uma área de crescimento; jogos de lógica e números ajudam.",
+  "iq.an.cText.reasoning.mid":
+    "Você resolve bem problemas novos e costuma achar a regra com algum esforço.",
+  "iq.an.cText.reasoning.high":
+    "Você percebe regras e relações rapidamente, mesmo em problemas desconhecidos.",
+  "iq.an.cText.verbal.low":
+    "As relações entre palavras ainda estão se formando; ler e ampliar o vocabulário rende rápido.",
+  "iq.an.cText.verbal.mid": "Seu domínio de palavras e significados é estável e confiável.",
+  "iq.an.cText.verbal.high": "Você lida com significados e relações entre palavras com facilidade.",
+  "iq.an.cText.spatial.low":
+    "Imaginar formas é uma área de crescimento; jogos de rotação e padrões ajudam.",
+  "iq.an.cText.spatial.mid": "Você consegue girar e comparar formas mentalmente com boa precisão.",
+  "iq.an.cText.spatial.high": "Você manipula formas e padrões na mente com segurança.",
+  "iq.an.cText.memory.low":
+    "Manter informação na mente é uma área de crescimento; agrupar e o Palácio da Memória ajudam muito.",
+  "iq.an.cText.memory.mid":
+    "Sua memória de curto prazo e associativa funciona bem na maioria das tarefas.",
+  "iq.an.cText.memory.high":
+    "Você retém e liga informações com força, uma base sólida para o Palácio da Memória.",
+  "iq.an.cText.speed.low":
+    "Você respondeu mais com cuidado que com rapidez; jogos com tempo vão subir seu ritmo.",
+  "iq.an.cText.speed.mid": "Seu ritmo é constante, com bom equilíbrio entre velocidade e precisão.",
+  "iq.an.cText.speed.high": "Você processa tarefas simples rápido e com precisão.",
+  "iq.an.shape.balanced": "Seu perfil é equilibrado: suas capacidades estão próximas entre si.",
+  "iq.an.shape.peaked": "Seu perfil tem um pico claro: uma capacidade se destaca das demais.",
+  "iq.an.shape.uneven":
+    "Seu perfil é irregular: algumas capacidades são claramente mais fortes que outras.",
+  "iq.an.spread": "Diferença entre sua área mais alta ({top}) e a mais baixa ({low}): {n} pontos.",
+  "iq.an.d.verbal.low": "Palavras e suas relações precisam de mais prática.",
+  "iq.an.d.verbal.mid": "Bom domínio de significados e relações entre palavras.",
+  "iq.an.d.verbal.high": "Excelente manejo de significados e relações entre palavras.",
+  "iq.an.d.fluid.low": "Achar a regra em um padrão ainda é difícil; vá devagar, pista por pista.",
+  "iq.an.d.fluid.mid": "Você acha regras em padrões com consistência razoável.",
+  "iq.an.d.fluid.high": "Você acha regras em padrões rápido e de forma consistente.",
+  "iq.an.d.quant.low":
+    "O raciocínio numérico precisa de aquecimento; comece com sequências simples.",
+  "iq.an.d.quant.mid": "Você resolve bem problemas numéricos ao escolher a operação certa.",
+  "iq.an.d.quant.high": "Você raciocina com números com fluidez.",
+  "iq.an.d.spatial.low":
+    "A rotação mental é uma área de crescimento; pratique imaginar a forma girando.",
+  "iq.an.d.spatial.mid": "Você gira e compara formas mentalmente com boa precisão.",
+  "iq.an.d.spatial.high": "Excelente rotação mental e comparação de formas.",
+  "iq.an.d.memory.low":
+    "Lembrar sequências é uma área de crescimento; agrupe os dígitos em blocos.",
+  "iq.an.d.memory.mid": "Sua memória de sequências é confiável.",
+  "iq.an.d.memory.high": "Forte memória de trabalho para sequências.",
+  "iq.an.d.recall.low":
+    "Aprender pares novos é uma área de crescimento; ligue cada par a uma imagem vívida.",
+  "iq.an.d.recall.mid": "Você aprende e lembra bem associações novas.",
+  "iq.an.d.recall.high": "Você aprende associações novas rápido e as mantém.",
+  "iq.an.d.speed.low": "O ritmo é uma área de crescimento; rodadas curtas com tempo ajudam.",
+  "iq.an.d.speed.mid": "Bom ritmo com precisão constante.",
+  "iq.an.d.speed.high": "Rápido e preciso em tarefas simples.",
+  "iq.an.tip.verbal":
+    "Leia dez minutos por dia e aprenda três palavras novas, ligando cada uma a uma imagem.",
+  "iq.an.tip.fluid": "Jogue padrões no Treino e diga a regra em voz alta antes de responder.",
+  "iq.an.tip.quant":
+    "Faça os jogos numéricos no Treino e escreva cada passo em vez de fazer tudo de cabeça.",
+  "iq.an.tip.spatial": "Pratique Ache a mudança e gire mentalmente objetos do dia a dia.",
+  "iq.an.tip.memory": "Pratique sequências de dígitos com agrupamento (blocos de 3 ou 4).",
+  "iq.an.tip.recall": "Crie um Palácio da Memória e coloque cada par novo em seu próprio lugar.",
+  "iq.an.tip.speed":
+    "Jogue rodadas curtas com tempo e priorize primeiro a precisão, depois o ritmo.",
+  "iq.an.plan.1": "Dia 1-2: aplique a dica da sua parte mais fraca por 10 minutos.",
+  "iq.an.plan.2": "Dia 3-4: aplique a dica da sua segunda área de foco.",
+  "iq.an.plan.3": "Dia 5-6: faça um Treino diário e tente superar sua melhor pontuação.",
+  "iq.an.plan.4": "Dia 7: refaça a avaliação rápida e compare.",
+  "iq.an.closing":
+    "Este é um perfil de prática baseado nas suas respostas. Para uma medição exata da capacidade cognitiva, procure um teste validado e aplicado por profissionais.",
   "iq.again": "Fazer de novo",
   "iq.history.title": "Seus resultados recentes",
   "iq.visual": "Desafio visual",
