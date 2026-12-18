@@ -50,6 +50,8 @@ export interface Wallet {
   /** Quests claimed on `questDay`. */
   questDay: DayKey | null;
   questsClaimed: string[];
+  /** One-time rewards already claimed (weekly ranking placements). */
+  rewardsClaimed: string[];
 }
 
 export const EMPTY_WALLET: Wallet = {
@@ -61,6 +63,7 @@ export const EMPTY_WALLET: Wallet = {
   chestDay: null,
   questDay: null,
   questsClaimed: [],
+  rewardsClaimed: [],
 };
 
 const count = (v: unknown) =>
@@ -85,6 +88,9 @@ export function parseWallet(raw: unknown): Wallet {
       typeof r.questDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.questDay) ? r.questDay : null,
     questsClaimed: Array.isArray(r.questsClaimed)
       ? r.questsClaimed.filter((x): x is string => typeof x === "string").slice(0, 10)
+      : [],
+    rewardsClaimed: Array.isArray(r.rewardsClaimed)
+      ? r.rewardsClaimed.filter((x): x is string => typeof x === "string").slice(-20)
       : [],
   };
 }
@@ -161,4 +167,10 @@ export function claimQuest(w: Wallet, day: DayKey, questId: string, reward: numb
   const claimed = claimedToday(w, day);
   if (claimed.includes(questId)) return null;
   return { ...w, bonus: w.bonus + reward, questDay: day, questsClaimed: [...claimed, questId] };
+}
+
+/** Claims a one-time reward by id (for example one ranking week); null when already claimed. */
+export function claimReward(w: Wallet, id: string, coins: number): Wallet | null {
+  if (coins <= 0 || w.rewardsClaimed.includes(id)) return null;
+  return { ...w, bonus: w.bonus + coins, rewardsClaimed: [...w.rewardsClaimed, id].slice(-20) };
 }
