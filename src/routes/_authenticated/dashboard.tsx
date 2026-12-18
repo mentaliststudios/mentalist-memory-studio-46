@@ -1,5 +1,6 @@
 import { CoinShopCard } from "@/components/dashboard/CoinShopCard";
 import { DailyQuestsCard } from "@/components/dashboard/DailyQuestsCard";
+import { MascotSays } from "@/components/common/MascotSays";
 import { MindTrickCard } from "@/components/dashboard/MindTrickCard";
 import { DailyGoalCard } from "@/components/dashboard/DailyGoalCard";
 import { WeeklySummaryCard } from "@/components/dashboard/WeeklySummaryCard";
@@ -182,6 +183,8 @@ function DashboardPage() {
 
   return (
     <div className="space-y-10 md:space-y-12">
+      <MascotSays group="daily" seed={summary.today} />
+
       <StreakHero
         current={streak}
         longest={summary.longestStreak}

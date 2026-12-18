@@ -1,3 +1,5 @@
+import { MascotSays } from "@/components/common/MascotSays";
+import { groupForScore } from "@/lib/mascot";
 import { useQuery } from "@tanstack/react-query";
 import { Coins, Zap } from "lucide-react";
 import { useMemo, useState, type ComponentType } from "react";
@@ -266,6 +268,15 @@ export function TrainingDialog({ categoryId, onClose, daily, trail }: TrainingDi
                     ? t("tr.savedOk")
                     : ""}
             </p>
+            <MascotSays
+              group={groupForScore(stage.result.correct, stage.result.total)}
+              seed={String(stage.startedAt.getTime())}
+              mood={
+                stage.result.total > 0 && stage.result.correct / stage.result.total >= 0.8
+                  ? "cheer"
+                  : "happy"
+              }
+            />
             {save.isSuccess ? (
               <p className="flex flex-wrap items-center gap-2 text-sm font-extrabold text-foreground animate-rise">
                 <span className="flex items-center gap-1 rounded-lg bg-primary/15 px-2.5 py-1">
