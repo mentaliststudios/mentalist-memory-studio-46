@@ -1493,6 +1493,7 @@ export const en = {
   "iq.how":
     "Quick test: about 12 minutes. Full test: 35 to 40 minutes. Find a quiet place · No calculator, paper or help. Some parts are visual.",
   "iq.start": "Start the assessment",
+  "iq.footer.summary": "About this assessment, method and references",
   "iq.again": "Take it again",
   "iq.history.title": "Your recent results",
   "iq.visual": "Visual puzzle",
