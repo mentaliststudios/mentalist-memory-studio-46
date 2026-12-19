@@ -230,7 +230,7 @@ export function RankingCard() {
           {scope === "everyone" ? (
             <p className="text-xs text-muted-foreground">{t("rank.rivalNote")}</p>
           ) : null}
-          <FriendsPanel userId={user.id} />
+          <FriendsPanel userId={user.id} today={today} />
           {confirmLeave ? (
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm text-muted-foreground">{t("rank.leaveAsk")}</span>

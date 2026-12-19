@@ -1667,6 +1667,11 @@ export const pt: Messages = {
   "lp.f.rewards.title": "Moedas e conquistas",
   "lp.f.rewards.text":
     "81 conquistas, níveis, baús diários e uma loja para proteger sua sequência.",
+  "duo.streak": "Sequência de {n} dias com {nick}",
+  "duo.noStreak": "Pratique no mesmo dia que {nick} para começar uma sequência",
+  "duo.mission":
+    "Missão semanal em dupla: {total}/{target} pontos juntos (cada um com pelo menos 100)",
+  "duo.toast": "Missão em dupla cumprida! +{n} moedas",
   "iq.again": "Fazer de novo",
   "iq.history.title": "Seus resultados recentes",
   "iq.visual": "Desafio visual",

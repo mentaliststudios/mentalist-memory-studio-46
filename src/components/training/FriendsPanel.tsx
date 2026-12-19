@@ -3,6 +3,7 @@ import { UserPlus } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
+import { DuoStatus } from "@/components/training/DuoStatus";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -17,7 +18,7 @@ import { isValidNickname } from "@/lib/data/leaderboard";
 import { useI18n } from "@/lib/i18n/preferences";
 
 /** Add friends by their public nickname, answer requests and remove friends. */
-export function FriendsPanel({ userId }: { userId: string }) {
+export function FriendsPanel({ userId, today }: { userId: string; today: string }) {
   const { t } = useI18n();
   const { data } = useQuery(friendsQuery(userId));
   const send = useSendRequest(userId);
@@ -137,6 +138,7 @@ export function FriendsPanel({ userId }: { userId: string }) {
               >
                 {t("friends.remove")}
               </Button>
+              <DuoStatus userId={userId} friendId={id} nickname={name(id)} today={today} />
             </li>
           ))}
         </ul>
