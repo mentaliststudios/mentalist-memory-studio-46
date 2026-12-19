@@ -1624,7 +1624,7 @@ export const en = {
   "ach.trail-4": "Four trails",
   "ach.trail-5": "Five trails",
   "lp.allTitle": "Everything inside Mentalist",
-  "lp.f.games.title": "11 training games",
+  "lp.f.games.title": "13 training games",
   "lp.f.games.text": "Sequences, patterns, names, stories and more, with levels and stars.",
   "lp.f.daily.title": "Daily workout and trick",
   "lp.f.daily.text": "A fresh set of games and a mind trick every day to keep your streak alive.",

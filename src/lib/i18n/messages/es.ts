@@ -1667,7 +1667,7 @@ export const es: Messages = {
   "ach.trail-4": "Cuatro rutas",
   "ach.trail-5": "Cinco rutas",
   "lp.allTitle": "Todo lo que hay en Mentalist",
-  "lp.f.games.title": "11 juegos de entrenamiento",
+  "lp.f.games.title": "13 juegos de entrenamiento",
   "lp.f.games.text": "Secuencias, patrones, nombres, historias y más, con niveles y estrellas.",
   "lp.f.daily.title": "Entrenamiento y truco diarios",
   "lp.f.daily.text": "Juegos nuevos y un truco mental cada día para mantener tu racha.",
