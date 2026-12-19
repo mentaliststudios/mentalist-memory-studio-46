@@ -6,6 +6,8 @@ import {
   Grid3x3,
   KeyRound,
   Link2,
+  Rewind,
+  ScanEye,
   BookOpenText,
   ListOrdered,
   Users,
@@ -26,7 +28,9 @@ export type TrainingCategoryId =
   | "missing"
   | "order"
   | "codes"
-  | "story";
+  | "story"
+  | "count"
+  | "reverse";
 
 export interface TrainingCategory {
   id: TrainingCategoryId;
@@ -126,6 +130,22 @@ export const trainingCategories: TrainingCategory[] = [
     skills: ["Comprehension", "Detail recall"],
     icon: BookOpenText,
     accent: "mint",
+  },
+  {
+    id: "count",
+    name: "Flash Count",
+    description: "Dots flash on a grid for a moment: say how many you saw.",
+    skills: ["Quick perception", "Attention"],
+    icon: ScanEye,
+    accent: "blush",
+  },
+  {
+    id: "reverse",
+    name: "Backwards",
+    description: "Study words in order, then tap them from the last to the first.",
+    skills: ["Working memory", "Reverse order"],
+    icon: Rewind,
+    accent: "sun",
   },
 ];
 

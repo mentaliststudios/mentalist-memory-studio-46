@@ -276,6 +276,39 @@ function CodesArt() {
   );
 }
 
+function CountArt() {
+  const on = new Set([1, 4, 6, 10, 13, 15]);
+  return (
+    <div className="grid h-full place-items-center p-5">
+      <div className="grid w-full max-w-40 grid-cols-4 gap-2">
+        {Array.from({ length: 16 }, (_, i) => (
+          <span
+            key={i}
+            className={`aspect-square rounded-full ${on.has(i) ? "bg-primary" : "bg-card"}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ReverseArt() {
+  return (
+    <div className="grid h-full place-items-center p-5">
+      <div className="flex w-full max-w-48 items-center justify-between gap-2">
+        {[3, 2, 1].map((n) => (
+          <span
+            key={n}
+            className="grid size-12 place-items-center rounded-xl bg-card font-display text-xl text-primary shadow-soft"
+          >
+            {n}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const art: Record<TrainingCategoryId, () => React.JSX.Element> = {
   visual: VisualMemoryArt,
   sequence: SequenceArt,
@@ -288,6 +321,8 @@ const art: Record<TrainingCategoryId, () => React.JSX.Element> = {
   order: OrderArt,
   codes: CodesArt,
   story: StoryArt,
+  count: CountArt,
+  reverse: ReverseArt,
 };
 
 function TrainingCard({

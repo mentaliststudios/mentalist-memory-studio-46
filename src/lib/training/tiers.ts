@@ -96,6 +96,14 @@ export function codesTier(tier: number) {
   };
 }
 
+export function countTier(tier: number) {
+  return {
+    maxDots: clamp(6 + tier, 7, 30),
+    flashMs: clamp(1900 - tier * 90, 600, 1900),
+    rounds: 6,
+  };
+}
+
 export const TIER_PREFIX = "Tier ";
 
 /** What is stored as the session's difficulty, e.g. "Tier 7". */
