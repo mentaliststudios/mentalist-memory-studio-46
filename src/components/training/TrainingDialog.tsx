@@ -5,6 +5,8 @@ import { Coins, Zap } from "lucide-react";
 import { useMemo, useState, type ComponentType } from "react";
 
 import { CodesGame } from "@/components/training/CodesGame";
+import { CountGame } from "@/components/training/CountGame";
+import { ReverseGame } from "@/components/training/ReverseGame";
 import { AssociationGame } from "@/components/training/AssociationGame";
 import { MatchGame } from "@/components/training/MatchGame";
 import { MissingGame } from "@/components/training/MissingGame";
@@ -55,6 +57,8 @@ const games: Record<TrainingCategoryId, Game> = {
   order: OrderGame,
   codes: CodesGame,
   story: StoryGame,
+  count: CountGame,
+  reverse: ReverseGame,
 };
 
 interface TrainingDialogProps {

@@ -271,3 +271,40 @@ export function makeStoryRounds(
       })),
     }));
 }
+
+/* ---------- Flash Count: dots flash on a grid, then say how many there were ---------- */
+
+export const COUNT_GRID = 36;
+
+export const COUNT_LEVELS: Record<
+  TrainingLevel,
+  { maxDots: number; flashMs: number; rounds: number }
+> = {
+  Beginner: { maxDots: 7, flashMs: 1800, rounds: 6 },
+  Intermediate: { maxDots: 10, flashMs: 1500, rounds: 6 },
+  Advanced: { maxDots: 14, flashMs: 1300, rounds: 7 },
+  Expert: { maxDots: 18, flashMs: 1100, rounds: 8 },
+};
+
+export interface CountRound {
+  /** Grid cells (0 to 35) that light up. */
+  cells: number[];
+  answer: number;
+  options: number[];
+}
+
+export function makeCountRound(maxDots: number, random: Random = Math.random): CountRound {
+  const max = Math.min(maxDots, COUNT_GRID);
+  const answer = 3 + Math.floor(random() * (max - 2));
+  const cells = shuffle(
+    Array.from({ length: COUNT_GRID }, (_, i) => i),
+    random,
+  ).slice(0, answer);
+  const options = new Set<number>([answer]);
+  for (const step of shuffle([1, -1, 2, -2, 3, -3], random)) {
+    if (options.size === 4) break;
+    const value = answer + step;
+    if (value >= 1) options.add(value);
+  }
+  return { cells, answer, options: shuffle([...options], random) };
+}

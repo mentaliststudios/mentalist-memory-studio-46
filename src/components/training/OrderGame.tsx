@@ -17,7 +17,10 @@ export function OrderGame({
   level,
   tier,
   onFinish,
+  reverse = false,
 }: {
+  /** Backwards mode: tap the words from the last one shown to the first. */
+  reverse?: boolean;
   level: TrainingLevel;
   /** Climb mode: when set, the difficulty comes from this tier instead of the level. */
   tier?: number;
@@ -36,7 +39,10 @@ export function OrderGame({
   const [lastWrong, setLastWrong] = useState<string | null>(null);
   const [score, setScore] = useState({ correct: 0, total: 0 });
 
-  const current = rounds[round];
+  const base = rounds[round];
+  const current = base
+    ? { ...base, sequence: reverse ? [...base.sequence].reverse() : base.sequence }
+    : undefined;
 
   useEffect(() => {
     if (phase !== "study") return;
@@ -89,7 +95,10 @@ export function OrderGame({
         {phase === "ready" ? (
           <div className="space-y-3 text-center">
             <p className="text-sm font-semibold text-foreground">
-              {t("tr.or.ready", { count: cfg.count, sec: Math.round(cfg.studyMs / 1000) })}
+              {t(reverse ? "tr.rv.ready" : "tr.or.ready", {
+                count: cfg.count,
+                sec: Math.round(cfg.studyMs / 1000),
+              })}
             </p>
             <Button onClick={() => setPhase("study")}>{t("tr.or.show")}</Button>
           </div>
@@ -97,7 +106,7 @@ export function OrderGame({
         {phase === "study" ? (
           <div className="w-full space-y-4">
             <ol className="flex flex-wrap justify-center gap-2">
-              {current.sequence.map((word, i) => (
+              {(reverse ? [...current.sequence].reverse() : current.sequence).map((word, i) => (
                 <li
                   key={word}
                   className="rounded-lg bg-card px-3 py-1.5 text-sm font-bold text-foreground shadow-soft"
@@ -115,7 +124,10 @@ export function OrderGame({
             <p className="text-sm font-bold text-foreground" aria-live="polite">
               {finished
                 ? t("tr.or.done", { misses })
-                : t("tr.or.question", { n: placed + 1, total: current.sequence.length })}
+                : t(reverse ? "tr.rv.question" : "tr.or.question", {
+                    n: placed + 1,
+                    total: current.sequence.length,
+                  })}
             </p>
             <ol className="flex min-h-9 flex-wrap gap-2" aria-label={t("tr.or.placed")}>
               {current.sequence.slice(0, placed).map((word, i) => (
