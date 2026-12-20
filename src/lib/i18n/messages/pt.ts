@@ -1683,6 +1683,7 @@ export const pt: Messages = {
   "tr.cn.next": "Próxima rodada",
   "tr.rv.ready": "Estude {count} palavras ({sec} segundos) e toque nelas DE TRÁS PARA FRENTE.",
   "tr.rv.question": "De trás para frente: qual palavra é a número {n} de {total}?",
+  "cel.streakMilestone": "{n} dias seguidos! Seu hábito está ficando mais forte.",
   "iq.again": "Fazer de novo",
   "iq.history.title": "Seus resultados recentes",
   "iq.visual": "Desafio visual",
