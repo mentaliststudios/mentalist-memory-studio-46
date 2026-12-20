@@ -15,6 +15,7 @@ import {
   type Rarity,
 } from "@/lib/goals/chests";
 import { useI18n } from "@/lib/i18n/preferences";
+import { DIVISIONS } from "@/lib/training/division";
 import { cn } from "@/lib/utils";
 
 const ACCENT: Record<Rarity, Accent> = {
@@ -28,15 +29,16 @@ interface Props {
   streakBest: number;
   weeksCleared: number;
   achievements: number;
+  promotions?: readonly { week: string; to: number }[];
 }
 
 /** Chests of four rarities, earned from milestones and opened for coins and streak freezes. */
-export function ChestsCard({ streakBest, weeksCleared, achievements }: Props) {
+export function ChestsCard({ streakBest, weeksCleared, achievements, promotions }: Props) {
   const { t } = useI18n();
   const [opening, setOpening] = useState<{ rarity: Rarity; reward: ChestReward } | null>(null);
   const [wallet, setWallet] = walletStore.useValue();
   const counts = chestsOf(wallet);
-  const grants = pendingGrants({ streakBest, weeksCleared, achievements }, wallet);
+  const grants = pendingGrants({ streakBest, weeksCleared, achievements, promotions }, wallet);
 
   return (
     <section aria-labelledby="chests-title" className="panel space-y-4 p-5 md:p-6">
@@ -99,7 +101,10 @@ export function ChestsCard({ streakBest, weeksCleared, achievements }: Props) {
                 className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-primary px-3 py-2 text-sm"
               >
                 <span className="font-semibold text-foreground">
-                  {t(`chest.from.${g.kind}` as "chest.from.streak", { n: g.n })}
+                  {t(`chest.from.${g.kind}` as "chest.from.streak", {
+                    n: g.n,
+                    league: t(`div.id.${DIVISIONS[g.n] ?? "bronze"}` as "div.id.bronze"),
+                  })}
                   <span className="ml-2 text-xs font-bold text-primary">
                     {t(`chest.r.${g.rarity}` as "chest.r.common")}
                   </span>

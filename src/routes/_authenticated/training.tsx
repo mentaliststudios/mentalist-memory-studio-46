@@ -10,7 +10,7 @@ import { TrailsSection } from "@/components/training/TrailsSection";
 import { DailyWorkout } from "@/components/training/DailyWorkout";
 import { CustomGoalsCard } from "@/components/training/CustomGoalsCard";
 import { ReinforceCard } from "@/components/training/ReinforceCard";
-import { LeagueCard } from "@/components/training/LeagueCard";
+import { DivisionCard } from "@/components/training/DivisionCard";
 import { WeeklyChallenges } from "@/components/training/WeeklyChallenges";
 import { TrainingDialog } from "@/components/training/TrainingDialog";
 import { Badge } from "@/components/ui/badge";
@@ -427,7 +427,7 @@ function TrainingPage() {
       <ReinforceCard sessions={activity?.sessions ?? []} onStart={setActive} />
 
       <WeeklyChallenges />
-      <LeagueCard />
+      <DivisionCard />
 
       <CustomGoalsCard />
 

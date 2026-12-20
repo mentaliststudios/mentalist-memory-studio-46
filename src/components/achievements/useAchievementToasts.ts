@@ -6,6 +6,8 @@ import { evaluateAchievements, levelFor, metricValues } from "@/lib/achievements
 import { activityQuery } from "@/lib/data/activity";
 import { myProfileQuery } from "@/lib/data/profile";
 import { summarizePractice } from "@/lib/data/summary";
+import { dayKey } from "@/lib/data/stats";
+import { divisionState, DIVISIONS } from "@/lib/training/division";
 import { walletStore } from "@/lib/goals/coins";
 import { newMilestone, milestoneFor } from "@/lib/streakMilestones";
 import { useI18n } from "@/lib/i18n/preferences";
@@ -30,7 +32,15 @@ export function useAchievementToasts(userId: string) {
       .filter((a) => a.earned)
       .map((a) => a.id);
     const info = levelFor(values, ids.length, bonusXp);
-    return { ids, level: info.level, rank: info.rank, streak: values.streak };
+    const div = divisionState(activity.sessions, timeZone, dayKey(new Date(), timeZone));
+    return {
+      ids,
+      level: info.level,
+      rank: info.rank,
+      streak: values.streak,
+      divWeeks: div.history.length,
+      divLast: div.history[div.history.length - 1] ?? null,
+    };
   }, [activity, timeZone, bonusXp]);
 
   useEffect(() => {
@@ -78,6 +88,22 @@ export function useAchievementToasts(userId: string) {
       }
       const top = milestoneFor(earned.streak);
       if (msRaw === null || top > (Number(msRaw) || 0)) localStorage.setItem(msKey, String(top));
+
+      // Division result of the week that just closed: first visit on a device only records.
+      const divKey = `mentalist.divWeeks.${userId}`;
+      const divRaw = localStorage.getItem(divKey);
+      if (divRaw !== null && earned.divLast && earned.divWeeks > (Number(divRaw) || 0)) {
+        const last = earned.divLast;
+        const league = t(`div.id.${DIVISIONS[last.to]}` as "div.id.bronze");
+        toast.success(
+          t(`div.toast.${last.outcome}` as "div.toast.up", { league, rank: last.rank }),
+          {
+            duration: 9000,
+          },
+        );
+      }
+      if (divRaw === null || earned.divWeeks > (Number(divRaw) || 0))
+        localStorage.setItem(divKey, String(earned.divWeeks));
     } catch {
       // Storage unavailable: skip the celebration rather than risk repeating it.
     }
