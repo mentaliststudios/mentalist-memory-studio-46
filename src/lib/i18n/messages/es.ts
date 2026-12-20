@@ -1727,6 +1727,18 @@ export const es: Messages = {
   "chest.from.achievements": "Lograste {n} logros",
   "chest.hint":
     "Mantén tu racha, supera los desafíos semanales y gana logros para encontrar más cofres.",
+  "fr.eyebrow": "Amigos",
+  "fr.title": "Amigos y clasificaciones",
+  "fr.desc":
+    "Agrega amigos, mantén rachas juntos, cumple misiones en dúo y sube en la clasificación lado a lado.",
+  "fab.friends": "Amigos",
+  "fab.friendsText": "Rachas, misiones y clasificaciones juntos",
+  "side.featured": "Destacados",
+  "dash.feat.friends.badge": "Juega en equipo",
+  "dash.feat.friends.title": "Amigos",
+  "dash.feat.friends.text":
+    "Rachas en dúo, misiones compartidas y una clasificación solo para tus amigos.",
+  "dash.feat.friends.cta": "Abrir amigos",
   "iq.again": "Hacerla de nuevo",
   "iq.history.title": "Tus resultados recientes",
   "iq.visual": "Acertijo visual",

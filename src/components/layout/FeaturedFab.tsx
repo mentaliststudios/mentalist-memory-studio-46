@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Eye, Puzzle, Sparkles, X } from "lucide-react";
+import { Eye, Puzzle, Sparkles, X, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { createLocalStore } from "@/lib/goals/store";
@@ -81,6 +81,20 @@ export function FeaturedFab() {
                 <span className="block text-xs text-muted-foreground">
                   {t("fab.mentalistText")}
                 </span>
+              </span>
+            </Link>
+          </li>
+          <li>
+            <Link
+              to="/friends"
+              className="flex items-center gap-3 rounded-xl bg-surface-2 p-3 transition-colors hover:bg-rose"
+            >
+              <Users className="size-5 shrink-0 text-primary" aria-hidden="true" />
+              <span>
+                <span className="block text-sm font-extrabold text-foreground">
+                  {t("fab.friends")}
+                </span>
+                <span className="block text-xs text-muted-foreground">{t("fab.friendsText")}</span>
               </span>
             </Link>
           </li>
