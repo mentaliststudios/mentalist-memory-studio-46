@@ -17,3 +17,16 @@ export function lineIndex(group: MascotGroup, seed: string): number {
   for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) % 9973;
   return (h % MASCOT_LINES[group]) + 1;
 }
+
+const hash = (text: string) => {
+  let h = 0;
+  for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) % 100_003;
+  return h;
+};
+
+/** Nox does not show up on every visit: roughly 4 visits in 10, decided by page, day and visit number. */
+export const noxShows = (seed: string) => hash(`show:${seed}`) % 10 < 4;
+
+const MOODS: MascotMood[] = ["happy", "cheer", "think"];
+export const noxMood = (seed: string): MascotMood =>
+  MOODS[hash(`mood:${seed}`) % MOODS.length] ?? "happy";
