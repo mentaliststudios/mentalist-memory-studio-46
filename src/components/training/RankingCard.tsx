@@ -33,7 +33,7 @@ import { dailyPoints } from "@/lib/training/daily";
 import { cn } from "@/lib/utils";
 
 /** Opt-in daily ranking: a public nickname and the day's Daily workout points. */
-export function RankingCard() {
+export function RankingCard({ initialScope = "everyone" }: { initialScope?: RankScope }) {
   const { t } = useI18n();
   const user = useSessionUser();
   const { data: profile } = useQuery(myProfileQuery(user.id));
@@ -48,7 +48,7 @@ export function RankingCard() {
   const [nickname, setNickname] = useState("");
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [range, setRange] = useState<RankRange>("today");
-  const [scope, setScope] = useState<RankScope>("everyone");
+  const [scope, setScope] = useState<RankScope>(initialScope);
   const friends = useQuery({ ...friendsQuery(user.id), enabled: Boolean(me.data) });
   const from =
     range === "today"

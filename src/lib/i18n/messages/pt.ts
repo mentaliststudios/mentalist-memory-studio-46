@@ -1712,6 +1712,18 @@ export const pt: Messages = {
   "chest.from.achievements": "Conquistou {n} conquistas",
   "chest.hint":
     "Mantenha sua sequência, vença os desafios semanais e ganhe conquistas para achar mais baús.",
+  "fr.eyebrow": "Amigos",
+  "fr.title": "Amigos e placares",
+  "fr.desc":
+    "Adicione amigos, mantenha sequências juntos, cumpra missões em dupla e suba no placar lado a lado.",
+  "fab.friends": "Amigos",
+  "fab.friendsText": "Sequências, missões e placares juntos",
+  "side.featured": "Destaques",
+  "dash.feat.friends.badge": "Jogue junto",
+  "dash.feat.friends.title": "Amigos",
+  "dash.feat.friends.text":
+    "Sequências em dupla, missões compartilhadas e um placar só para seus amigos.",
+  "dash.feat.friends.cta": "Abrir amigos",
   "iq.again": "Fazer de novo",
   "iq.history.title": "Seus resultados recentes",
   "iq.visual": "Desafio visual",

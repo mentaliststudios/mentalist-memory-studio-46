@@ -19,6 +19,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAssistantRouteImport } from './routes/_authenticated/assistant'
 import { Route as AuthenticatedSkillsRouteImport } from './routes/_authenticated/skills'
+import { Route as AuthenticatedFriendsRouteImport } from './routes/_authenticated/friends'
 import { Route as AuthenticatedFlashcardsRouteImport } from './routes/_authenticated/flashcards'
 import { Route as AuthenticatedIqTestRouteImport } from './routes/_authenticated/iq-test'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -77,6 +78,11 @@ const AuthenticatedAssistantRoute = AuthenticatedAssistantRouteImport.update({
 const AuthenticatedSkillsRoute = AuthenticatedSkillsRouteImport.update({
   id: '/skills',
   path: '/skills',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedFriendsRoute = AuthenticatedFriendsRouteImport.update({
+  id: '/friends',
+  path: '/friends',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedFlashcardsRoute = AuthenticatedFlashcardsRouteImport.update({
@@ -141,6 +147,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/assistant': typeof AuthenticatedAssistantRoute
   '/skills': typeof AuthenticatedSkillsRoute
+  '/friends': typeof AuthenticatedFriendsRoute
   '/flashcards': typeof AuthenticatedFlashcardsRoute
   '/iq-test': typeof AuthenticatedIqTestRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -162,6 +169,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/assistant': typeof AuthenticatedAssistantRoute
   '/skills': typeof AuthenticatedSkillsRoute
+  '/friends': typeof AuthenticatedFriendsRoute
   '/flashcards': typeof AuthenticatedFlashcardsRoute
   '/iq-test': typeof AuthenticatedIqTestRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
@@ -185,6 +193,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/_authenticated/assistant': typeof AuthenticatedAssistantRoute
   '/_authenticated/skills': typeof AuthenticatedSkillsRoute
+  '/_authenticated/friends': typeof AuthenticatedFriendsRoute
   '/_authenticated/flashcards': typeof AuthenticatedFlashcardsRoute
   '/_authenticated/iq-test': typeof AuthenticatedIqTestRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
@@ -208,6 +217,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/assistant'
     | '/skills'
+    | '/friends'
     | '/flashcards'
     | '/iq-test'
     | '/dashboard'
@@ -229,6 +239,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/assistant'
     | '/skills'
+    | '/friends'
     | '/flashcards'
     | '/iq-test'
     | '/dashboard'
@@ -251,6 +262,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/_authenticated/assistant'
     | '/_authenticated/skills'
+    | '/_authenticated/friends'
     | '/_authenticated/flashcards'
     | '/_authenticated/iq-test'
     | '/_authenticated/dashboard'
@@ -346,6 +358,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSkillsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/friends': {
+      id: '/_authenticated/friends'
+      path: '/friends'
+      fullPath: '/friends'
+      preLoaderRoute: typeof AuthenticatedFriendsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/flashcards': {
       id: '/_authenticated/flashcards'
       path: '/flashcards'
@@ -422,6 +441,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAssistantRoute: typeof AuthenticatedAssistantRoute
   AuthenticatedSkillsRoute: typeof AuthenticatedSkillsRoute
+  AuthenticatedFriendsRoute: typeof AuthenticatedFriendsRoute
   AuthenticatedFlashcardsRoute: typeof AuthenticatedFlashcardsRoute
   AuthenticatedIqTestRoute: typeof AuthenticatedIqTestRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
@@ -437,6 +457,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAssistantRoute: AuthenticatedAssistantRoute,
   AuthenticatedSkillsRoute: AuthenticatedSkillsRoute,
+  AuthenticatedFriendsRoute: AuthenticatedFriendsRoute,
   AuthenticatedFlashcardsRoute: AuthenticatedFlashcardsRoute,
   AuthenticatedIqTestRoute: AuthenticatedIqTestRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,

@@ -1684,6 +1684,17 @@ export const en = {
   "chest.from.achievements": "Earned {n} achievements",
   "chest.hint":
     "Keep your streak, clear weekly challenges and earn achievements to find more chests.",
+  "fr.eyebrow": "Friends",
+  "fr.title": "Friends and rankings",
+  "fr.desc":
+    "Add friends, keep streaks together, complete duo missions and climb the board side by side.",
+  "fab.friends": "Friends",
+  "fab.friendsText": "Streaks, missions and boards together",
+  "side.featured": "Featured",
+  "dash.feat.friends.badge": "Play together",
+  "dash.feat.friends.title": "Friends",
+  "dash.feat.friends.text": "Duo streaks, shared missions and a board just for your friends.",
+  "dash.feat.friends.cta": "Open friends",
   "iq.again": "Take it again",
   "iq.history.title": "Your recent results",
   "iq.visual": "Visual puzzle",
