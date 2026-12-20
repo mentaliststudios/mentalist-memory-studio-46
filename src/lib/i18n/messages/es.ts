@@ -1698,6 +1698,7 @@ export const es: Messages = {
   "tr.cn.next": "Siguiente ronda",
   "tr.rv.ready": "Estudia {count} palabras ({sec} segundos) y tócalas AL REVÉS.",
   "tr.rv.question": "Al revés: ¿qué palabra es la número {n} de {total}?",
+  "cel.streakMilestone": "¡{n} días seguidos! Tu hábito se hace más fuerte.",
   "iq.again": "Hacerla de nuevo",
   "iq.history.title": "Tus resultados recientes",
   "iq.visual": "Acertijo visual",

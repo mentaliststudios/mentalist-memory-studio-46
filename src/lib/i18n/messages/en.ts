@@ -1655,6 +1655,7 @@ export const en = {
   "tr.cn.next": "Next round",
   "tr.rv.ready": "Study {count} words ({sec} seconds), then tap them BACKWARDS.",
   "tr.rv.question": "Backwards: which word is number {n} of {total}?",
+  "cel.streakMilestone": "{n} days in a row! Your habit is getting stronger.",
   "iq.again": "Take it again",
   "iq.history.title": "Your recent results",
   "iq.visual": "Visual puzzle",

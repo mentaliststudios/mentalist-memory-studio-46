@@ -6,6 +6,7 @@ import { evaluateAchievements, levelFor, metricValues } from "@/lib/achievements
 import { activityQuery } from "@/lib/data/activity";
 import { myProfileQuery } from "@/lib/data/profile";
 import { summarizePractice } from "@/lib/data/summary";
+import { newMilestone, milestoneFor } from "@/lib/streakMilestones";
 import { useI18n } from "@/lib/i18n/preferences";
 
 /**
@@ -26,7 +27,7 @@ export function useAchievementToasts(userId: string) {
       .filter((a) => a.earned)
       .map((a) => a.id);
     const info = levelFor(values, ids.length);
-    return { ids, level: info.level, rank: info.rank };
+    return { ids, level: info.level, rank: info.rank, streak: values.streak };
   }, [activity, timeZone]);
 
   useEffect(() => {
@@ -64,6 +65,16 @@ export function useAchievementToasts(userId: string) {
         }
       }
       localStorage.setItem(levelKey, JSON.stringify({ level: earned.level, rank: earned.rank }));
+
+      // Streak milestones: same rule, the first visit on a device only records.
+      const msKey = `mentalist.streakMs.${userId}`;
+      const msRaw = localStorage.getItem(msKey);
+      if (msRaw !== null) {
+        const hit = newMilestone(Number(msRaw) || 0, earned.streak);
+        if (hit !== null) toast.success(t("cel.streakMilestone", { n: hit }), { duration: 8000 });
+      }
+      const top = milestoneFor(earned.streak);
+      if (msRaw === null || top > (Number(msRaw) || 0)) localStorage.setItem(msKey, String(top));
     } catch {
       // Storage unavailable: skip the celebration rather than risk repeating it.
     }
