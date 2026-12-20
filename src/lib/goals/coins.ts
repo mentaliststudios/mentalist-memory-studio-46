@@ -52,6 +52,11 @@ export interface Wallet {
   questsClaimed: string[];
   /** One-time rewards already claimed (weekly ranking placements). */
   rewardsClaimed: string[];
+  /** Stored chests by rarity and how many were opened (the count picks each chest's contents). */
+  chests?: Record<"common" | "rare" | "epic" | "legendary", number>;
+  chestsOpened: number;
+  /** Ids of chest grants already taken (streak milestones, cleared weeks, achievement steps). */
+  grantsTaken: string[];
 }
 
 export const EMPTY_WALLET: Wallet = {
@@ -64,10 +69,22 @@ export const EMPTY_WALLET: Wallet = {
   questDay: null,
   questsClaimed: [],
   rewardsClaimed: [],
+  chestsOpened: 0,
+  grantsTaken: [],
 };
 
 const count = (v: unknown) =>
   typeof v === "number" && Number.isFinite(v) && v > 0 ? Math.floor(v) : 0;
+
+function parseChests(raw: unknown): Wallet["chests"] {
+  const r = typeof raw === "object" && raw !== null ? (raw as Record<string, unknown>) : {};
+  return {
+    common: count(r.common),
+    rare: count(r.rare),
+    epic: count(r.epic),
+    legendary: count(r.legendary),
+  };
+}
 
 export function parseWallet(raw: unknown): Wallet {
   if (typeof raw !== "object" || raw === null) return EMPTY_WALLET;
@@ -90,7 +107,12 @@ export function parseWallet(raw: unknown): Wallet {
       ? r.questsClaimed.filter((x): x is string => typeof x === "string").slice(0, 10)
       : [],
     rewardsClaimed: Array.isArray(r.rewardsClaimed)
-      ? r.rewardsClaimed.filter((x): x is string => typeof x === "string").slice(-20)
+      ? r.rewardsClaimed.filter((x): x is string => typeof x === "string").slice(-60)
+      : [],
+    chests: parseChests(r.chests),
+    chestsOpened: count(r.chestsOpened),
+    grantsTaken: Array.isArray(r.grantsTaken)
+      ? r.grantsTaken.filter((x): x is string => typeof x === "string").slice(-300)
       : [],
   };
 }
@@ -172,5 +194,5 @@ export function claimQuest(w: Wallet, day: DayKey, questId: string, reward: numb
 /** Claims a one-time reward by id (for example one ranking week); null when already claimed. */
 export function claimReward(w: Wallet, id: string, coins: number): Wallet | null {
   if (coins <= 0 || w.rewardsClaimed.includes(id)) return null;
-  return { ...w, bonus: w.bonus + coins, rewardsClaimed: [...w.rewardsClaimed, id].slice(-20) };
+  return { ...w, bonus: w.bonus + coins, rewardsClaimed: [...w.rewardsClaimed, id].slice(-60) };
 }
