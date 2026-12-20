@@ -72,3 +72,36 @@ describe("daily quests", () => {
     }
   });
 });
+
+import { divisionState, poolFor, rankIn, rivalsFor, settle } from "@/lib/training/division";
+
+describe("divisions", () => {
+  it("builds the same group of 20 every time", () => {
+    const a = rivalsFor("2026-12-14", 2);
+    expect(a).toHaveLength(19);
+    expect(a).toEqual(rivalsFor("2026-12-14", 2));
+    expect(new Set(a.map((r) => r.name)).size).toBe(19);
+    expect(poolFor(100, "2026-12-14", 2, "You")).toHaveLength(20);
+  });
+
+  it("ranks you first with a huge score and last with the lowest", () => {
+    expect(rankIn(100000, "2026-12-14", 0)).toBe(1);
+    expect(rankIn(-1, "2026-12-14", 0)).toBe(20);
+  });
+
+  it("promotes the top 5, demotes the bottom 5, and never below Bronze or above Diamond", () => {
+    expect(settle(0, 50, 5)).toEqual({ to: 1, outcome: "up" });
+    expect(settle(3, 50, 16)).toEqual({ to: 2, outcome: "down" });
+    expect(settle(0, 50, 20)).toEqual({ to: 0, outcome: "stay" });
+    expect(settle(7, 500, 1)).toEqual({ to: 7, outcome: "stay" });
+    expect(settle(4, 0, 20)).toEqual({ to: 4, outcome: "rest" });
+  });
+
+  it("replays finished weeks from the sessions and starts at Bronze", () => {
+    expect(divisionState([], "UTC", "2026-12-16")).toMatchObject({ current: 0, history: [] });
+    const big = Array.from({ length: 40 }, () => session("2026-12-01T12:00:00Z"));
+    const state = divisionState(big, "UTC", "2026-12-16");
+    expect(state.history[0]).toMatchObject({ week: "2026-11-30", from: 0, to: 1, outcome: "up" });
+    expect(state.current).toBeGreaterThanOrEqual(1);
+  });
+});

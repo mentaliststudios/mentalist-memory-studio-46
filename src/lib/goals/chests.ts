@@ -1,5 +1,7 @@
 import { seeded } from "@/lib/training/daily";
 
+import { promotionRarity } from "@/lib/training/division";
+
 import type { Wallet } from "./coins";
 
 export const RARITIES = ["common", "rare", "epic", "legendary"] as const;
@@ -75,7 +77,7 @@ export interface Grant {
   id: string;
   rarity: Rarity;
   /** i18n key suffix for the reason (chest.from.<kind>). */
-  kind: "streak" | "weeks" | "achievements";
+  kind: "streak" | "weeks" | "achievements" | "division";
   /** A number to show in the reason text. */
   n: number;
 }
@@ -92,7 +94,13 @@ const STREAK_GRANTS: [number, Rarity][] = [
  * and every 10 achievements. Each has a fixed id, so it can only be taken once.
  */
 export function pendingGrants(
-  stats: { streakBest: number; weeksCleared: number; achievements: number },
+  stats: {
+    streakBest: number;
+    weeksCleared: number;
+    achievements: number;
+    /** Division promotions so far: the week they happened and the division reached. */
+    promotions?: readonly { week: string; to: number }[];
+  },
   w: Wallet,
 ): Grant[] {
   const grants: Grant[] = [];
@@ -109,6 +117,14 @@ export function pendingGrants(
       rarity: k % 3 === 0 ? "epic" : "rare",
       kind: "achievements",
       n: k * 10,
+    });
+  }
+  for (const p of (stats.promotions ?? []).slice(-60)) {
+    grants.push({
+      id: `chest:div:${p.week}`,
+      rarity: promotionRarity(p.to),
+      kind: "division",
+      n: p.to,
     });
   }
   return grants.filter((g) => !w.grantsTaken.includes(g.id));

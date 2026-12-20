@@ -1,3 +1,4 @@
+import { promotions, divisionState } from "@/lib/training/division";
 import { ChestsCard } from "@/components/dashboard/ChestsCard";
 import { CoinShopCard } from "@/components/dashboard/CoinShopCard";
 import { DailyQuestsCard } from "@/components/dashboard/DailyQuestsCard";
@@ -219,6 +220,7 @@ function DashboardPage() {
         streakBest={summary.longestStreak}
         weeksCleared={summary.weeksCleared}
         achievements={achievementsEarned}
+        promotions={promotions(divisionState(activity.sessions, timeZone, summary.today))}
       />
 
       <MindTrickCard today={summary.today} />
