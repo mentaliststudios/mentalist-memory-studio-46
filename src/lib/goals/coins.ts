@@ -57,6 +57,8 @@ export interface Wallet {
   chestsOpened: number;
   /** Ids of chest grants already taken (streak milestones, cleared weeks, achievement steps). */
   grantsTaken: string[];
+  /** XP won from chests, added on top of the XP from activity. */
+  bonusXp: number;
 }
 
 export const EMPTY_WALLET: Wallet = {
@@ -71,6 +73,7 @@ export const EMPTY_WALLET: Wallet = {
   rewardsClaimed: [],
   chestsOpened: 0,
   grantsTaken: [],
+  bonusXp: 0,
 };
 
 const count = (v: unknown) =>
@@ -111,6 +114,7 @@ export function parseWallet(raw: unknown): Wallet {
       : [],
     chests: parseChests(r.chests),
     chestsOpened: count(r.chestsOpened),
+    bonusXp: count(r.bonusXp),
     grantsTaken: Array.isArray(r.grantsTaken)
       ? r.grantsTaken.filter((x): x is string => typeof x === "string").slice(-300)
       : [],
@@ -172,12 +176,20 @@ export function chestReward(day: DayKey): number {
   return 15 + (h % 26);
 }
 
+/** XP the daily chest adds on top of its coins. */
+export const DAILY_CHEST_XP = 15;
+
 export const chestReady = (w: Wallet, day: DayKey) => w.chestDay !== day;
 
 /** Opens today's chest once; returns null when it was already opened. */
 export function openChest(w: Wallet, day: DayKey): Wallet | null {
   if (!chestReady(w, day)) return null;
-  return { ...w, bonus: w.bonus + chestReward(day), chestDay: day };
+  return {
+    ...w,
+    bonus: w.bonus + chestReward(day),
+    bonusXp: w.bonusXp + DAILY_CHEST_XP,
+    chestDay: day,
+  };
 }
 
 /** Quests already claimed today (the list resets on a new day). */

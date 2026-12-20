@@ -1,10 +1,19 @@
 import { Check, Gift, Snowflake, Target } from "lucide-react";
 
-import { toast } from "sonner";
+import { useState } from "react";
 
+import { ChestOpener } from "@/components/dashboard/ChestOpener";
 import { Button } from "@/components/ui/button";
+import type { ChestReward, Rarity } from "@/lib/goals/chests";
 import type { DayKey } from "@/lib/data/stats";
-import { chestReady, chestReward, openChest, useExtraFreeze, walletStore } from "@/lib/goals/coins";
+import {
+  chestReady,
+  chestReward,
+  DAILY_CHEST_XP,
+  openChest,
+  useExtraFreeze,
+  walletStore,
+} from "@/lib/goals/coins";
 import { freezableDay, freezeStore, freezesLeft } from "@/lib/goals/freeze";
 import { GOAL_OPTIONS, goalProgress, goalStore } from "@/lib/goals/goal";
 import { useI18n } from "@/lib/i18n/preferences";
@@ -26,6 +35,7 @@ export function DailyGoalCard({ done, today, practicedDays }: Props) {
   const [goal, setGoal] = goalStore.useValue();
   const [frozen, setFrozen] = freezeStore.useValue();
   const progress = goalProgress(done, goal);
+  const [opening, setOpening] = useState<{ rarity: Rarity; reward: ChestReward } | null>(null);
   const [wallet, setWallet] = walletStore.useValue();
   const canFreeze = freezableDay(practicedDays, frozen, today, wallet.extraFreezes);
   const monthlyLeft = freezesLeft(frozen, today);
@@ -105,7 +115,10 @@ export function DailyGoalCard({ done, today, practicedDays }: Props) {
               const next = openChest(wallet, today);
               if (next) {
                 setWallet(next);
-                toast.success(t("cel.chestOpened", { n: chestReward(today) }));
+                setOpening({
+                  rarity: "common",
+                  reward: { coins: chestReward(today), xp: DAILY_CHEST_XP, freezes: 0 },
+                });
               }
             }}
           >
@@ -131,6 +144,7 @@ export function DailyGoalCard({ done, today, practicedDays }: Props) {
           </Button>
         </div>
       ) : null}
+      <ChestOpener chest={opening} onClose={() => setOpening(null)} />
     </section>
   );
 }

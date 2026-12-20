@@ -26,6 +26,7 @@ import { accentStyles } from "@/lib/accents";
 import { useSessionUser } from "@/lib/auth/use-session-user";
 import { activityQuery } from "@/lib/data/activity";
 import { myProfileQuery } from "@/lib/data/profile";
+import { walletStore } from "@/lib/goals/coins";
 import { calendarKeys, formatDuration, formatShortDate, intensity } from "@/lib/data/stats";
 import { AchievementGrid } from "@/components/achievements/AchievementGrid";
 import { LevelCard } from "@/components/achievements/LevelCard";
@@ -77,6 +78,7 @@ function ProgressPage() {
   const user = useSessionUser();
   const { data: profile } = useSuspenseQuery(myProfileQuery(user.id));
   const { data: activity } = useSuspenseQuery(activityQuery(user.id));
+  const [wallet] = walletStore.useValue();
   const timeZone = profile?.timezone ?? "UTC";
   const summary = useMemo(() => summarizePractice(activity, timeZone), [activity, timeZone]);
   const calendar = calendarKeys(summary.today, WEEKS);
@@ -85,7 +87,7 @@ function ProgressPage() {
   const values = metricValues(summary, activity);
   const achievements = evaluateAchievements(values);
   const earnedCount = achievements.filter((x) => x.earned).length;
-  const level = levelFor(values, earnedCount);
+  const level = levelFor(values, earnedCount, wallet.bonusXp);
 
   return (
     <div className="space-y-10 md:space-y-12">

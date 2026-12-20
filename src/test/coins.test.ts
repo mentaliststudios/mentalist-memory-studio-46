@@ -80,6 +80,7 @@ describe("coins", () => {
       chests: { common: 0, rare: 0, epic: 0, legendary: 0 },
       chestsOpened: 0,
       grantsTaken: [],
+      bonusXp: 0,
     });
   });
 

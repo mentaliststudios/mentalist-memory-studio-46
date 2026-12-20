@@ -11,21 +11,30 @@ export const EMPTY_CHESTS: ChestCounts = { common: 0, rare: 0, epic: 0, legendar
 export interface ChestReward {
   coins: number;
   freezes: number;
+  /** Instant XP, added to the level progress. */
+  xp: number;
 }
 
 /** Coin range and the freezes each rarity can hold. */
-const TABLE: Record<Rarity, { min: number; max: number; freezes: (roll: number) => number }> = {
-  common: { min: 10, max: 25, freezes: () => 0 },
-  rare: { min: 25, max: 60, freezes: (r) => (r < 0.25 ? 1 : 0) },
-  epic: { min: 60, max: 120, freezes: () => 1 },
-  legendary: { min: 150, max: 300, freezes: () => 2 },
+const TABLE: Record<
+  Rarity,
+  { min: number; max: number; xpMin: number; xpMax: number; freezes: (roll: number) => number }
+> = {
+  common: { min: 10, max: 25, xpMin: 10, xpMax: 30, freezes: () => 0 },
+  rare: { min: 25, max: 60, xpMin: 30, xpMax: 80, freezes: (r) => (r < 0.25 ? 1 : 0) },
+  epic: { min: 60, max: 120, xpMin: 80, xpMax: 160, freezes: () => 1 },
+  legendary: { min: 150, max: 300, xpMin: 200, xpMax: 400, freezes: () => 2 },
 };
 
 /** What the serial-th chest of a rarity holds. Fixed by the serial, so reloading cannot reroll it. */
 export function chestContents(rarity: Rarity, serial: number): ChestReward {
   const rng = seeded(`chest:${rarity}:${serial}`);
-  const { min, max, freezes } = TABLE[rarity];
-  return { coins: min + Math.floor(rng() * (max - min + 1)), freezes: freezes(rng()) };
+  const { min, max, xpMin, xpMax, freezes } = TABLE[rarity];
+  return {
+    coins: min + Math.floor(rng() * (max - min + 1)),
+    xp: xpMin + Math.floor(rng() * (xpMax - xpMin + 1)),
+    freezes: freezes(rng()),
+  };
 }
 
 export const chestsOf = (w: Wallet): ChestCounts => w.chests ?? EMPTY_CHESTS;
@@ -57,6 +66,7 @@ export function openStoredChest(
       chestsOpened: w.chestsOpened + 1,
       bonus: w.bonus + reward.coins,
       extraFreezes: w.extraFreezes + reward.freezes,
+      bonusXp: w.bonusXp + reward.xp,
     },
   };
 }
