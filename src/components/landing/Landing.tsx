@@ -12,6 +12,7 @@ import {
   Zap,
 } from "lucide-react";
 
+import { Mascot } from "@/components/common/Mascot";
 import { LanguageSelect } from "@/components/common/LanguageSelect";
 import { BrandGlyph } from "@/components/navigation/BrandMark";
 import { Button } from "@/components/ui/button";
@@ -63,6 +64,7 @@ export function Landing() {
 
       <main id="main-content">
         <section className="mx-auto max-w-5xl px-4 pb-14 pt-10 text-center sm:px-8 sm:pt-16">
+          <Mascot mood="cheer" className="animate-rise mx-auto mb-4 size-24 sm:size-28" />
           <p className="animate-rise text-sm font-bold uppercase tracking-widest text-primary">
             {t("lp.eyebrow")}
           </p>

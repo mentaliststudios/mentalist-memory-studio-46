@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import { ChoicePart } from "@/components/iq/ChoicePart";
 import { IqMethod } from "@/components/iq/IqMethod";
+import { MascotSays } from "@/components/common/MascotSays";
 import { IqReport } from "@/components/iq/IqReport";
 import { MemoryPart } from "@/components/iq/MemoryPart";
 import { RecallPart } from "@/components/iq/RecallPart";
@@ -228,6 +229,11 @@ export function IqTest() {
             </li>
           ))}
         </ul>
+        <MascotSays
+          group={score.overall >= 70 ? "great" : score.overall >= 40 ? "good" : "retry"}
+          seed={String(previous.length)}
+          mood={score.overall >= 70 ? "cheer" : "happy"}
+        />
         <IqReport score={score} mode={mode} />
         <p className="text-sm text-foreground">
           {t("iq.strong", { area: t(`iq.d.${score.strongest}`) })}

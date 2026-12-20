@@ -1,7 +1,7 @@
 export type MascotMood = "happy" | "cheer" | "think";
 
 /** Message keys (mascot.<group>.<n>) for each moment; the number of lines per group. */
-export const MASCOT_LINES = { daily: 6, great: 4, good: 4, retry: 4 } as const;
+export const MASCOT_LINES = { daily: 6, great: 4, good: 4, retry: 4, page: 8, welcome: 3 } as const;
 export type MascotGroup = keyof typeof MASCOT_LINES;
 
 /** After a session: strong score cheers, middle score encourages, low score reassures. */
