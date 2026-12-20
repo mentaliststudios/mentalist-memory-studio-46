@@ -1,3 +1,4 @@
+import { MascotSays } from "@/components/common/MascotSays";
 import type { LucideIcon } from "lucide-react";
 import { Castle, Lightbulb, Target } from "lucide-react";
 import type { ReactNode } from "react";
@@ -47,7 +48,7 @@ interface AuthLayoutProps {
 }
 
 /** Shared frame for sign-in, sign-up and password pages (no app navigation). */
-export function AuthLayout({ icon: Icon, title, description, children, footer }: AuthLayoutProps) {
+export function AuthLayout({ title, description, children, footer }: AuthLayoutProps) {
   const { t } = useI18n();
   return (
     <div className="min-h-dvh w-full bg-background lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
@@ -90,9 +91,7 @@ export function AuthLayout({ icon: Icon, title, description, children, footer }:
         </div>
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-8">
           <div className="panel animate-rise p-6 sm:p-8">
-            <span className="grid size-12 place-items-center rounded-2xl bg-accent text-accent-foreground">
-              <Icon className="size-6" strokeWidth={2.2} aria-hidden="true" />
-            </span>
+            <MascotSays group="welcome" seed={title} />
             <h1 className="mt-5 text-[1.75rem] font-extrabold leading-tight text-foreground">
               {title}
             </h1>
