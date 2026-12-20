@@ -1,3 +1,4 @@
+import { ChestsCard } from "@/components/dashboard/ChestsCard";
 import { CoinShopCard } from "@/components/dashboard/CoinShopCard";
 import { DailyQuestsCard } from "@/components/dashboard/DailyQuestsCard";
 import { MascotSays } from "@/components/common/MascotSays";
@@ -213,6 +214,12 @@ function DashboardPage() {
         <DailyQuestsCard sessions={activity.sessions} timeZone={timeZone} today={summary.today} />
         <CoinShopCard earned={coins} today={summary.today} practicedDays={practicedWithRepairs} />
       </div>
+
+      <ChestsCard
+        streakBest={summary.longestStreak}
+        weeksCleared={summary.weeksCleared}
+        achievements={achievementsEarned}
+      />
 
       <MindTrickCard today={summary.today} />
 
