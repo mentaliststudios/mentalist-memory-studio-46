@@ -76,6 +76,43 @@ export type Database = {
           },
         ]
       }
+      gifts: {
+        Row: {
+          claimed_at: string | null
+          created_at: string
+          id: string
+          kind: string
+          receiver_id: string
+          sender_id: string
+        }
+        Insert: {
+          claimed_at?: string | null
+          created_at?: string
+          id?: string
+          kind: string
+          receiver_id: string
+          sender_id: string
+        }
+        Update: {
+          claimed_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gifts_receiver_id_fkey"
+            columns: ["receiver_id"]
+            isOneToOne: false
+            referencedRelation: "leaderboard_profiles"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "gifts_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "leaderboard_profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       leaderboard_profiles: {
         Row: {
           created_at: string

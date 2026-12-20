@@ -2,7 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Users } from "lucide-react";
 
 import { PageHeader } from "@/components/common/PageHeader";
+import { GiftsPanel } from "@/components/training/GiftsPanel";
 import { RankingCard } from "@/components/training/RankingCard";
+import { useSessionUser } from "@/lib/auth/use-session-user";
 import { useI18n } from "@/lib/i18n/preferences";
 
 export const Route = createFileRoute("/_authenticated/friends")({
@@ -12,6 +14,7 @@ export const Route = createFileRoute("/_authenticated/friends")({
 
 function Page() {
   const { t } = useI18n();
+  const user = useSessionUser();
   return (
     <div className="space-y-8">
       <PageHeader
@@ -21,6 +24,7 @@ function Page() {
         accent="mint"
         description={t("fr.desc")}
       />
+      <GiftsPanel userId={user.id} />
       <RankingCard initialScope="friends" />
     </div>
   );

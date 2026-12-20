@@ -103,3 +103,28 @@ export function pendingGrants(
   }
   return grants.filter((g) => !w.grantsTaken.includes(g.id));
 }
+
+export type GiftKind = "cheer" | "coins" | "chest";
+export const GIFT_KINDS: GiftKind[] = ["cheer", "coins", "chest"];
+
+/** What a gift costs the sender and what the friend gets (coins arrive minus a small fee). */
+export const GIFTS: Record<GiftKind, { cost: number; coins: number; chest: Rarity | null }> = {
+  cheer: { cost: 0, coins: 0, chest: null },
+  coins: { cost: 30, coins: 25, chest: null },
+  chest: { cost: 60, coins: 0, chest: "rare" },
+};
+
+export const isGiftKind = (kind: string): kind is GiftKind =>
+  (GIFT_KINDS as string[]).includes(kind);
+
+/** Opens a received gift once (by its id): coins go to the balance, a chest to the stored chests. */
+export function receiveGift(w: Wallet, giftId: string, kind: GiftKind): Wallet | null {
+  const id = `gift:${giftId}`;
+  if (w.grantsTaken.includes(id)) return null;
+  const { coins, chest } = GIFTS[kind];
+  const base = chest
+    ? grantChest(w, id, chest)
+    : { ...w, grantsTaken: [...w.grantsTaken, id].slice(-300) };
+  if (!base) return null;
+  return { ...base, bonus: base.bonus + coins };
+}

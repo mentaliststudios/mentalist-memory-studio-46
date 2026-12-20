@@ -196,3 +196,9 @@ export function claimReward(w: Wallet, id: string, coins: number): Wallet | null
   if (coins <= 0 || w.rewardsClaimed.includes(id)) return null;
   return { ...w, bonus: w.bonus + coins, rewardsClaimed: [...w.rewardsClaimed, id].slice(-60) };
 }
+
+/** Spends coins from the balance; null when there are not enough. */
+export function spendCoins(w: Wallet, amount: number): Wallet | null {
+  if (amount < 0 || balanceOf(w) < amount) return null;
+  return { ...w, spent: w.spent + amount };
+}
