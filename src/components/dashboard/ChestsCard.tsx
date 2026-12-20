@@ -1,6 +1,7 @@
 import { Coins, Gift, ShieldPlus } from "lucide-react";
-import { toast } from "sonner";
+import { useState } from "react";
 
+import { ChestOpener } from "@/components/dashboard/ChestOpener";
 import { Button } from "@/components/ui/button";
 import { accentStyles, type Accent } from "@/lib/accents";
 import { walletStore } from "@/lib/goals/coins";
@@ -10,6 +11,7 @@ import {
   openStoredChest,
   pendingGrants,
   RARITIES,
+  type ChestReward,
   type Rarity,
 } from "@/lib/goals/chests";
 import { useI18n } from "@/lib/i18n/preferences";
@@ -31,6 +33,7 @@ interface Props {
 /** Chests of four rarities, earned from milestones and opened for coins and streak freezes. */
 export function ChestsCard({ streakBest, weeksCleared, achievements }: Props) {
   const { t } = useI18n();
+  const [opening, setOpening] = useState<{ rarity: Rarity; reward: ChestReward } | null>(null);
   const [wallet, setWallet] = walletStore.useValue();
   const counts = chestsOf(wallet);
   const grants = pendingGrants({ streakBest, weeksCleared, achievements }, wallet);
@@ -77,12 +80,7 @@ export function ChestsCard({ streakBest, weeksCleared, achievements }: Props) {
                 const opened = openStoredChest(wallet, rarity);
                 if (!opened) return;
                 setWallet(opened.wallet);
-                toast.success(
-                  opened.reward.freezes > 0
-                    ? t("chest.openedFreeze", { n: opened.reward.coins, f: opened.reward.freezes })
-                    : t("chest.opened", { n: opened.reward.coins }),
-                  { duration: 6000 },
-                );
+                setOpening({ rarity, reward: opened.reward });
               }}
             >
               {t("cel.chestOpen")}
@@ -131,6 +129,7 @@ export function ChestsCard({ streakBest, weeksCleared, achievements }: Props) {
           {t("chest.hint")}
         </p>
       )}
+      <ChestOpener chest={opening} onClose={() => setOpening(null)} />
     </section>
   );
 }

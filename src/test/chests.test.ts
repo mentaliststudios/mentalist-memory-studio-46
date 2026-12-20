@@ -19,10 +19,13 @@ describe("chests", () => {
     const w = grantChest(EMPTY_WALLET, "chest:streak:7", "epic");
     expect(w?.chests?.epic).toBe(1);
     expect(grantChest(w!, "chest:streak:7", "epic")).toBeNull();
+    expect(chestContents("epic", 1).xp).toBeGreaterThanOrEqual(80);
+    expect(chestContents("legendary", 1).xp).toBeGreaterThan(chestContents("common", 1).xp);
     const opened = openStoredChest(w!, "epic");
     expect(opened?.wallet.chests?.epic).toBe(0);
     expect(opened?.wallet.bonus).toBe(opened?.reward.coins);
     expect(opened?.wallet.extraFreezes).toBe(1);
+    expect(opened?.wallet.bonusXp).toBe(opened?.reward.xp);
     expect(openStoredChest(opened!.wallet, "epic")).toBeNull();
   });
 

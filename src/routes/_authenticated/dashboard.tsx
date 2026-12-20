@@ -175,7 +175,7 @@ function DashboardPage() {
   const hasSessions = summary.sessionCount > 0;
   const values = metricValues(summary, activity);
   const achievementsEarned = evaluateAchievements(values).filter((x) => x.earned).length;
-  const level = levelFor(values, achievementsEarned);
+  const level = levelFor(values, achievementsEarned, wallet.bonusXp);
   const coins = coinsEarned(activity.sessions, achievementsEarned, summary.dailyDays);
   const practicedWithRepairs = useMemo(
     () => new Set([...summary.practiceDays.keys(), ...wallet.repaired]),

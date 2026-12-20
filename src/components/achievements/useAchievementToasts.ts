@@ -6,6 +6,7 @@ import { evaluateAchievements, levelFor, metricValues } from "@/lib/achievements
 import { activityQuery } from "@/lib/data/activity";
 import { myProfileQuery } from "@/lib/data/profile";
 import { summarizePractice } from "@/lib/data/summary";
+import { walletStore } from "@/lib/goals/coins";
 import { newMilestone, milestoneFor } from "@/lib/streakMilestones";
 import { useI18n } from "@/lib/i18n/preferences";
 
@@ -18,6 +19,8 @@ export function useAchievementToasts(userId: string) {
   const { t } = useI18n();
   const { data: activity } = useQuery(activityQuery(userId));
   const { data: profile } = useQuery(myProfileQuery(userId));
+  const [wallet] = walletStore.useValue();
+  const bonusXp = wallet.bonusXp;
   const timeZone = profile?.timezone ?? "UTC";
 
   const earned = useMemo(() => {
@@ -26,9 +29,9 @@ export function useAchievementToasts(userId: string) {
     const ids = evaluateAchievements(values)
       .filter((a) => a.earned)
       .map((a) => a.id);
-    const info = levelFor(values, ids.length);
+    const info = levelFor(values, ids.length, bonusXp);
     return { ids, level: info.level, rank: info.rank, streak: values.streak };
-  }, [activity, timeZone]);
+  }, [activity, timeZone, bonusXp]);
 
   useEffect(() => {
     if (!earned) return;

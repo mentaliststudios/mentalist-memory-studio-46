@@ -45,6 +45,7 @@ describe("achievements", () => {
 
   it("starts at level 1 and levels up at 50 XP", () => {
     expect(levelFor(zero, 0)).toMatchObject({ level: 1, xp: 0, into: 0, span: 100 });
+    expect(levelFor(zero, 0, 50).xp).toBe(50);
     const two = levelFor({ ...zero, minutes: 50 }, 0);
     expect(two.level).toBe(2);
     expect(two.into).toBe(0);

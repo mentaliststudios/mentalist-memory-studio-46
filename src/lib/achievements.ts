@@ -191,13 +191,14 @@ export function rankForLevel(level: number): number {
 const xpForLevel = (level: number) => 50 * level * (level - 1);
 
 /** XP comes from saved activity only. Level n starts at 50 * n * (n - 1) XP. */
-export function levelFor(values: MetricValues, earnedCount: number): LevelInfo {
+export function levelFor(values: MetricValues, earnedCount: number, bonusXp = 0): LevelInfo {
   const xp =
     values.sessions * 20 +
     values.reviews * 2 +
     values.minutes +
     values.palaces * 30 +
-    earnedCount * 50;
+    earnedCount * 50 +
+    bonusXp;
   const level = Math.max(1, Math.floor((1 + Math.sqrt(1 + xp / 12.5)) / 2));
   const start = xpForLevel(level);
   return {
