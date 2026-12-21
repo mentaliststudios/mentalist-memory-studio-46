@@ -43,6 +43,28 @@ export type Database = {
           },
         ]
       }
+      clubs: {
+        Row: {
+          code: string
+          created_at: string
+          id: string
+          name: string
+          owner_id: string
+        }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
+      club_members: {
+        Row: {
+          club_id: string
+          joined_at: string
+          user_id: string
+        }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
       friendships: {
         Row: {
           addressee_id: string
@@ -115,18 +137,27 @@ export type Database = {
       }
       leaderboard_profiles: {
         Row: {
+          bio: string
           created_at: string
+          frame: string
           nickname: string
+          title: string
           user_id: string
         }
         Insert: {
+          bio?: string
           created_at?: string
+          frame?: string
           nickname: string
+          title?: string
           user_id: string
         }
         Update: {
+          bio?: string
           created_at?: string
+          frame?: string
           nickname?: string
+          title?: string
           user_id?: string
         }
         Relationships: [
@@ -620,6 +651,48 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_club: { Args: { p_name: string }; Returns: string }
+      join_club: { Args: { p_code: string }; Returns: string }
+      club_week: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          frame: string
+          is_owner: boolean
+          nickname: string
+          title: string
+          total: number
+          user_id: string
+        }[]
+      }
+      club_board: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          club_id: string
+          members: number
+          mine: boolean
+          name: string
+          total: number
+        }[]
+      }
+      search_profiles: {
+        Args: { p_limit?: number; p_query: string }
+        Returns: { frame: string; nickname: string; title: string; user_id: string }[]
+      }
+      public_profile: {
+        Args: { p_user_id: string }
+        Returns: {
+          active_days: number
+          best_day: number
+          bio: string
+          club_name: string | null
+          frame: string
+          joined: string
+          nickname: string
+          title: string
+          total: number
+          user_id: string
+        }[]
+      }
       delete_my_account: { Args: never; Returns: undefined }
       ensure_my_profile: { Args: never; Returns: undefined }
       ranking_totals: {

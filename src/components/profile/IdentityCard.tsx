@@ -1,9 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { Crown, Flame, Lock } from "lucide-react";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { toast } from "sonner";
 
 import { useSessionUser } from "@/lib/auth/use-session-user";
 import { activityQuery } from "@/lib/data/activity";
+import { myIdentityQuery, useSaveIdentity } from "@/lib/data/people";
 import { myProfileQuery } from "@/lib/data/profile";
 import { dayKey } from "@/lib/data/stats";
 import { summarizePractice } from "@/lib/data/summary";
@@ -21,6 +23,7 @@ import {
 } from "@/lib/goals/cosmetics";
 import { useI18n } from "@/lib/i18n/preferences";
 import { divisionState } from "@/lib/training/division";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 /** A round initial with a coloured ring: the frame someone equipped. */
@@ -58,6 +61,12 @@ export function IdentityCard() {
   const { data: profile } = useQuery(myProfileQuery(user.id));
   const [wallet] = walletStore.useValue();
   const [equipped, setEquipped] = equippedStore.useValue();
+  const { data: shared } = useQuery(myIdentityQuery(user.id));
+  const save = useSaveIdentity(user.id);
+  const [bio, setBio] = useState<string | null>(null);
+  useEffect(() => {
+    if (shared && bio === null) setBio(shared.bio);
+  }, [shared, bio]);
   const timeZone = profile?.timezone ?? "UTC";
 
   const stats = useMemo<IdentityStats>(() => {
@@ -88,6 +97,12 @@ export function IdentityCard() {
   const frameOk = isUnlocked(FRAMES, equipped.frame, stats);
   const shownTitle = titleOk ? equipped.title : "newcomer";
   const shownFrame = frameOk ? equipped.frame : "none";
+
+  // People who joined the ranking publish what they equip, so others see it.
+  const equip = (next: { title?: string; frame?: string }) => {
+    setEquipped({ ...equipped, ...next });
+    if (shared) save.mutate(next, { onError: () => toast.error(t("gift.error")) });
+  };
 
   return (
     <section aria-labelledby="identity-title" className="panel space-y-5 p-5 md:p-6">
@@ -148,7 +163,7 @@ export function IdentityCard() {
                   type="button"
                   disabled={!ok}
                   aria-pressed={on}
-                  onClick={() => setEquipped({ ...equipped, title: c.id })}
+                  onClick={() => equip({ title: c.id })}
                   className={cn(
                     "flex items-center gap-1.5 rounded-full border-2 px-3 py-1 text-xs font-bold transition-colors",
                     on
@@ -185,7 +200,7 @@ export function IdentityCard() {
                   aria-pressed={on}
                   aria-label={t(`cos.f.${c.id}` as "cos.f.none")}
                   title={t(`cos.f.${c.id}` as "cos.f.none")}
-                  onClick={() => setEquipped({ ...equipped, frame: c.id })}
+                  onClick={() => equip({ frame: c.id })}
                   className={cn(
                     "rounded-full p-1",
                     on && "ring-2 ring-primary",
@@ -198,8 +213,41 @@ export function IdentityCard() {
             );
           })}
         </ul>
-        <p className="text-xs text-muted-foreground">{t("cos.local")}</p>
+        <p className="text-xs text-muted-foreground">{shared ? t("cos.public") : t("cos.local")}</p>
       </div>
+
+      {shared ? (
+        <div className="space-y-2">
+          <label htmlFor="bio" className="text-sm font-extrabold text-foreground">
+            {t("cos.bio")}
+          </label>
+          <div className="flex gap-2">
+            <input
+              id="bio"
+              value={bio ?? ""}
+              maxLength={80}
+              onChange={(e) => setBio(e.target.value)}
+              placeholder={t("cos.bioPlaceholder")}
+              className="h-11 min-w-0 flex-1 rounded-xl border-2 border-border bg-card px-3 text-sm text-foreground"
+            />
+            <Button
+              size="sm"
+              disabled={save.isPending || bio === shared.bio}
+              onClick={() =>
+                save.mutate(
+                  { bio: (bio ?? "").trim() },
+                  {
+                    onSuccess: () => toast.success(t("cos.saved")),
+                    onError: () => toast.error(t("gift.error")),
+                  },
+                )
+              }
+            >
+              {t("cos.save")}
+            </Button>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }
