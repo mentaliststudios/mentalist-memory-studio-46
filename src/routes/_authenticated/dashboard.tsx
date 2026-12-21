@@ -1,4 +1,5 @@
 import { promotions, divisionState } from "@/lib/training/division";
+import { BoostCard } from "@/components/dashboard/BoostCard";
 import { ChestsCard } from "@/components/dashboard/ChestsCard";
 import { CoinShopCard } from "@/components/dashboard/CoinShopCard";
 import { DailyQuestsCard } from "@/components/dashboard/DailyQuestsCard";
@@ -48,7 +49,7 @@ import { activityQuery, type ActivitySnapshot } from "@/lib/data/activity";
 import { myProfileQuery } from "@/lib/data/profile";
 import { currentStreak, formatDuration, formatShortDate, weekKeys } from "@/lib/data/stats";
 import { summarizePractice } from "@/lib/data/summary";
-import { coinsEarned, walletStore } from "@/lib/goals/coins";
+import { coinsEarned, extraXp, walletStore } from "@/lib/goals/coins";
 import { freezeStore } from "@/lib/goals/freeze";
 import { weeklySummary } from "@/lib/goals/weekly";
 import { weekdayLabels } from "@/lib/i18n/format";
@@ -176,7 +177,7 @@ function DashboardPage() {
   const hasSessions = summary.sessionCount > 0;
   const values = metricValues(summary, activity);
   const achievementsEarned = evaluateAchievements(values).filter((x) => x.earned).length;
-  const level = levelFor(values, achievementsEarned, wallet.bonusXp);
+  const level = levelFor(values, achievementsEarned, extraXp(wallet, activity.sessions));
   const coins = coinsEarned(activity.sessions, achievementsEarned, summary.dailyDays);
   const practicedWithRepairs = useMemo(
     () => new Set([...summary.practiceDays.keys(), ...wallet.repaired]),
@@ -215,6 +216,8 @@ function DashboardPage() {
         <DailyQuestsCard sessions={activity.sessions} timeZone={timeZone} today={summary.today} />
         <CoinShopCard earned={coins} today={summary.today} practicedDays={practicedWithRepairs} />
       </div>
+
+      <BoostCard earned={coins} />
 
       <ChestsCard
         streakBest={summary.longestStreak}

@@ -8,7 +8,7 @@ import { myProfileQuery } from "@/lib/data/profile";
 import { summarizePractice } from "@/lib/data/summary";
 import { dayKey } from "@/lib/data/stats";
 import { divisionState, DIVISIONS } from "@/lib/training/division";
-import { walletStore } from "@/lib/goals/coins";
+import { extraXp, walletStore } from "@/lib/goals/coins";
 import { newMilestone, milestoneFor } from "@/lib/streakMilestones";
 import { useI18n } from "@/lib/i18n/preferences";
 
@@ -22,7 +22,6 @@ export function useAchievementToasts(userId: string) {
   const { data: activity } = useQuery(activityQuery(userId));
   const { data: profile } = useQuery(myProfileQuery(userId));
   const [wallet] = walletStore.useValue();
-  const bonusXp = wallet.bonusXp;
   const timeZone = profile?.timezone ?? "UTC";
 
   const earned = useMemo(() => {
@@ -31,7 +30,7 @@ export function useAchievementToasts(userId: string) {
     const ids = evaluateAchievements(values)
       .filter((a) => a.earned)
       .map((a) => a.id);
-    const info = levelFor(values, ids.length, bonusXp);
+    const info = levelFor(values, ids.length, extraXp(wallet, activity.sessions));
     const div = divisionState(activity.sessions, timeZone, dayKey(new Date(), timeZone));
     return {
       ids,
@@ -41,7 +40,7 @@ export function useAchievementToasts(userId: string) {
       divWeeks: div.history.length,
       divLast: div.history[div.history.length - 1] ?? null,
     };
-  }, [activity, timeZone, bonusXp]);
+  }, [activity, timeZone, wallet]);
 
   useEffect(() => {
     if (!earned) return;

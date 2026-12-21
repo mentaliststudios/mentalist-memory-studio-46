@@ -1,4 +1,4 @@
-import { Coins, ShieldPlus, Sparkles, Zap } from "lucide-react";
+import { Coins, Rocket, ShieldPlus, Sparkles, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -60,6 +60,16 @@ export function ChestOpener({ chest, onClose }: Props) {
                 icon: ShieldPlus,
                 value: `+${chest.reward.freezes}`,
                 label: t("chest.freeze"),
+              },
+            ]
+          : []),
+        ...(chest.reward.boosts > 0
+          ? [
+              {
+                key: "boost",
+                icon: Rocket,
+                value: `+${chest.reward.boosts}`,
+                label: t("boost.chip"),
               },
             ]
           : []),

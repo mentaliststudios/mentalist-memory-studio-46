@@ -26,7 +26,7 @@ import { accentStyles } from "@/lib/accents";
 import { useSessionUser } from "@/lib/auth/use-session-user";
 import { activityQuery } from "@/lib/data/activity";
 import { myProfileQuery } from "@/lib/data/profile";
-import { walletStore } from "@/lib/goals/coins";
+import { extraXp, walletStore } from "@/lib/goals/coins";
 import { calendarKeys, formatDuration, formatShortDate, intensity } from "@/lib/data/stats";
 import { AchievementGrid } from "@/components/achievements/AchievementGrid";
 import { LevelCard } from "@/components/achievements/LevelCard";
@@ -87,7 +87,7 @@ function ProgressPage() {
   const values = metricValues(summary, activity);
   const achievements = evaluateAchievements(values);
   const earnedCount = achievements.filter((x) => x.earned).length;
-  const level = levelFor(values, earnedCount, wallet.bonusXp);
+  const level = levelFor(values, earnedCount, extraXp(wallet, activity.sessions));
 
   return (
     <div className="space-y-10 md:space-y-12">

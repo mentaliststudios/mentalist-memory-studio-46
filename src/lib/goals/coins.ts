@@ -1,6 +1,12 @@
 import { addDays, type DayKey } from "@/lib/data/stats";
 
+import { sessionPoints } from "@/lib/training/league";
+
 import { createLocalStore } from "./store";
+
+/** An XP boost doubles the XP of every session finished while it runs. */
+export const BOOST_MINUTES = 30;
+export const BOOST_PRICE = 80;
 
 /** What a streak freeze costs once the free monthly ones are used. */
 export const FREEZE_PRICE = 40;
@@ -59,6 +65,10 @@ export interface Wallet {
   grantsTaken: string[];
   /** XP won from chests, added on top of the XP from activity. */
   bonusXp: number;
+  /** XP boosts bought or won and not started yet (each lasts BOOST_MINUTES). */
+  boostTokens: number;
+  /** Past and current boost windows, in milliseconds since 1970. */
+  boosts: { from: number; to: number }[];
 }
 
 export const EMPTY_WALLET: Wallet = {
@@ -74,6 +84,8 @@ export const EMPTY_WALLET: Wallet = {
   chestsOpened: 0,
   grantsTaken: [],
   bonusXp: 0,
+  boostTokens: 0,
+  boosts: [],
 };
 
 const count = (v: unknown) =>
@@ -87,6 +99,18 @@ function parseChests(raw: unknown): Wallet["chests"] {
     epic: count(r.epic),
     legendary: count(r.legendary),
   };
+}
+
+function parseBoosts(raw: unknown): Wallet["boosts"] {
+  if (!Array.isArray(raw)) return [];
+  const out: Wallet["boosts"] = [];
+  for (const b of raw) {
+    const r = typeof b === "object" && b !== null ? (b as Record<string, unknown>) : {};
+    const from = count(r.from);
+    const to = count(r.to);
+    if (from > 0 && to > from && to - from <= BOOST_MINUTES * 60_000) out.push({ from, to });
+  }
+  return out.slice(-30);
 }
 
 export function parseWallet(raw: unknown): Wallet {
@@ -115,6 +139,8 @@ export function parseWallet(raw: unknown): Wallet {
     chests: parseChests(r.chests),
     chestsOpened: count(r.chestsOpened),
     bonusXp: count(r.bonusXp),
+    boostTokens: count(r.boostTokens),
+    boosts: parseBoosts(r.boosts),
     grantsTaken: Array.isArray(r.grantsTaken)
       ? r.grantsTaken.filter((x): x is string => typeof x === "string").slice(-300)
       : [],
@@ -214,3 +240,44 @@ export function spendCoins(w: Wallet, amount: number): Wallet | null {
   if (amount < 0 || balanceOf(w) < amount) return null;
   return { ...w, spent: w.spent + amount };
 }
+
+/** Starts a stored boost now; null when there is none or one is already running. */
+export function activateBoost(w: Wallet, now: number): Wallet | null {
+  if (w.boostTokens <= 0 || boostEndsAt(w, now) !== null) return null;
+  return {
+    ...w,
+    boostTokens: w.boostTokens - 1,
+    boosts: [...w.boosts, { from: now, to: now + BOOST_MINUTES * 60_000 }].slice(-30),
+  };
+}
+
+export function buyBoost(w: Wallet): Wallet | null {
+  const paid = spendCoins(w, BOOST_PRICE);
+  return paid ? { ...paid, boostTokens: paid.boostTokens + 1 } : null;
+}
+
+/** When the running boost ends, or null when none is running. */
+export function boostEndsAt(w: Wallet, now: number): number | null {
+  const live = w.boosts.find((b) => b.from <= now && now < b.to);
+  return live ? live.to : null;
+}
+
+/** Extra XP from boosts: one more copy of each session's XP finished inside a boost window. */
+export function boostXp(
+  sessions: readonly { completed_at: string; duration_seconds: number }[],
+  boosts: Wallet["boosts"],
+): number {
+  if (boosts.length === 0) return 0;
+  let xp = 0;
+  for (const s of sessions) {
+    const at = Date.parse(s.completed_at);
+    if (boosts.some((b) => at >= b.from && at <= b.to)) xp += sessionPoints(s);
+  }
+  return xp;
+}
+
+/** All XP on top of the activity XP: chest XP plus boost XP. */
+export const extraXp = (
+  w: Wallet,
+  sessions: readonly { completed_at: string; duration_seconds: number }[],
+) => w.bonusXp + boostXp(sessions, w.boosts);
