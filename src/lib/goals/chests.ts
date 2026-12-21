@@ -15,27 +15,51 @@ export interface ChestReward {
   freezes: number;
   /** Instant XP, added to the level progress. */
   xp: number;
+  /** XP boosts (30 min each) added to the stored ones. */
+  boosts: number;
 }
 
 /** Coin range and the freezes each rarity can hold. */
 const TABLE: Record<
   Rarity,
-  { min: number; max: number; xpMin: number; xpMax: number; freezes: (roll: number) => number }
+  {
+    min: number;
+    max: number;
+    xpMin: number;
+    xpMax: number;
+    freezes: (roll: number) => number;
+    boosts: (roll: number) => number;
+  }
 > = {
-  common: { min: 10, max: 25, xpMin: 10, xpMax: 30, freezes: () => 0 },
-  rare: { min: 25, max: 60, xpMin: 30, xpMax: 80, freezes: (r) => (r < 0.25 ? 1 : 0) },
-  epic: { min: 60, max: 120, xpMin: 80, xpMax: 160, freezes: () => 1 },
-  legendary: { min: 150, max: 300, xpMin: 200, xpMax: 400, freezes: () => 2 },
+  common: { min: 10, max: 25, xpMin: 10, xpMax: 30, freezes: () => 0, boosts: () => 0 },
+  rare: {
+    min: 25,
+    max: 60,
+    xpMin: 30,
+    xpMax: 80,
+    freezes: (r) => (r < 0.25 ? 1 : 0),
+    boosts: (r) => (r < 0.25 ? 1 : 0),
+  },
+  epic: {
+    min: 60,
+    max: 120,
+    xpMin: 80,
+    xpMax: 160,
+    freezes: () => 1,
+    boosts: (r) => (r < 0.5 ? 1 : 0),
+  },
+  legendary: { min: 150, max: 300, xpMin: 200, xpMax: 400, freezes: () => 2, boosts: () => 1 },
 };
 
 /** What the serial-th chest of a rarity holds. Fixed by the serial, so reloading cannot reroll it. */
 export function chestContents(rarity: Rarity, serial: number): ChestReward {
   const rng = seeded(`chest:${rarity}:${serial}`);
-  const { min, max, xpMin, xpMax, freezes } = TABLE[rarity];
+  const { min, max, xpMin, xpMax, freezes, boosts } = TABLE[rarity];
   return {
     coins: min + Math.floor(rng() * (max - min + 1)),
     xp: xpMin + Math.floor(rng() * (xpMax - xpMin + 1)),
     freezes: freezes(rng()),
+    boosts: boosts(rng()),
   };
 }
 
@@ -69,6 +93,7 @@ export function openStoredChest(
       bonus: w.bonus + reward.coins,
       extraFreezes: w.extraFreezes + reward.freezes,
       bonusXp: w.bonusXp + reward.xp,
+      boostTokens: w.boostTokens + reward.boosts,
     },
   };
 }

@@ -81,6 +81,8 @@ describe("coins", () => {
       chestsOpened: 0,
       grantsTaken: [],
       bonusXp: 0,
+      boostTokens: 0,
+      boosts: [],
     });
   });
 
@@ -115,5 +117,28 @@ describe("coins", () => {
     expect(claimedToday(b!, "2026-12-14")).toEqual(["sessions", "games"]);
     expect(claimedToday(b!, "2026-12-15")).toEqual([]);
     expect(claimQuest(b!, "2026-12-15", "sessions", 10)?.bonus).toBe(20);
+  });
+});
+
+import { activateBoost, boostEndsAt, boostXp, buyBoost, extraXp } from "@/lib/goals/coins";
+
+describe("xp boost", () => {
+  const sess = (iso: string) => ({ completed_at: iso, duration_seconds: 120 });
+  it("starts once, runs 30 minutes and doubles only sessions inside the window", () => {
+    const t0 = Date.parse("2026-12-21T12:00:00Z");
+    expect(activateBoost(EMPTY_WALLET, t0)).toBeNull();
+    const w = activateBoost({ ...EMPTY_WALLET, boostTokens: 2 }, t0)!;
+    expect(w.boostTokens).toBe(1);
+    expect(boostEndsAt(w, t0 + 60_000)).toBe(t0 + 30 * 60_000);
+    expect(boostEndsAt(w, t0 + 31 * 60_000)).toBeNull();
+    expect(activateBoost(w, t0 + 1000)).toBeNull();
+    const inside = sess("2026-12-21T12:10:00Z");
+    const outside = sess("2026-12-21T13:00:00Z");
+    expect(boostXp([inside, outside], w.boosts)).toBe(22);
+    expect(extraXp({ ...w, bonusXp: 5 }, [inside])).toBe(27);
+  });
+  it("buys a boost with coins only when affordable", () => {
+    expect(buyBoost(EMPTY_WALLET)).toBeNull();
+    expect(buyBoost({ ...EMPTY_WALLET, bonus: 100 })?.boostTokens).toBe(1);
   });
 });

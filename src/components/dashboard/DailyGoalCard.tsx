@@ -117,7 +117,7 @@ export function DailyGoalCard({ done, today, practicedDays }: Props) {
                 setWallet(next);
                 setOpening({
                   rarity: "common",
-                  reward: { coins: chestReward(today), xp: DAILY_CHEST_XP, freezes: 0 },
+                  reward: { coins: chestReward(today), xp: DAILY_CHEST_XP, freezes: 0, boosts: 0 },
                 });
               }
             }}
