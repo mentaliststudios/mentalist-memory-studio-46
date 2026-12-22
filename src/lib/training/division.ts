@@ -5,8 +5,8 @@ import { sessionPoints } from "./league";
 import { weekStart } from "./weekly";
 
 /**
- * Divisions: a ladder of 8. Each week you are in a group of 20 (you and 19 labeled Rivals).
- * The top 5 move up, the bottom 5 move down. Your division is replayed from your saved
+ * Leagues: a ladder of 8. Each week you are in a group of 16 (you and 15 labeled Rivals) and
+ * the weekly XP decides. The top 3 move up, the bottom 3 move down. Your division is replayed from your saved
  * sessions, so it is the same on every device and cannot be edited by hand.
  */
 export const DIVISIONS = [
@@ -21,9 +21,10 @@ export const DIVISIONS = [
 ] as const;
 export type DivisionId = (typeof DIVISIONS)[number];
 
-export const POOL_SIZE = 20;
-export const PROMOTE_TOP = 5;
-export const DEMOTE_FROM = POOL_SIZE - 5 + 1; // ranks 16-20
+export const POOL_SIZE = 16;
+export const PROMOTE_TOP = 3;
+export const DEMOTE_COUNT = 3;
+export const DEMOTE_FROM = POOL_SIZE - DEMOTE_COUNT + 1; // ranks 14-16
 
 export const DIVISION_COLORS = [
   "#cd7f32",
@@ -70,10 +71,10 @@ export interface PoolRow {
   you: boolean;
 }
 
-/** Typical weekly points of a rival in a division. */
-const midPoints = (division: number) => 50 + division * 25;
+/** Weekly XP of the best rival in a division: 50 in Bronze, 35% more with each step up. */
+export const leaderXp = (division: number) => Math.round(50 * 1.35 ** division);
 
-/** The 19 rivals of one division in one week, with fixed points (the same on every reload). */
+/** The 15 rivals of one league in one week, with fixed points (the same on every reload). */
 export function rivalsFor(week: DayKey, division: number): { name: string; points: number }[] {
   const order = [...NAMES];
   const pick = seeded(`div-names:${week}:${division}`);
@@ -84,7 +85,9 @@ export function rivalsFor(week: DayKey, division: number): { name: string; point
   return order.slice(0, POOL_SIZE - 1).map((name, i) => {
     const rng = seeded(`div-pts:${week}:${division}:${i}`);
     const points =
-      rng() < 0.12 ? Math.floor(rng() * 15) : Math.round(midPoints(division) * (0.2 + 1.6 * rng()));
+      rng() < 0.12
+        ? Math.floor(rng() * 15)
+        : Math.round(leaderXp(division) * (0.1 + 0.9 * rng() ** 0.6));
     return { name, points };
   });
 }

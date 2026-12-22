@@ -27,7 +27,7 @@ describe("solo league", () => {
   });
 
   it("gives 20 points plus a point per minute", () => {
-    expect(sessionPoints({ duration_seconds: 0 })).toBe(20);
+    expect(sessionPoints({ duration_seconds: 0 })).toBe(16);
     expect(sessionPoints({ duration_seconds: 185 })).toBe(23);
   });
 
@@ -76,23 +76,23 @@ describe("daily quests", () => {
 import { divisionState, poolFor, rankIn, rivalsFor, settle } from "@/lib/training/division";
 
 describe("divisions", () => {
-  it("builds the same group of 20 every time", () => {
+  it("builds the same group of 16 every time", () => {
     const a = rivalsFor("2026-12-14", 2);
-    expect(a).toHaveLength(19);
+    expect(a).toHaveLength(15);
     expect(a).toEqual(rivalsFor("2026-12-14", 2));
-    expect(new Set(a.map((r) => r.name)).size).toBe(19);
-    expect(poolFor(100, "2026-12-14", 2, "You")).toHaveLength(20);
+    expect(new Set(a.map((r) => r.name)).size).toBe(15);
+    expect(poolFor(100, "2026-12-14", 2, "You")).toHaveLength(16);
   });
 
   it("ranks you first with a huge score and last with the lowest", () => {
     expect(rankIn(100000, "2026-12-14", 0)).toBe(1);
-    expect(rankIn(-1, "2026-12-14", 0)).toBe(20);
+    expect(rankIn(-1, "2026-12-14", 0)).toBe(16);
   });
 
-  it("promotes the top 5, demotes the bottom 5, and never below Bronze or above Diamond", () => {
-    expect(settle(0, 50, 5)).toEqual({ to: 1, outcome: "up" });
-    expect(settle(3, 50, 16)).toEqual({ to: 2, outcome: "down" });
-    expect(settle(0, 50, 20)).toEqual({ to: 0, outcome: "stay" });
+  it("promotes the top 3, demotes the bottom 3, and never below Bronze or above Diamond", () => {
+    expect(settle(0, 50, 3)).toEqual({ to: 1, outcome: "up" });
+    expect(settle(3, 50, 14)).toEqual({ to: 2, outcome: "down" });
+    expect(settle(0, 50, 16)).toEqual({ to: 0, outcome: "stay" });
     expect(settle(7, 500, 1)).toEqual({ to: 7, outcome: "stay" });
     expect(settle(4, 0, 20)).toEqual({ to: 4, outcome: "rest" });
   });
@@ -103,5 +103,29 @@ describe("divisions", () => {
     const state = divisionState(big, "UTC", "2026-12-16");
     expect(state.history[0]).toMatchObject({ week: "2026-11-30", from: 0, to: 1, outcome: "up" });
     expect(state.current).toBeGreaterThanOrEqual(1);
+  });
+});
+
+import { difficultyXp, sessionBonusXp, sessionXp } from "@/lib/training/xp";
+import { leaderXp } from "@/lib/training/division";
+
+describe("xp and league difficulty", () => {
+  it("adds accuracy and level bonuses on top of 20 + 1 per minute", () => {
+    expect(sessionXp({ duration_seconds: 120 })).toBe(22);
+    expect(sessionBonusXp({ duration_seconds: 0, total_items: 10, correct_items: 8 })).toBe(5);
+    expect(sessionBonusXp({ duration_seconds: 0, total_items: 10, correct_items: 10 })).toBe(10);
+    expect(
+      sessionXp({ duration_seconds: 60, difficulty: "Expert", total_items: 4, correct_items: 4 }),
+    ).toBe(21 + 10 + 10);
+    expect(difficultyXp("Tier 30")).toBe(20);
+    expect(difficultyXp("Daily 4")).toBe(5);
+    expect(difficultyXp(null)).toBe(0);
+  });
+  it("makes each league harder: the best rival earns 50 XP in Bronze and more each step", () => {
+    expect(leaderXp(0)).toBe(50);
+    for (let d = 1; d < 8; d++) expect(leaderXp(d)).toBeGreaterThan(leaderXp(d - 1));
+    const top = Math.max(...rivalsFor("2026-12-14", 0).map((r) => r.points));
+    expect(top).toBeLessThanOrEqual(50);
+    expect(top).toBeGreaterThan(30);
   });
 });

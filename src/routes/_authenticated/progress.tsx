@@ -30,6 +30,10 @@ import { extraXp, walletStore } from "@/lib/goals/coins";
 import { calendarKeys, formatDuration, formatShortDate, intensity } from "@/lib/data/stats";
 import { AchievementGrid } from "@/components/achievements/AchievementGrid";
 import { LevelCard } from "@/components/achievements/LevelCard";
+import { XpCard } from "@/components/achievements/XpCard";
+import { sessionBonusXp } from "@/lib/training/xp";
+import { weekPoints } from "@/lib/training/league";
+import { weekStart } from "@/lib/training/weekly";
 import { evaluateAchievements, levelFor, metricValues } from "@/lib/achievements";
 import { summarizePractice } from "@/lib/data/summary";
 import type { MessageKey } from "@/lib/i18n";
@@ -88,6 +92,21 @@ function ProgressPage() {
   const achievements = evaluateAchievements(values);
   const earnedCount = achievements.filter((x) => x.earned).length;
   const level = levelFor(values, earnedCount, extraXp(wallet, activity.sessions));
+  const sessionBonus = activity.sessions.reduce((n, x) => n + sessionBonusXp(x), 0);
+  const xp = {
+    lifetime: level.xp,
+    week: weekPoints(activity.sessions, timeZone, weekStart(summary.today)),
+    sessions: values.sessions * 20 + values.minutes + sessionBonus,
+    reviews: values.reviews * 2,
+    palaces: values.palaces * 30,
+    achievements: earnedCount * 50,
+    bonus:
+      level.xp -
+      (values.sessions * 20 + values.minutes + sessionBonus) -
+      values.reviews * 2 -
+      values.palaces * 30 -
+      earnedCount * 50,
+  };
 
   return (
     <div className="space-y-10 md:space-y-12">
@@ -302,6 +321,7 @@ function ProgressPage() {
       </div>
 
       <LevelCard info={level} />
+      <XpCard xp={xp} />
 
       {/* Achievements */}
       <section aria-labelledby="milestones" className="rounded-3xl bg-surface-2 p-5 md:p-6">

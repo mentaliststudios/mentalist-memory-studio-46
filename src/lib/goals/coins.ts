@@ -1,6 +1,6 @@
 import { addDays, type DayKey } from "@/lib/data/stats";
 
-import { sessionPoints } from "@/lib/training/league";
+import { sessionBonusXp, sessionXp, type XpSession } from "@/lib/training/xp";
 
 import { createLocalStore } from "./store";
 
@@ -264,20 +264,18 @@ export function boostEndsAt(w: Wallet, now: number): number | null {
 
 /** Extra XP from boosts: one more copy of each session's XP finished inside a boost window. */
 export function boostXp(
-  sessions: readonly { completed_at: string; duration_seconds: number }[],
+  sessions: readonly (XpSession & { completed_at: string })[],
   boosts: Wallet["boosts"],
 ): number {
   if (boosts.length === 0) return 0;
   let xp = 0;
   for (const s of sessions) {
     const at = Date.parse(s.completed_at);
-    if (boosts.some((b) => at >= b.from && at <= b.to)) xp += sessionPoints(s);
+    if (boosts.some((b) => at >= b.from && at <= b.to)) xp += sessionXp(s);
   }
   return xp;
 }
 
-/** All XP on top of the activity XP: chest XP plus boost XP. */
-export const extraXp = (
-  w: Wallet,
-  sessions: readonly { completed_at: string; duration_seconds: number }[],
-) => w.bonusXp + boostXp(sessions, w.boosts);
+/** All XP on top of the base activity XP: chest XP, boost XP and session bonuses (accuracy, level). */
+export const extraXp = (w: Wallet, sessions: readonly (XpSession & { completed_at: string })[]) =>
+  w.bonusXp + boostXp(sessions, w.boosts) + sessions.reduce((n, s) => n + sessionBonusXp(s), 0);
