@@ -8,7 +8,9 @@ import { myProfileQuery } from "@/lib/data/profile";
 import { dayKey } from "@/lib/data/stats";
 import { useI18n } from "@/lib/i18n/preferences";
 import {
+  DEMOTE_COUNT,
   DEMOTE_FROM,
+  POOL_SIZE,
   DIVISION_COLORS,
   DIVISIONS,
   divisionState,
@@ -57,11 +59,21 @@ export function DivisionCard() {
             <h2 id="division-title" className="text-xl font-extrabold text-foreground">
               {t("div.title", { league: name(state.current) })}
             </h2>
-            <p className="text-sm text-muted-foreground">{t("div.desc", { n: view.left })}</p>
+            <p className="text-sm text-muted-foreground">
+              {t("div.desc", {
+                total: POOL_SIZE,
+                up: PROMOTE_TOP,
+                down: DEMOTE_COUNT,
+                n: view.left,
+              })}
+            </p>
           </div>
         </div>
         <p className="text-right text-sm font-bold text-foreground">
           {t("div.rank", { rank, total: pool.length })}
+          <span className="block text-xs font-semibold text-primary">
+            {t("div.weekXp", { n: state.points })}
+          </span>
           <span className="block text-xs font-semibold text-muted-foreground">
             {t("div.best", { league: name(state.best) })}
           </span>

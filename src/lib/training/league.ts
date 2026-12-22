@@ -1,6 +1,7 @@
 import type { CompletedSession } from "@/lib/data/activity";
 import { dayKey, type DayKey } from "@/lib/data/stats";
 import { weekStart } from "./weekly";
+import { sessionXp, type XpSession } from "./xp";
 
 /**
  * Solo weekly league: your own points for the week decide the league. Nobody is compared and
@@ -12,9 +13,8 @@ export type LeagueId = (typeof LEAGUES)[number];
 /** Weekly points needed to enter each league. */
 export const LEAGUE_FROM = [0, 100, 250, 450, 700] as const;
 
-/** Points for one session: 20 plus one per minute, the same rule as the XP behind levels. */
-export const sessionPoints = (s: Pick<CompletedSession, "duration_seconds">) =>
-  20 + Math.floor(Math.max(0, s.duration_seconds) / 60);
+/** Points for one session are its XP (see xp.ts). */
+export const sessionPoints = (s: XpSession) => sessionXp(s);
 
 export function weekPoints(
   sessions: readonly CompletedSession[],
