@@ -14,6 +14,7 @@ import {
   type ChestReward,
   type Rarity,
 } from "@/lib/goals/chests";
+import type { Return } from "@/lib/goals/comeback";
 import { useI18n } from "@/lib/i18n/preferences";
 import { DIVISIONS } from "@/lib/training/division";
 import { cn } from "@/lib/utils";
@@ -30,15 +31,19 @@ interface Props {
   weeksCleared: number;
   achievements: number;
   promotions?: readonly { week: string; to: number }[];
+  returns?: readonly Return[];
 }
 
 /** Chests of four rarities, earned from milestones and opened for coins and streak freezes. */
-export function ChestsCard({ streakBest, weeksCleared, achievements, promotions }: Props) {
+export function ChestsCard({ streakBest, weeksCleared, achievements, promotions, returns }: Props) {
   const { t } = useI18n();
   const [opening, setOpening] = useState<{ rarity: Rarity; reward: ChestReward } | null>(null);
   const [wallet, setWallet] = walletStore.useValue();
   const counts = chestsOf(wallet);
-  const grants = pendingGrants({ streakBest, weeksCleared, achievements, promotions }, wallet);
+  const grants = pendingGrants(
+    { streakBest, weeksCleared, achievements, promotions, returns },
+    wallet,
+  );
 
   return (
     <section aria-labelledby="chests-title" className="panel space-y-4 p-5 md:p-6">
