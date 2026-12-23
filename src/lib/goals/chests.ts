@@ -2,6 +2,8 @@ import { seeded } from "@/lib/training/daily";
 
 import { promotionRarity } from "@/lib/training/division";
 
+import { comebackRarity, type Return } from "./comeback";
+
 import type { Wallet } from "./coins";
 
 export const RARITIES = ["common", "rare", "epic", "legendary"] as const;
@@ -102,7 +104,7 @@ export interface Grant {
   id: string;
   rarity: Rarity;
   /** i18n key suffix for the reason (chest.from.<kind>). */
-  kind: "streak" | "weeks" | "achievements" | "division";
+  kind: "streak" | "weeks" | "achievements" | "division" | "comeback";
   /** A number to show in the reason text. */
   n: number;
 }
@@ -125,6 +127,8 @@ export function pendingGrants(
     achievements: number;
     /** Division promotions so far: the week they happened and the division reached. */
     promotions?: readonly { week: string; to: number }[];
+    /** Recent returns after a break. */
+    returns?: readonly Return[];
   },
   w: Wallet,
 ): Grant[] {
@@ -150,6 +154,14 @@ export function pendingGrants(
       rarity: promotionRarity(p.to),
       kind: "division",
       n: p.to,
+    });
+  }
+  for (const r of stats.returns ?? []) {
+    grants.push({
+      id: `chest:comeback:${r.day}`,
+      rarity: comebackRarity(r.gap),
+      kind: "comeback",
+      n: r.gap,
     });
   }
   return grants.filter((g) => !w.grantsTaken.includes(g.id));

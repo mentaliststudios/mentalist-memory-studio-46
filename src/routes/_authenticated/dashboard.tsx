@@ -1,4 +1,6 @@
 import { promotions, divisionState } from "@/lib/training/division";
+import { ComebackCard } from "@/components/dashboard/ComebackCard";
+import { comebackState } from "@/lib/goals/comeback";
 import { BoostCard } from "@/components/dashboard/BoostCard";
 import { ChestsCard } from "@/components/dashboard/ChestsCard";
 import { CoinShopCard } from "@/components/dashboard/CoinShopCard";
@@ -177,6 +179,7 @@ function DashboardPage() {
   const hasSessions = summary.sessionCount > 0;
   const values = metricValues(summary, activity);
   const achievementsEarned = evaluateAchievements(values).filter((x) => x.earned).length;
+  const comeback = comebackState(summary.practiceDays, summary.today);
   const level = levelFor(values, achievementsEarned, extraXp(wallet, activity.sessions));
   const coins = coinsEarned(activity.sessions, achievementsEarned, summary.dailyDays);
   const practicedWithRepairs = useMemo(
@@ -217,6 +220,8 @@ function DashboardPage() {
         <CoinShopCard earned={coins} today={summary.today} practicedDays={practicedWithRepairs} />
       </div>
 
+      {comeback.waiting !== null ? <ComebackCard days={comeback.waiting} /> : null}
+
       <BoostCard earned={coins} />
 
       <ChestsCard
@@ -224,6 +229,7 @@ function DashboardPage() {
         weeksCleared={summary.weeksCleared}
         achievements={achievementsEarned}
         promotions={promotions(divisionState(activity.sessions, timeZone, summary.today))}
+        returns={comeback.returns}
       />
 
       <MindTrickCard today={summary.today} />
