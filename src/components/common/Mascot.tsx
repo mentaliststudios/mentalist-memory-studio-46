@@ -1,3 +1,5 @@
+import { ArtImage } from "@/components/common/ArtImage";
+import type { ArtName } from "@/lib/art";
 import type { MascotMood } from "@/lib/mascot";
 import { cn } from "@/lib/utils";
 
@@ -6,6 +8,17 @@ import { cn } from "@/lib/utils";
  * Decorative: whatever it says is always written in text next to it.
  */
 export function Mascot({ mood = "happy", className }: { mood?: MascotMood; className?: string }) {
+  const art: ArtName = `nox-${mood}`;
+  return (
+    <ArtImage
+      name={art}
+      className={cn("shrink-0 object-contain", className)}
+      fallback={<MascotSvg mood={mood} className={className} />}
+    />
+  );
+}
+
+function MascotSvg({ mood, className }: { mood: MascotMood; className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={cn("shrink-0", className)} aria-hidden="true">
       <circle cx="32" cy="34" r="24" className="fill-primary/20 animate-glow-pulse" />
