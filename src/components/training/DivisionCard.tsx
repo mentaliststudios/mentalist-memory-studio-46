@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ChevronsDown, ChevronsUp, Shield } from "lucide-react";
 import { useMemo } from "react";
 
+import { ArtImage } from "@/components/common/ArtImage";
 import { useSessionUser } from "@/lib/auth/use-session-user";
 import { activityQuery } from "@/lib/data/activity";
 import { myProfileQuery } from "@/lib/data/profile";
@@ -53,7 +54,11 @@ export function DivisionCard() {
             className="grid size-11 shrink-0 place-items-center rounded-xl bg-card"
             style={{ color: DIVISION_COLORS[state.current] }}
           >
-            <Shield className="size-6 fill-current" aria-hidden="true" />
+            <ArtImage
+              name={`league-${DIVISIONS[state.current]}`}
+              className="size-11 object-contain"
+              fallback={<Shield className="size-6 fill-current" aria-hidden="true" />}
+            />
           </span>
           <div>
             <h2 id="division-title" className="text-xl font-extrabold text-foreground">
@@ -92,7 +97,11 @@ export function DivisionCard() {
             )}
             style={{ color: DIVISION_COLORS[i] }}
           >
-            <Shield className="size-4 fill-current" aria-hidden="true" />
+            <ArtImage
+              name={`league-${id}`}
+              className="size-7 object-contain"
+              fallback={<Shield className="size-4 fill-current" aria-hidden="true" />}
+            />
             <span className="sr-only">{name(i)}</span>
           </li>
         ))}

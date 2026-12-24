@@ -272,6 +272,7 @@ function ProgressPage() {
           ) : (
             <EmptyState
               icon={History}
+              art="empty-sessions"
               title={t("pg.story")}
               description={t("pg.storyText")}
               action={

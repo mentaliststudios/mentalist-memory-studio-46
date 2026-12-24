@@ -1,6 +1,7 @@
 import { Coins, Rocket, ShieldPlus, Sparkles, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { ArtImage } from "@/components/common/ArtImage";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -9,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { hasArt, type ArtName } from "@/lib/art";
 import type { ChestReward, Rarity } from "@/lib/goals/chests";
 import { useI18n } from "@/lib/i18n/preferences";
 import { cn } from "@/lib/utils";
@@ -49,15 +51,31 @@ export function ChestOpener({ chest, onClose }: Props) {
 
   const rarity = chest?.rarity ?? "common";
   const tint = TINT[rarity];
+  const closedArt: ArtName = `chest-${rarity}-closed`;
+  const openArt: ArtName = `chest-${rarity}-open`;
+  const chestArt = hasArt(closedArt) && hasArt(openArt);
   const rewards = chest
     ? [
-        { key: "coins", icon: Coins, value: `+${chest.reward.coins}`, label: t("chest.coins") },
-        { key: "xp", icon: Zap, value: `+${chest.reward.xp}`, label: "XP" },
+        {
+          key: "coins",
+          icon: Coins,
+          art: "icon-coin" as ArtName,
+          value: `+${chest.reward.coins}`,
+          label: t("chest.coins"),
+        },
+        {
+          key: "xp",
+          icon: Zap,
+          art: "icon-xp" as ArtName,
+          value: `+${chest.reward.xp}`,
+          label: "XP",
+        },
         ...(chest.reward.freezes > 0
           ? [
               {
                 key: "freeze",
                 icon: ShieldPlus,
+                art: "icon-freeze" as ArtName,
                 value: `+${chest.reward.freezes}`,
                 label: t("chest.freeze"),
               },
@@ -68,6 +86,7 @@ export function ChestOpener({ chest, onClose }: Props) {
               {
                 key: "boost",
                 icon: Rocket,
+                art: "icon-boost" as ArtName,
                 value: `+${chest.reward.boosts}`,
                 label: t("boost.chip"),
               },
@@ -110,27 +129,39 @@ export function ChestOpener({ chest, onClose }: Props) {
               ))}
             </>
           ) : null}
-          <svg
-            viewBox="0 0 120 100"
-            className={cn(
-              "relative h-36 w-44",
-              phase === "closed" && "animate-[var(--animate-chest-idle)]",
-              phase === "shaking" && "animate-[var(--animate-chest-shake)]",
-            )}
-          >
-            <rect x="12" y="44" width="96" height="48" rx="8" fill={tint.body} />
-            <rect x="12" y="44" width="96" height="48" rx="8" fill="#000" opacity="0.28" />
-            <rect x="52" y="56" width="16" height="18" rx="4" fill="#facc15" />
-            <circle cx="60" cy="65" r="2.5" fill="#1f1300" />
-            <g
-              className={phase === "open" ? "animate-[var(--animate-lid-open)]" : undefined}
-              style={{ transformBox: "fill-box", transformOrigin: "left bottom" }}
+          {chestArt ? (
+            <ArtImage
+              name={phase === "open" ? openArt : closedArt}
+              fallback={null}
+              className={cn(
+                "relative h-40 w-auto max-w-full object-contain",
+                phase === "closed" && "animate-[var(--animate-chest-idle)]",
+                phase === "shaking" && "animate-[var(--animate-chest-shake)]",
+              )}
+            />
+          ) : (
+            <svg
+              viewBox="0 0 120 100"
+              className={cn(
+                "relative h-36 w-44",
+                phase === "closed" && "animate-[var(--animate-chest-idle)]",
+                phase === "shaking" && "animate-[var(--animate-chest-shake)]",
+              )}
             >
-              <path d="M12 46 Q12 14 60 14 Q108 14 108 46 Z" fill={tint.body} />
-              <path d="M12 46 Q12 14 60 14 Q108 14 108 46 Z" fill="#fff" opacity="0.12" />
-              <rect x="10" y="42" width="100" height="8" rx="3" fill="#facc15" />
-            </g>
-          </svg>
+              <rect x="12" y="44" width="96" height="48" rx="8" fill={tint.body} />
+              <rect x="12" y="44" width="96" height="48" rx="8" fill="#000" opacity="0.28" />
+              <rect x="52" y="56" width="16" height="18" rx="4" fill="#facc15" />
+              <circle cx="60" cy="65" r="2.5" fill="#1f1300" />
+              <g
+                className={phase === "open" ? "animate-[var(--animate-lid-open)]" : undefined}
+                style={{ transformBox: "fill-box", transformOrigin: "left bottom" }}
+              >
+                <path d="M12 46 Q12 14 60 14 Q108 14 108 46 Z" fill={tint.body} />
+                <path d="M12 46 Q12 14 60 14 Q108 14 108 46 Z" fill="#fff" opacity="0.12" />
+                <rect x="10" y="42" width="100" height="8" rx="3" fill="#facc15" />
+              </g>
+            </svg>
+          )}
         </div>
 
         {phase === "open" ? (
@@ -141,7 +172,13 @@ export function ChestOpener({ chest, onClose }: Props) {
                 className="min-w-24 animate-[var(--animate-reward-in)] rounded-xl border-2 border-primary bg-primary/10 px-3 py-2"
                 style={{ animationDelay: `${i * 160}ms` }}
               >
-                <r.icon className={cn("mx-auto size-5", tint.text)} aria-hidden="true" />
+                <ArtImage
+                  name={r.art}
+                  className="mx-auto size-8 object-contain"
+                  fallback={
+                    <r.icon className={cn("mx-auto size-5", tint.text)} aria-hidden="true" />
+                  }
+                />
                 <p className="text-xl font-extrabold text-foreground">{r.value}</p>
                 <p className="text-xs font-semibold text-muted-foreground">{r.label}</p>
               </li>

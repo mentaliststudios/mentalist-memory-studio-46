@@ -1,6 +1,8 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { ArtImage } from "@/components/common/ArtImage";
+import type { ArtName } from "@/lib/art";
 import { accentStyles, type Accent } from "@/lib/accents";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +12,8 @@ interface EmptyStateProps {
   description: ReactNode;
   action?: ReactNode;
   accent?: Accent;
+  /** Optional illustration; the icon is drawn until the image is ready. */
+  art?: ArtName;
   compact?: boolean;
   className?: string;
 }
@@ -20,9 +24,26 @@ export function EmptyState({
   description,
   action,
   accent = "brand",
+  art,
   compact = false,
   className,
 }: EmptyStateProps) {
+  const iconBlock = (
+    <span
+      className={cn(
+        "mx-auto grid place-items-center rounded-2xl",
+        compact ? "size-12" : "size-16",
+        accentStyles[accent].icon,
+      )}
+    >
+      <Icon className={compact ? "size-6" : "size-8"} strokeWidth={2} aria-hidden="true" />
+    </span>
+  );
+  const shown = art ? (
+    <ArtImage name={art} className="mx-auto h-28 w-auto object-contain" fallback={iconBlock} />
+  ) : (
+    iconBlock
+  );
   return (
     <div
       className={cn(
@@ -33,15 +54,7 @@ export function EmptyState({
     >
       <div className="pointer-events-none absolute inset-0 bg-dots opacity-60 [mask-image:radial-gradient(circle_at_center,black,transparent_70%)]" />
       <div className="relative">
-        <span
-          className={cn(
-            "mx-auto grid place-items-center rounded-2xl",
-            compact ? "size-12" : "size-16",
-            accentStyles[accent].icon,
-          )}
-        >
-          <Icon className={compact ? "size-6" : "size-8"} strokeWidth={2} aria-hidden="true" />
-        </span>
+        {shown}
         <h3
           className={cn("mt-4 font-extrabold text-foreground", compact ? "text-base" : "text-lg")}
         >

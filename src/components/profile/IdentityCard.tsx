@@ -3,6 +3,8 @@ import { Crown, Flame, Lock } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
+import { ArtImage } from "@/components/common/ArtImage";
+import { FRAME_ART, hasArt } from "@/lib/art";
 import { useSessionUser } from "@/lib/auth/use-session-user";
 import { activityQuery } from "@/lib/data/activity";
 import { myIdentityQuery, useSaveIdentity } from "@/lib/data/people";
@@ -37,18 +39,30 @@ export function FramedAvatar({
   size?: number;
 }) {
   const color = frameColor(frame);
+  const frameArt = FRAME_ART[frame] && hasArt(FRAME_ART[frame]) ? FRAME_ART[frame] : null;
   return (
     <span
       aria-hidden="true"
-      className="grid shrink-0 place-items-center rounded-full bg-card font-extrabold text-foreground"
+      className="relative grid shrink-0 place-items-center rounded-full bg-card font-extrabold text-foreground"
       style={{
         width: size,
         height: size,
         fontSize: size / 2.4,
-        boxShadow: color ? `0 0 0 3px ${color}, 0 0 16px ${color}88` : "0 0 0 2px var(--border)",
+        boxShadow: frameArt
+          ? undefined
+          : color
+            ? `0 0 0 3px ${color}, 0 0 16px ${color}88`
+            : "0 0 0 2px var(--border)",
       }}
     >
       {initial.slice(0, 1).toUpperCase()}
+      {frameArt ? (
+        <ArtImage
+          name={frameArt}
+          fallback={null}
+          className="pointer-events-none absolute -inset-[18%] max-w-none object-contain"
+        />
+      ) : null}
     </span>
   );
 }
