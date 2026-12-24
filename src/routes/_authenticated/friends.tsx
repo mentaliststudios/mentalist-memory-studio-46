@@ -3,6 +3,7 @@ import { Users } from "lucide-react";
 
 import { PageHeader } from "@/components/common/PageHeader";
 import { ClubPanel } from "@/components/training/ClubPanel";
+import { RecordsPanel } from "@/components/training/RecordsPanel";
 import { PeoplePanel } from "@/components/training/PeoplePanel";
 import { GiftsPanel } from "@/components/training/GiftsPanel";
 import { RankingCard } from "@/components/training/RankingCard";
@@ -28,6 +29,7 @@ function Page() {
       />
       <PeoplePanel userId={user.id} />
       <ClubPanel userId={user.id} />
+      <RecordsPanel userId={user.id} />
       <GiftsPanel userId={user.id} />
       <RankingCard initialScope="friends" />
     </div>
