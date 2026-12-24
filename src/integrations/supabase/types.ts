@@ -693,6 +693,18 @@ export type Database = {
           user_id: string
         }[]
       }
+      record_board: {
+        Args: { p_kind: string }
+        Returns: {
+          frame: string
+          is_me: boolean
+          nickname: string
+          pos: number
+          title: string
+          uid: string
+          val: number
+        }[]
+      }
       delete_my_account: { Args: never; Returns: undefined }
       ensure_my_profile: { Args: never; Returns: undefined }
       ranking_totals: {
