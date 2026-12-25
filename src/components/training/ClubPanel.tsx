@@ -1,3 +1,4 @@
+import { ArtImage } from "@/components/common/ArtImage";
 import { useQuery } from "@tanstack/react-query";
 import { Copy, Crown, LogOut, Shield, UserMinus, Users } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -183,62 +184,69 @@ export function ClubPanel({ userId }: { userId: string }) {
           </div>
         </>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2">
-          <form
-            className="space-y-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              create.mutate(name.trim(), { onError: fail, onSuccess: () => setName("") });
-            }}
-          >
-            <label className="text-sm font-bold text-foreground" htmlFor="club-name">
-              {t("club.create")}
-            </label>
-            <input
-              id="club-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={24}
-              placeholder={t("club.namePlaceholder")}
-              className="h-11 w-full rounded-xl border-2 border-border bg-card px-3 text-sm text-foreground"
-            />
-            <Button
-              type="submit"
-              size="sm"
-              disabled={!CLUB_NAME_PATTERN.test(name.trim()) || create.isPending}
+        <>
+          <ArtImage
+            name="empty-club"
+            fallback={null}
+            className="mx-auto h-32 w-auto object-contain"
+          />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <form
+              className="space-y-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                create.mutate(name.trim(), { onError: fail, onSuccess: () => setName("") });
+              }}
             >
-              {t("club.createBtn")}
-            </Button>
-          </form>
-          <form
-            className="space-y-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              join.mutate(code.trim(), { onError: fail, onSuccess: () => setCode("") });
-            }}
-          >
-            <label className="text-sm font-bold text-foreground" htmlFor="club-code">
-              {t("club.join")}
-            </label>
-            <input
-              id="club-code"
-              value={code}
-              onChange={(e) => setCode(e.target.value.toUpperCase())}
-              maxLength={6}
-              placeholder="ABC123"
-              className="h-11 w-full rounded-xl border-2 border-border bg-card px-3 font-mono text-sm uppercase text-foreground"
-            />
-            <Button
-              type="submit"
-              size="sm"
-              variant="soft"
-              disabled={code.trim().length !== 6 || join.isPending}
+              <label className="text-sm font-bold text-foreground" htmlFor="club-name">
+                {t("club.create")}
+              </label>
+              <input
+                id="club-name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={24}
+                placeholder={t("club.namePlaceholder")}
+                className="h-11 w-full rounded-xl border-2 border-border bg-card px-3 text-sm text-foreground"
+              />
+              <Button
+                type="submit"
+                size="sm"
+                disabled={!CLUB_NAME_PATTERN.test(name.trim()) || create.isPending}
+              >
+                {t("club.createBtn")}
+              </Button>
+            </form>
+            <form
+              className="space-y-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                join.mutate(code.trim(), { onError: fail, onSuccess: () => setCode("") });
+              }}
             >
-              <Users aria-hidden="true" />
-              {t("club.joinBtn")}
-            </Button>
-          </form>
-        </div>
+              <label className="text-sm font-bold text-foreground" htmlFor="club-code">
+                {t("club.join")}
+              </label>
+              <input
+                id="club-code"
+                value={code}
+                onChange={(e) => setCode(e.target.value.toUpperCase())}
+                maxLength={6}
+                placeholder="ABC123"
+                className="h-11 w-full rounded-xl border-2 border-border bg-card px-3 font-mono text-sm uppercase text-foreground"
+              />
+              <Button
+                type="submit"
+                size="sm"
+                variant="soft"
+                disabled={code.trim().length !== 6 || join.isPending}
+              >
+                <Users aria-hidden="true" />
+                {t("club.joinBtn")}
+              </Button>
+            </form>
+          </div>
+        </>
       )}
 
       {board && board.length > 0 ? (

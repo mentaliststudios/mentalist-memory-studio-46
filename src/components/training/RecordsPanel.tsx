@@ -1,3 +1,4 @@
+import { ArtImage } from "@/components/common/ArtImage";
 import { useQuery } from "@tanstack/react-query";
 import { Medal } from "lucide-react";
 import { useState } from "react";
@@ -94,7 +95,14 @@ export function RecordsPanel({ userId }: { userId: string }) {
           ))}
         </ol>
       ) : isPending ? null : (
-        <p className="text-sm text-muted-foreground">{t("rec.empty")}</p>
+        <div className="space-y-2 text-center">
+          <ArtImage
+            name="empty-records"
+            fallback={null}
+            className="mx-auto h-32 w-auto object-contain"
+          />
+          <p className="text-sm text-muted-foreground">{t("rec.empty")}</p>
+        </div>
       )}
       <ProfileDialog userId={open} me={userId} onClose={() => setOpen(null)} />
     </section>
