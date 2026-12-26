@@ -1,3 +1,4 @@
+import { ArtImage } from "@/components/common/ArtImage";
 import { useEffect } from "react";
 import { Coins, Snowflake, Wrench } from "lucide-react";
 
@@ -52,7 +53,11 @@ export function CoinShopCard({ earned, today, practicedDays }: Props) {
           className="flex items-center gap-1.5 rounded-xl bg-primary/10 px-3 py-2 text-lg font-extrabold text-foreground"
           aria-label={t("coin.balanceAria", { n: balance })}
         >
-          <Coins className="size-5 text-primary" aria-hidden="true" />
+          <ArtImage
+            name="icon-coin"
+            className="size-7 object-contain"
+            fallback={<Coins className="size-5 text-primary" aria-hidden="true" />}
+          />
           {balance}
         </p>
       </div>
@@ -60,7 +65,11 @@ export function CoinShopCard({ earned, today, practicedDays }: Props) {
       <ul className="space-y-2">
         <li className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface-2 p-3">
           <div className="flex items-start gap-2">
-            <Snowflake className="mt-0.5 size-4 text-primary" aria-hidden="true" />
+            <ArtImage
+              name="icon-freeze"
+              className="mt-0.5 size-6 object-contain"
+              fallback={<Snowflake className="mt-0.5 size-4 text-primary" aria-hidden="true" />}
+            />
             <div>
               <p className="text-sm font-bold text-foreground">{t("coin.freeze")}</p>
               <p className="text-xs text-muted-foreground">

@@ -1,3 +1,5 @@
+import { ArtImage } from "@/components/common/ArtImage";
+import { streakArt } from "@/lib/art";
 import { Link } from "@tanstack/react-router";
 import { Flame } from "lucide-react";
 
@@ -61,16 +63,25 @@ export function StreakHero({
       />
       <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-4">
-          <span
+          <ArtImage
+            name={streakArt(current)}
             className={cn(
-              "grid size-16 shrink-0 place-items-center rounded-2xl sm:size-20",
-              alive
-                ? "bg-primary text-primary-foreground shadow-press"
-                : "bg-surface-2 text-muted-foreground",
+              "size-16 shrink-0 object-contain sm:size-20",
+              !alive && "opacity-50 grayscale",
             )}
-          >
-            <Flame className="size-8 sm:size-10" aria-hidden="true" />
-          </span>
+            fallback={
+              <span
+                className={cn(
+                  "grid size-16 shrink-0 place-items-center rounded-2xl sm:size-20",
+                  alive
+                    ? "bg-primary text-primary-foreground shadow-press"
+                    : "bg-surface-2 text-muted-foreground",
+                )}
+              >
+                <Flame className="size-8 sm:size-10" aria-hidden="true" />
+              </span>
+            }
+          />
           <div className="min-w-0">
             <p className="text-xs font-extrabold tracking-[0.14em] text-sun-foreground uppercase">
               {t("dash.stat.streak")}

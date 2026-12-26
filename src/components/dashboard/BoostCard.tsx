@@ -1,3 +1,4 @@
+import { ArtImage } from "@/components/common/ArtImage";
 import { Coins, Rocket } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -38,9 +39,15 @@ export function BoostCard({ earned }: { earned: number }) {
       className="panel flex flex-wrap items-center justify-between gap-3 p-4 md:p-5"
     >
       <div className="flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-rose text-primary">
-          <Rocket className="size-5" aria-hidden="true" />
-        </span>
+        <ArtImage
+          name="icon-boost"
+          className="size-12 shrink-0 object-contain"
+          fallback={
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-rose text-primary">
+              <Rocket className="size-5" aria-hidden="true" />
+            </span>
+          }
+        />
         <div>
           <h2 id="boost-title" className="text-lg font-extrabold text-foreground">
             {t("boost.title")}

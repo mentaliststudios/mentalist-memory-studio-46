@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { ArtImage } from "@/components/common/ArtImage";
-import { FRAME_ART, hasArt } from "@/lib/art";
+import { FRAME_ART, FRAME_FIT, hasArt } from "@/lib/art";
 import { useSessionUser } from "@/lib/auth/use-session-user";
 import { activityQuery } from "@/lib/data/activity";
 import { myIdentityQuery, useSaveIdentity } from "@/lib/data/people";
@@ -39,7 +39,10 @@ export function FramedAvatar({
   size?: number;
 }) {
   const color = frameColor(frame);
-  const frameArt = FRAME_ART[frame] && hasArt(FRAME_ART[frame]) ? FRAME_ART[frame] : null;
+  const artName = FRAME_ART[frame];
+  const fit = artName ? FRAME_FIT[artName] : undefined;
+  const frameArt = artName && fit && size >= 48 && hasArt(artName) ? artName : null;
+  const frameFit = frameArt ? FRAME_FIT[frameArt] : undefined;
   return (
     <span
       aria-hidden="true"
@@ -56,11 +59,12 @@ export function FramedAvatar({
       }}
     >
       {initial.slice(0, 1).toUpperCase()}
-      {frameArt ? (
+      {frameArt && frameFit ? (
         <ArtImage
           name={frameArt}
           fallback={null}
-          className="pointer-events-none absolute -inset-[18%] max-w-none object-contain"
+          className="pointer-events-none absolute max-w-none"
+          style={{ width: `${frameFit.w}%`, left: `${frameFit.l}%`, top: `${frameFit.t}%` }}
         />
       ) : null}
     </span>
@@ -149,7 +153,11 @@ export function IdentityCard() {
                   : "border-border text-muted-foreground",
               )}
             >
-              <Crown className="mx-auto mb-1 size-4" aria-hidden="true" />
+              <ArtImage
+                name="icon-crown"
+                className="mx-auto mb-1 size-7 object-contain"
+                fallback={<Crown className="mx-auto mb-1 size-4" aria-hidden="true" />}
+              />
               {t(`cos.s.${days}` as "cos.s.30")}
               <span className="block font-semibold">{t("cos.days", { n: days })}</span>
             </li>
