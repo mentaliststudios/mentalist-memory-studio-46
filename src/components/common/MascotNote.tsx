@@ -26,5 +26,12 @@ export function MascotNote() {
   }, [path]);
 
   if (!seed || !noxShows(seed)) return null;
-  return <MascotSays group="page" seed={seed} mood={noxMood(seed)} className="[&_svg]:size-11" />;
+  return (
+    <MascotSays
+      group="page"
+      seed={seed}
+      mood={noxMood(seed)}
+      className="[&_svg]:size-11 [&_img]:size-11"
+    />
+  );
 }

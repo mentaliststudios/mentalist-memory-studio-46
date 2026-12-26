@@ -1,4 +1,4 @@
-export type MascotMood = "happy" | "cheer" | "think";
+export type MascotMood = "happy" | "cheer" | "think" | "sleep" | "wave" | "surprised";
 
 /** Message keys (mascot.<group>.<n>) for each moment; the number of lines per group. */
 export const MASCOT_LINES = { daily: 6, great: 4, good: 4, retry: 4, page: 8, welcome: 3 } as const;
