@@ -1,3 +1,4 @@
+import { ArtImage } from "@/components/common/ArtImage";
 import { useQuery } from "@tanstack/react-query";
 import { Gift } from "lucide-react";
 import { toast } from "sonner";
@@ -51,9 +52,15 @@ export function GiftsPanel({ userId }: { userId: string }) {
   return (
     <section aria-labelledby="gifts-title" className="panel space-y-4 p-5 md:p-6">
       <div className="flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-rose text-primary">
-          <Gift className="size-5" aria-hidden="true" />
-        </span>
+        <ArtImage
+          name="icon-gift"
+          className="size-12 shrink-0 object-contain"
+          fallback={
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-rose text-primary">
+              <Gift className="size-5" aria-hidden="true" />
+            </span>
+          }
+        />
         <div>
           <h2 id="gifts-title" className="text-xl font-extrabold text-foreground">
             {t("gift.title")}

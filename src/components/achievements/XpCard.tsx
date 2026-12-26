@@ -1,3 +1,4 @@
+import { ArtImage } from "@/components/common/ArtImage";
 import { Zap } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n/preferences";
@@ -25,9 +26,15 @@ export function XpCard({ xp }: { xp: XpBreakdown }) {
   return (
     <section aria-labelledby="xp-title" className="panel space-y-4 p-5 md:p-6">
       <div className="flex items-center gap-3">
-        <span className="grid size-10 place-items-center rounded-xl bg-rose text-primary">
-          <Zap className="size-5" aria-hidden="true" />
-        </span>
+        <ArtImage
+          name="icon-xp"
+          className="size-12 shrink-0 object-contain"
+          fallback={
+            <span className="grid size-10 place-items-center rounded-xl bg-rose text-primary">
+              <Zap className="size-5" aria-hidden="true" />
+            </span>
+          }
+        />
         <h2 id="xp-title" className="text-xl font-extrabold text-foreground">
           {t("xp.title")}
         </h2>

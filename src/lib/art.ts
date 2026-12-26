@@ -70,6 +70,27 @@ export const READY_ART: ReadonlySet<ArtName> = new Set<ArtName>([
   "nox-sleep",
   "nox-wave",
   "nox-surprised",
+  "league-bronze",
+  "league-silver",
+  "league-gold",
+  "league-platinum",
+  "league-sapphire",
+  "league-ruby",
+  "league-emerald",
+  "league-diamond",
+  "frame-ember",
+  "frame-gold",
+  "frame-neon",
+  "frame-royal",
+  "icon-coin",
+  "icon-xp",
+  "icon-streak-1",
+  "icon-streak-2",
+  "icon-streak-3",
+  "icon-freeze",
+  "icon-boost",
+  "icon-gift",
+  "icon-crown",
 ]);
 
 export function hasArt(name: ArtName): boolean {
@@ -83,6 +104,19 @@ export const FRAME_ART: Readonly<Record<string, ArtName>> = {
   streak100: "frame-neon",
   streak365: "frame-royal",
 };
+
+/** Where each frame ring sits around the avatar, in percent of the avatar size (measured on the PNGs). */
+export const FRAME_FIT: Readonly<Partial<Record<ArtName, { w: number; l: number; t: number }>>> = {
+  "frame-ember": { w: 193.9, l: -50, t: -32.6 },
+  "frame-gold": { w: 187.5, l: -43.8, t: -30.2 },
+  "frame-neon": { w: 184.2, l: -42.8, t: -26.3 },
+  "frame-royal": { w: 196.9, l: -48.1, t: -34.2 },
+};
+
+/** The flame grows with the streak: orange under a week, red up to a month, then purple. */
+export function streakArt(days: number): ArtName {
+  return days >= 30 ? "icon-streak-3" : days >= 7 ? "icon-streak-2" : "icon-streak-1";
+}
 
 export function artUrl(name: ArtName): string {
   return `/art/${name}.png`;
