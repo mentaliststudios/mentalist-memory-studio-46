@@ -57,7 +57,20 @@ export const ART_NAMES = [
 export type ArtName = (typeof ART_NAMES)[number];
 
 /** Files that already exist in public/art. Add a name here when its PNG is added. */
-export const READY_ART: ReadonlySet<ArtName> = new Set<ArtName>([]);
+export const READY_ART: ReadonlySet<ArtName> = new Set<ArtName>([
+  "chest-common-closed",
+  "chest-common-open",
+  "chest-rare-closed",
+  "chest-rare-open",
+  "chest-legendary-closed",
+  "chest-legendary-open",
+  "nox-happy",
+  "nox-cheer",
+  "nox-think",
+  "nox-sleep",
+  "nox-wave",
+  "nox-surprised",
+]);
 
 export function hasArt(name: ArtName): boolean {
   return READY_ART.has(name);
