@@ -52,6 +52,9 @@ export const ART_NAMES = [
   "fx-confetti",
   "divider-neon",
   "corner-ornament",
+  "banner-friends",
+  "banner-club",
+  "banner-records",
 ] as const;
 
 export type ArtName = (typeof ART_NAMES)[number];
@@ -91,6 +94,13 @@ export const READY_ART: ReadonlySet<ArtName> = new Set<ArtName>([
   "icon-boost",
   "icon-gift",
   "icon-crown",
+  "hero-palace",
+  "fx-sparkles",
+  "fx-confetti",
+  "divider-neon",
+  "banner-friends",
+  "banner-club",
+  "banner-records",
 ]);
 
 export function hasArt(name: ArtName): boolean {
@@ -118,6 +128,33 @@ export function streakArt(days: number): ArtName {
   return days >= 30 ? "icon-streak-3" : days >= 7 ? "icon-streak-2" : "icon-streak-1";
 }
 
-export function artUrl(name: ArtName): string {
-  return `/art/${name}.png`;
+/** Large or wide pieces are WebP (much smaller, keeps transparency); the small icons stay PNG. */
+const WEBP_ART: ReadonlySet<ArtName> = new Set<ArtName>([
+  "hero-palace",
+  "fx-sparkles",
+  "fx-confetti",
+  "divider-neon",
+  "banner-friends",
+  "banner-club",
+  "banner-records",
+]);
+
+export function artFile(name: ArtName): string {
+  return `${name}.${WEBP_ART.has(name) ? "webp" : "png"}`;
 }
+
+export function artUrl(name: ArtName): string {
+  return `/art/${artFile(name)}`;
+}
+
+/**
+ * Section banners: the picture's width/height ratio and where the dark nameplate sits, in percent
+ * of the picture (measured on the files). The real title is drawn on that plate as text.
+ */
+export const BANNER_FIT: Readonly<
+  Partial<Record<ArtName, { ar: number; l: number; t: number; w: number; h: number }>>
+> = {
+  "banner-friends": { ar: 1.445, l: 26.2, t: 56.3, w: 58.5, h: 25.2 },
+  "banner-club": { ar: 1.392, l: 22.3, t: 56.3, w: 65.6, h: 25.2 },
+  "banner-records": { ar: 1.457, l: 22.2, t: 56.6, w: 68, h: 25.3 },
+};

@@ -3,6 +3,7 @@ import { Search, UserPlus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { ArtBanner } from "@/components/common/ArtBanner";
 import { FramedAvatar } from "@/components/profile/IdentityCard";
 import { Button } from "@/components/ui/button";
 import {
@@ -111,17 +112,25 @@ export function PeoplePanel({ userId }: { userId: string }) {
 
   return (
     <section aria-labelledby="people-title" className="panel space-y-3 p-5 md:p-6">
-      <div className="flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-rose text-primary">
-          <Search className="size-5" aria-hidden="true" />
-        </span>
-        <div>
-          <h2 id="people-title" className="text-xl font-extrabold text-foreground">
-            {t("pp.title")}
-          </h2>
-          <p className="text-sm text-muted-foreground">{t("pp.desc")}</p>
-        </div>
-      </div>
+      <ArtBanner
+        name="banner-friends"
+        id="people-title"
+        title={t("pp.title")}
+        description={t("pp.desc")}
+        fallback={
+          <div className="flex items-start gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-rose text-primary">
+              <Search className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 id="people-title" className="text-xl font-extrabold text-foreground">
+                {t("pp.title")}
+              </h2>
+              <p className="text-sm text-muted-foreground">{t("pp.desc")}</p>
+            </div>
+          </div>
+        }
+      />
       <input
         value={text}
         onChange={(e) => setText(e.target.value)}
