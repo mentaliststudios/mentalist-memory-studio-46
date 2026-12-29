@@ -12,6 +12,7 @@ import {
   Zap,
 } from "lucide-react";
 
+import { ArtImage } from "@/components/common/ArtImage";
 import { Mascot } from "@/components/common/Mascot";
 import { LanguageSelect } from "@/components/common/LanguageSelect";
 import { BrandGlyph } from "@/components/navigation/BrandMark";
@@ -64,7 +65,13 @@ export function Landing() {
 
       <main id="main-content">
         <section className="mx-auto max-w-5xl px-4 pb-14 pt-10 text-center sm:px-8 sm:pt-16">
-          <Mascot mood="cheer" className="animate-rise mx-auto mb-4 size-24 sm:size-28" />
+          <ArtImage
+            name="hero-palace"
+            className="animate-rise mx-auto mb-4 w-full max-w-[400px] drop-shadow-[0_0_40px_rgba(255,40,60,0.25)]"
+            fallback={
+              <Mascot mood="cheer" className="animate-rise mx-auto mb-4 size-24 sm:size-28" />
+            }
+          />
           <p className="animate-rise text-sm font-bold uppercase tracking-widest text-primary">
             {t("lp.eyebrow")}
           </p>
@@ -83,6 +90,8 @@ export function Landing() {
             </Button>
           </div>
         </section>
+
+        <ArtImage name="divider-neon" className="mx-auto w-full max-w-md px-4" fallback={null} />
 
         <section aria-labelledby="lp-why" className="mx-auto max-w-5xl px-4 py-10 sm:px-8">
           <h2 id="lp-why" className="sr-only">

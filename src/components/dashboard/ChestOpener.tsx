@@ -127,6 +127,18 @@ export function ChestOpener({ chest, onClose }: Props) {
                   style={{ background: tint.body, ["--a" as string]: `${a}deg` }}
                 />
               ))}
+              <ArtImage
+                name="fx-sparkles"
+                fallback={null}
+                className="absolute size-56 animate-[var(--animate-twinkle)] object-contain"
+              />
+              {rarity !== "common" ? (
+                <ArtImage
+                  name="fx-confetti"
+                  fallback={null}
+                  className="absolute size-60 animate-[var(--animate-confetti)] object-contain"
+                />
+              ) : null}
             </>
           ) : null}
           {chestArt ? (

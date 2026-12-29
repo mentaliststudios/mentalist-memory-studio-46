@@ -96,6 +96,7 @@
   --animate-lid-open: lid-open 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   --animate-burst: burst 0.8s ease-out both;
   --animate-spark: spark 0.9s ease-out both;
+  --animate-confetti: confetti-fall 1.6s ease-out both;
   --animate-reward-in: reward-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   --animate-pop: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   --animate-walk-next: walk-next 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -414,6 +415,20 @@
   to {
     opacity: 0;
     transform: rotate(var(--a)) translateY(-130px) scale(0.2);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-36px) scale(0.9);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(44px) scale(1);
   }
 }
 

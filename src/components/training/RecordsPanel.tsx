@@ -1,3 +1,4 @@
+import { ArtBanner } from "@/components/common/ArtBanner";
 import { ArtImage } from "@/components/common/ArtImage";
 import { useQuery } from "@tanstack/react-query";
 import { Medal } from "lucide-react";
@@ -23,19 +24,27 @@ export function RecordsPanel({ userId }: { userId: string }) {
 
   return (
     <section aria-labelledby="records-title" className="panel space-y-4 p-5 md:p-6">
-      <div className="flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-rose text-primary">
-          <Medal className="size-5" aria-hidden="true" />
-        </span>
-        <div>
-          <h2 id="records-title" className="text-xl font-extrabold text-foreground">
-            {t("rec.title")}
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            {nickname ? t("rec.desc") : t("rec.need")}
-          </p>
-        </div>
-      </div>
+      <ArtBanner
+        name="banner-records"
+        id="records-title"
+        title={t("rec.title")}
+        description={nickname ? t("rec.desc") : t("rec.need")}
+        fallback={
+          <div className="flex items-start gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-rose text-primary">
+              <Medal className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 id="records-title" className="text-xl font-extrabold text-foreground">
+                {t("rec.title")}
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                {nickname ? t("rec.desc") : t("rec.need")}
+              </p>
+            </div>
+          </div>
+        }
+      />
 
       <ul className="flex flex-wrap gap-2" aria-label={t("rec.title")}>
         {RECORD_KINDS.map((k) => (

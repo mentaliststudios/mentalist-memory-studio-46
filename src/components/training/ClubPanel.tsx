@@ -1,3 +1,4 @@
+import { ArtBanner } from "@/components/common/ArtBanner";
 import { ArtImage } from "@/components/common/ArtImage";
 import { useQuery } from "@tanstack/react-query";
 import { Copy, Crown, LogOut, Shield, UserMinus, Users } from "lucide-react";
@@ -74,17 +75,25 @@ export function ClubPanel({ userId }: { userId: string }) {
 
   return (
     <section aria-labelledby="club-title" className="panel space-y-4 p-5 md:p-6">
-      <div className="flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-rose text-primary">
-          <Shield className="size-5" aria-hidden="true" />
-        </span>
-        <div>
-          <h2 id="club-title" className="text-xl font-extrabold text-foreground">
-            {club ? club.name : t("club.title")}
-          </h2>
-          <p className="text-sm text-muted-foreground">{t("club.desc", { n: CLUB_MAX })}</p>
-        </div>
-      </div>
+      <ArtBanner
+        name="banner-club"
+        id="club-title"
+        title={club ? club.name : t("club.title")}
+        description={t("club.desc", { n: CLUB_MAX })}
+        fallback={
+          <div className="flex items-start gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-rose text-primary">
+              <Shield className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 id="club-title" className="text-xl font-extrabold text-foreground">
+                {club ? club.name : t("club.title")}
+              </h2>
+              <p className="text-sm text-muted-foreground">{t("club.desc", { n: CLUB_MAX })}</p>
+            </div>
+          </div>
+        }
+      />
 
       {club ? (
         <>
