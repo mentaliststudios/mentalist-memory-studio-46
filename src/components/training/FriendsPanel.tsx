@@ -3,6 +3,7 @@ import { UserPlus } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
+import { ArtImage } from "@/components/common/ArtImage";
 import { DuoStatus } from "@/components/training/DuoStatus";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -143,7 +144,10 @@ export function FriendsPanel({ userId, today }: { userId: string; today: string 
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-muted-foreground">{t("friends.none")}</p>
+        <div className="flex flex-col items-center gap-1 text-center">
+          <ArtImage name="empty-friends" className="h-24 w-auto object-contain" fallback={null} />
+          <p className="text-sm text-muted-foreground">{t("friends.none")}</p>
+        </div>
       )}
       <p className="text-xs text-muted-foreground">{t("friends.privacy")}</p>
     </div>
