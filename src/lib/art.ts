@@ -101,6 +101,12 @@ export const READY_ART: ReadonlySet<ArtName> = new Set<ArtName>([
   "banner-friends",
   "banner-club",
   "banner-records",
+  "chest-epic-closed",
+  "chest-epic-open",
+  "empty-friends",
+  "empty-club",
+  "empty-sessions",
+  "empty-records",
 ]);
 
 export function hasArt(name: ArtName): boolean {
@@ -137,6 +143,12 @@ const WEBP_ART: ReadonlySet<ArtName> = new Set<ArtName>([
   "banner-friends",
   "banner-club",
   "banner-records",
+  "chest-epic-closed",
+  "chest-epic-open",
+  "empty-friends",
+  "empty-club",
+  "empty-sessions",
+  "empty-records",
 ]);
 
 export function artFile(name: ArtName): string {
