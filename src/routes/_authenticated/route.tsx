@@ -29,6 +29,7 @@ function AuthenticatedLayout() {
   useSyncProfilePreferences(user.id);
   useAchievementToasts(user.id);
   useRedeemInvite(user.id);
+  useReminders(user.id);
   const pathname = useLocation({ select: (location) => location.pathname });
   // The first screen after loading appears with the splash, not with the page transition.
   const firstRender = useRef(true);
