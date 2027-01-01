@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Eye, Lightbulb, Puzzle, Users } from "lucide-react";
+import { CalendarDays, Eye, Lightbulb, Puzzle, Users } from "lucide-react";
 
 import { primaryNavigation } from "@/config/navigation";
 import { useI18n } from "@/lib/i18n/preferences";
@@ -23,6 +23,7 @@ export function ApplicationSidebar() {
               { to: "/friends", icon: Users, label: "fab.friends" },
               { to: "/iq-test", icon: Puzzle, label: "fab.iq" },
               { to: "/skills", icon: Eye, label: "fab.mentalist" },
+              { to: "/events", icon: CalendarDays, label: "fab.events" },
             ] as const
           ).map(({ to, icon: Icon, label }) => (
             <li key={to}>

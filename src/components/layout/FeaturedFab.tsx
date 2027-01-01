@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Eye, Puzzle, Sparkles, X, Users } from "lucide-react";
+import { CalendarDays, Eye, Puzzle, Sparkles, X, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { createLocalStore } from "@/lib/goals/store";
@@ -95,6 +95,20 @@ export function FeaturedFab() {
                   {t("fab.friends")}
                 </span>
                 <span className="block text-xs text-muted-foreground">{t("fab.friendsText")}</span>
+              </span>
+            </Link>
+          </li>
+          <li>
+            <Link
+              to="/events"
+              className="flex items-center gap-3 rounded-xl bg-surface-2 p-3 transition-colors hover:bg-rose"
+            >
+              <CalendarDays className="size-5 shrink-0 text-primary" aria-hidden="true" />
+              <span>
+                <span className="block text-sm font-extrabold text-foreground">
+                  {t("fab.events")}
+                </span>
+                <span className="block text-xs text-muted-foreground">{t("fab.eventsText")}</span>
               </span>
             </Link>
           </li>
