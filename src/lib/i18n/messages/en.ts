@@ -1984,6 +1984,30 @@ export const en = {
   "acct.confirmDelete": "Delete everything",
   "acct.deleting": "Deleting…",
   "acct.deleteError": "We couldn't delete your account. Please try again.",
+  "avatar.add": "Add photo",
+  "avatar.change": "Change photo",
+  "avatar.remove": "Remove",
+  "avatar.saved": "Photo updated.",
+  "avatar.error": "We couldn't save your photo. Please try again.",
+  "invite.title": "Invite friends",
+  "invite.desc":
+    "Share your link. When a friend joins and practices at least once, you earn treasure chests.",
+  "invite.code": "Your invite code",
+  "invite.copy": "Copy link",
+  "invite.copied": "Link copied!",
+  "invite.copyError": "We couldn't copy the link. Select and copy it by hand.",
+  "invite.share": "Share",
+  "invite.shareText": "Train your memory with me on Mentalist!",
+  "invite.stats": "{active} of {total} invited friends are practicing",
+  "invite.next": "{n} more for the next chest",
+  "invite.tier": "Friends practicing: {n}",
+  "invite.claim": "Claim",
+  "invite.claimed": "Claimed",
+  "invite.locked": "Locked",
+  "invite.reward": "Chest added to your inventory!",
+  "invite.welcome": "A friend invited you. A welcome chest is waiting in your inventory!",
+  "invite.rules":
+    "Only friends who practice at least once count. Each person can use one invite, in their first 7 days.",
 } as const;
 
 export type MessageKey = keyof typeof en;

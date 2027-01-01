@@ -4,6 +4,7 @@ import { Users } from "lucide-react";
 import { PageHeader } from "@/components/common/PageHeader";
 import { ClubPanel } from "@/components/training/ClubPanel";
 import { RecordsPanel } from "@/components/training/RecordsPanel";
+import { InvitePanel } from "@/components/training/InvitePanel";
 import { PeoplePanel } from "@/components/training/PeoplePanel";
 import { GiftsPanel } from "@/components/training/GiftsPanel";
 import { RankingCard } from "@/components/training/RankingCard";
@@ -27,6 +28,7 @@ function Page() {
         accent="mint"
         description={t("fr.desc")}
       />
+      <InvitePanel userId={user.id} />
       <PeoplePanel userId={user.id} />
       <ClubPanel userId={user.id} />
       <RecordsPanel userId={user.id} />
