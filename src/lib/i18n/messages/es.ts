@@ -2055,4 +2055,29 @@ export const es: Messages = {
   "invite.welcome": "Un amigo te invitó. ¡Un cofre de bienvenida te espera en tu inventario!",
   "invite.rules":
     "Solo cuentan los amigos que practican al menos una vez. Cada persona puede usar una invitación, en sus primeros 7 días.",
+  "fab.events": "Eventos",
+  "fab.eventsText": "Próximamente",
+  "ev.eyebrow": "Próximamente",
+  "ev.title": "Eventos",
+  "ev.desc": "Desafíos por tiempo limitado con premios especiales. Aún no están abiertos.",
+  "ev.soonTitle": "Los eventos están en camino",
+  "ev.soonText":
+    "Cuando abran, los encontrarás aquí. Por ahora no hay nada que hacer: mantén tu racha y tus cofres listos.",
+  "ev.soon": "Pronto",
+  "ev.tournament.title": "Torneo semanal",
+  "ev.tournament.text":
+    "Un concurso corto con tema cada semana, con un ranking solo para ese evento.",
+  "ev.titles.title": "Títulos raros",
+  "ev.titles.text": "Títulos especiales que solo dan los eventos, visibles en tu perfil.",
+  "ev.clubs.title": "Duelos de clubes",
+  "ev.clubs.text": "Los clubes se unen contra otros por un premio compartido.",
+  "ev.chests.title": "Cofres de evento",
+  "ev.chests.text": "Cofres limitados con premios que no se consiguen de otra forma.",
+  "remind.title": "Recordatorios",
+  "remind.desc":
+    "Un recordatorio suave, como máximo una vez al día, cuando tu racha o tus repasos te necesiten.",
+  "remind.streak": "Tu racha de {n} días te espera. Unos minutos la mantienen viva.",
+  "remind.reviews": "{n} recuerdos están listos para repasar.",
+  "remind.practice": "¿Tienes unos minutos? Una práctica corta cuenta para hoy.",
+  "remind.go": "Ir",
 };

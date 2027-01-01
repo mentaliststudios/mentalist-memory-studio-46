@@ -2038,4 +2038,28 @@ export const pt: Messages = {
   "invite.welcome": "Um amigo convidou você. Um baú de boas-vindas espera no seu inventário!",
   "invite.rules":
     "Só contam amigos que praticam pelo menos uma vez. Cada pessoa pode usar um convite, nos primeiros 7 dias.",
+  "fab.events": "Eventos",
+  "fab.eventsText": "Em breve",
+  "ev.eyebrow": "Em breve",
+  "ev.title": "Eventos",
+  "ev.desc": "Desafios por tempo limitado com prêmios especiais. Ainda não estão abertos.",
+  "ev.soonTitle": "Os eventos estão a caminho",
+  "ev.soonText":
+    "Quando abrirem, você os encontra aqui. Por enquanto não há nada a fazer: mantenha sua sequência e seus baús prontos.",
+  "ev.soon": "Em breve",
+  "ev.tournament.title": "Torneio semanal",
+  "ev.tournament.text": "Uma disputa curta com tema toda semana, com um placar só desse evento.",
+  "ev.titles.title": "Títulos raros",
+  "ev.titles.text": "Títulos especiais que só os eventos dão, exibidos no seu perfil.",
+  "ev.clubs.title": "Duelos de clubes",
+  "ev.clubs.text": "Clubes se unem contra outros por um prêmio compartilhado.",
+  "ev.chests.title": "Baús de evento",
+  "ev.chests.text": "Baús limitados com prêmios que não saem de outro jeito.",
+  "remind.title": "Lembretes",
+  "remind.desc":
+    "Um lembrete gentil, no máximo uma vez por dia, quando sua sequência ou suas revisões precisarem de você.",
+  "remind.streak": "Sua sequência de {n} dias está esperando. Poucos minutos a mantêm viva.",
+  "remind.reviews": "{n} memórias estão prontas para revisar.",
+  "remind.practice": "Tem uns minutos? Um treino curto vale para hoje.",
+  "remind.go": "Ir",
 };

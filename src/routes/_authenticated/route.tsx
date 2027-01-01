@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { useAchievementToasts } from "@/components/achievements/useAchievementToasts";
 import { useRedeemInvite } from "@/components/auth/useRedeemInvite";
 import { AuthPending } from "@/components/auth/AuthPending";
+import { useReminders } from "@/components/layout/useReminders";
 import { FeaturedFab } from "@/components/layout/FeaturedFab";
 import { AppShell } from "@/components/layout/AppShell";
 import { getVerifiedUser } from "@/lib/auth/session";

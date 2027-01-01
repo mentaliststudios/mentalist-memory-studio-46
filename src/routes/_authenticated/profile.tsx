@@ -8,6 +8,7 @@ import { toast } from "sonner";
 
 import { AuthField } from "@/components/auth/AuthField";
 import { IdentityCard } from "@/components/profile/IdentityCard";
+import { ReminderSettings } from "@/components/profile/ReminderSettings";
 import { AppearanceSettings } from "@/components/profile/AppearanceSettings";
 import { ChoiceTiles } from "@/components/profile/ChoiceTiles";
 import { AccountActions } from "@/components/profile/AccountActions";
@@ -243,6 +244,7 @@ function ProfileForm({ profile, email }: { profile: MyProfile; email: string }) 
       </section>
 
       <AppearanceSettings />
+      <ReminderSettings />
 
       <RegionSettings profile={profile} />
 

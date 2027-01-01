@@ -2008,6 +2008,29 @@ export const en = {
   "invite.welcome": "A friend invited you. A welcome chest is waiting in your inventory!",
   "invite.rules":
     "Only friends who practice at least once count. Each person can use one invite, in their first 7 days.",
+  "fab.events": "Events",
+  "fab.eventsText": "Coming soon",
+  "ev.eyebrow": "Coming soon",
+  "ev.title": "Events",
+  "ev.desc": "Limited-time challenges with special prizes. Not open yet.",
+  "ev.soonTitle": "Events are on their way",
+  "ev.soonText":
+    "When they open, you will find them here. Nothing to do yet: keep your streak going and your chests ready.",
+  "ev.soon": "Soon",
+  "ev.tournament.title": "Weekly tournament",
+  "ev.tournament.text": "A short themed contest every week, with a board just for that event.",
+  "ev.titles.title": "Rare titles",
+  "ev.titles.text": "Special titles that only events can give, shown on your profile.",
+  "ev.clubs.title": "Club showdowns",
+  "ev.clubs.text": "Clubs team up against each other for a shared prize.",
+  "ev.chests.title": "Event chests",
+  "ev.chests.text": "Limited chests with prizes you cannot get any other way.",
+  "remind.title": "Reminders",
+  "remind.desc": "Gentle reminder once a day at most, when your streak or reviews need you.",
+  "remind.streak": "Your {n}-day streak is waiting. A few minutes keeps it alive.",
+  "remind.reviews": "{n} memories are ready to review.",
+  "remind.practice": "Have a few minutes? A short practice counts for today.",
+  "remind.go": "Go",
 } as const;
 
 export type MessageKey = keyof typeof en;
