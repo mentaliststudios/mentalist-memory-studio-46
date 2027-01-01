@@ -2,6 +2,7 @@ import { createFileRoute, Outlet, redirect, useLocation } from "@tanstack/react-
 import { useEffect, useRef } from "react";
 
 import { useAchievementToasts } from "@/components/achievements/useAchievementToasts";
+import { useRedeemInvite } from "@/components/auth/useRedeemInvite";
 import { AuthPending } from "@/components/auth/AuthPending";
 import { FeaturedFab } from "@/components/layout/FeaturedFab";
 import { AppShell } from "@/components/layout/AppShell";
@@ -26,6 +27,7 @@ function AuthenticatedLayout() {
   const { user } = Route.useRouteContext();
   useSyncProfilePreferences(user.id);
   useAchievementToasts(user.id);
+  useRedeemInvite(user.id);
   const pathname = useLocation({ select: (location) => location.pathname });
   // The first screen after loading appears with the splash, not with the page transition.
   const firstRender = useRef(true);

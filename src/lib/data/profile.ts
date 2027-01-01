@@ -9,11 +9,13 @@ import type { Currency } from "@/lib/i18n/region";
 import type { ProfileValues } from "./validation";
 
 const PROFILE_COLUMNS =
-  "id, display_name, locale, country, currency, timezone, created_at, updated_at";
+  "id, display_name, avatar_path, locale, country, currency, timezone, created_at, updated_at";
 
 export interface MyProfile {
   id: string;
   display_name: string | null;
+  /** Path of the profile photo in the private image bucket; null = no photo. */
+  avatar_path: string | null;
   /** null = never chose (the interface then follows the browser). */
   locale: string | null;
   country: string | null;

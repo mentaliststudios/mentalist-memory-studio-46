@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { MailCheck, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { AuthField } from "@/components/auth/AuthField";
@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { friendlyAuthError, isAlreadyRegistered } from "@/lib/auth/errors";
 import { DEFAULT_AFTER_LOGIN } from "@/lib/auth/redirect";
+import { rememberInviteFromUrl } from "@/lib/data/invites";
 import { useI18n } from "@/lib/i18n/preferences";
 import { PASSWORD_MIN_LENGTH, signupSchema, type SignupValues } from "@/lib/auth/validation";
 
@@ -40,6 +41,7 @@ export const Route = createFileRoute("/signup")({
 function SignupPage() {
   const { t, tk } = useI18n();
   const navigate = useNavigate();
+  useEffect(() => rememberInviteFromUrl(window.location.search), []);
   const [formError, setFormError] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const {

@@ -1,11 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
-import { Crown, Flame, Lock } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { Camera, Crown, Flame, Lock } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { toast } from "sonner";
 
 import { ArtImage } from "@/components/common/ArtImage";
 import { FRAME_ART, FRAME_FIT, hasArt } from "@/lib/art";
 import { useSessionUser } from "@/lib/auth/use-session-user";
+import { useRemoveAvatar, useSetAvatar } from "@/lib/data/avatar";
+import { ImageError, MEMORY_IMAGE_TYPES, useMemoryImageUrl } from "@/lib/data/memoryImages";
 import { activityQuery } from "@/lib/data/activity";
 import { myIdentityQuery, useSaveIdentity } from "@/lib/data/people";
 import { myProfileQuery } from "@/lib/data/profile";
@@ -33,10 +35,13 @@ export function FramedAvatar({
   initial,
   frame,
   size = 56,
+  photoUrl,
 }: {
   initial: string;
   frame: string;
   size?: number;
+  /** A profile photo; it covers the initial inside the round frame. */
+  photoUrl?: string | null;
 }) {
   const color = frameColor(frame);
   const artName = FRAME_ART[frame];
@@ -59,6 +64,14 @@ export function FramedAvatar({
       }}
     >
       {initial.slice(0, 1).toUpperCase()}
+      {photoUrl ? (
+        <img
+          src={photoUrl}
+          alt=""
+          draggable={false}
+          className="absolute inset-0 size-full rounded-full object-cover"
+        />
+      ) : null}
       {frameArt && frameFit ? (
         <ArtImage
           name={frameArt}
@@ -86,6 +99,22 @@ export function IdentityCard() {
     if (shared && bio === null) setBio(shared.bio);
   }, [shared, bio]);
   const timeZone = profile?.timezone ?? "UTC";
+  const { data: photoUrl } = useMemoryImageUrl(profile?.avatar_path);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const setAvatar = useSetAvatar(user.id, profile?.avatar_path);
+  const removeAvatar = useRemoveAvatar(user.id, profile?.avatar_path);
+  const onPhoto = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    setAvatar.mutate(file, {
+      onSuccess: () => toast.success(t("avatar.saved")),
+      onError: (error) =>
+        toast.error(
+          error instanceof ImageError ? t(`pal.img.err.${error.code}`) : t("avatar.error"),
+        ),
+    });
+  };
 
   const stats = useMemo<IdentityStats>(() => {
     if (!activity)
@@ -125,8 +154,8 @@ export function IdentityCard() {
   return (
     <section aria-labelledby="identity-title" className="panel space-y-5 p-5 md:p-6">
       <div className="flex items-center gap-4">
-        <FramedAvatar initial={name} frame={shownFrame} size={64} />
-        <div>
+        <FramedAvatar initial={name} frame={shownFrame} size={72} photoUrl={photoUrl} />
+        <div className="min-w-0">
           <h2 id="identity-title" className="text-xl font-extrabold text-foreground">
             {t("cos.title")}
           </h2>
@@ -134,6 +163,40 @@ export function IdentityCard() {
             {t(`cos.t.${shownTitle}` as "cos.t.newcomer")}
           </p>
           <p className="text-xs text-muted-foreground">{t("cos.desc")}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <input
+              ref={fileRef}
+              type="file"
+              accept={MEMORY_IMAGE_TYPES.join(",")}
+              className="sr-only"
+              tabIndex={-1}
+              aria-hidden="true"
+              onChange={onPhoto}
+            />
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              disabled={setAvatar.isPending}
+              onClick={() => fileRef.current?.click()}
+            >
+              <Camera aria-hidden="true" />
+              {profile?.avatar_path ? t("avatar.change") : t("avatar.add")}
+            </Button>
+            {profile?.avatar_path ? (
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                disabled={removeAvatar.isPending}
+                onClick={() =>
+                  removeAvatar.mutate(undefined, { onError: () => toast.error(t("avatar.error")) })
+                }
+              >
+                {t("avatar.remove")}
+              </Button>
+            ) : null}
+          </div>
         </div>
       </div>
 
