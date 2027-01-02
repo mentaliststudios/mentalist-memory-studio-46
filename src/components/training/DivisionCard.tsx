@@ -85,7 +85,7 @@ export function DivisionCard() {
         </p>
       </div>
 
-      <ol className="flex items-center gap-1.5 overflow-x-auto pb-1" aria-label={t("div.ladder")}>
+      <ol className="flex flex-wrap items-center gap-1.5" aria-label={t("div.ladder")}>
         {DIVISIONS.map((id, i) => (
           <li
             key={id}
@@ -147,7 +147,7 @@ export function DivisionCard() {
                 <span className="w-6 text-xs font-bold text-muted-foreground">{pos}</span>
                 {row.name}
                 {row.you ? null : (
-                  <span className="rounded bg-border px-1.5 text-[10px] font-bold uppercase text-muted-foreground">
+                  <span className="rounded bg-border px-1.5 text-xs font-bold uppercase text-muted-foreground">
                     {t("rank.rival")}
                   </span>
                 )}

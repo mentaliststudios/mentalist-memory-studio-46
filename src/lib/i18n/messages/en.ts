@@ -2007,6 +2007,7 @@ export const en = {
   "remind.reviews": "{n} memories are ready to review.",
   "remind.practice": "Have a few minutes? A short practice counts for today.",
   "remind.go": "Go",
+  "sk.map.aria": "Map of the Mentalist Path",
 } as const;
 
 export type MessageKey = keyof typeof en;

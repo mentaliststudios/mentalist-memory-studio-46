@@ -363,7 +363,7 @@ function TrainingCard({
         </ul>
 
         <div className="mt-5 rounded-xl bg-background p-3">
-          <p className="text-[11px] font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
+          <p className="text-xs font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
             {t("tr.levels")}
           </p>
           <ul className="mt-2 flex flex-wrap gap-1.5">

@@ -19,7 +19,7 @@ export function NavigationItem({ item, variant }: NavigationItemProps) {
       <Link
         to={item.to}
         aria-label={title}
-        className="group flex h-16 flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-bold text-muted-foreground transition-colors data-[status=active]:text-accent-foreground"
+        className="group flex h-16 flex-col items-center justify-center gap-1 rounded-xl text-xs font-bold text-muted-foreground transition-colors data-[status=active]:text-accent-foreground"
       >
         <span className="grid h-8 w-12 place-items-center rounded-xl transition-colors group-data-[status=active]:bg-accent">
           <Icon className="size-5" strokeWidth={2.2} aria-hidden="true" />

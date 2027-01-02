@@ -197,7 +197,7 @@ export function IdentityCard() {
                   {ok ? null : <Lock className="size-3" aria-hidden="true" />}
                   {t(`cos.t.${c.id}` as "cos.t.newcomer")}
                   {c.unlocked === null ? (
-                    <span className="rounded bg-border px-1 text-[10px] uppercase">
+                    <span className="rounded bg-border px-1 text-xs uppercase">
                       {t("cos.event")}
                     </span>
                   ) : null}

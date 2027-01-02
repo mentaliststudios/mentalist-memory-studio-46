@@ -368,7 +368,7 @@ function DashboardPage() {
                   </span>
                   <span
                     className={cn(
-                      "text-[11px] font-bold",
+                      "text-xs font-bold",
                       isToday ? "text-primary" : "text-muted-foreground",
                     )}
                   >

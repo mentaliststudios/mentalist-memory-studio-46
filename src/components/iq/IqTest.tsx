@@ -1,8 +1,9 @@
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, Trophy, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { ChoicePart } from "@/components/iq/ChoicePart";
 import { IqMethod } from "@/components/iq/IqMethod";
+import { QuestHero } from "@/components/common/QuestHero";
 import { MascotSays } from "@/components/common/MascotSays";
 import { IqReport } from "@/components/iq/IqReport";
 import { MemoryPart } from "@/components/iq/MemoryPart";
@@ -79,34 +80,50 @@ export function IqTest() {
   if (stage.kind === "intro") {
     return (
       <div className="space-y-6">
-        <section className="panel animate-rise space-y-5 p-6">
-          <h2 className="text-xl font-extrabold text-foreground">{t("iq.introTitle")}</h2>
-          <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <QuestHero id="iq-intro" art="nox-think" title={t("iq.introTitle")} text={t("iq.how")} />
+
+        <section aria-label={t("iq.introTitle")} className="panel animate-rise space-y-5 p-6">
+          <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {DOMAINS.map((domain, i) => (
-              <li key={domain} className="rounded-xl bg-surface-2 px-4 py-3">
-                <span className="text-[13px] font-bold text-primary">
+              <li key={domain} className="flex gap-3 rounded-2xl bg-surface-2 p-4">
+                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary text-sm font-extrabold text-primary-foreground shadow-glow">
                   {i + 1}
-                  {domainsFor("quick").includes(domain) ? "" : ` · ${t("iq.fullOnly")}`}
                 </span>
-                <span className="block font-bold text-foreground">{t(`iq.d.${domain}`)}</span>
-                <span className="block text-[13px] text-muted-foreground">
-                  {t(`iq.dHint.${domain}`)}
+                <span className="min-w-0">
+                  <span className="block font-bold text-foreground">{t(`iq.d.${domain}`)}</span>
+                  <span className="block text-[13px] text-muted-foreground">
+                    {t(`iq.dHint.${domain}`)}
+                  </span>
+                  {domainsFor("quick").includes(domain) ? null : (
+                    <span className="mt-1 inline-block rounded-md bg-primary/15 px-1.5 py-0.5 text-xs font-bold text-primary">
+                      {t("iq.fullOnly")}
+                    </span>
+                  )}
                 </span>
               </li>
             ))}
           </ol>
-          <p className="text-sm text-muted-foreground">{t("iq.how")}</p>
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-2 rounded-xl border-2 border-border p-4">
-              <p className="font-extrabold text-foreground">{t("iq.mode.quick")}</p>
-              <p className="text-sm text-muted-foreground">{t("iq.mode.quickText")}</p>
+            <div className="flex flex-col gap-3 rounded-2xl border-2 border-border p-4">
+              <span className="flex items-center gap-3">
+                <span className="grid size-10 place-items-center rounded-xl bg-rose text-primary">
+                  <Zap className="size-5" aria-hidden="true" />
+                </span>
+                <span className="font-extrabold text-foreground">{t("iq.mode.quick")}</span>
+              </span>
+              <p className="flex-1 text-sm text-muted-foreground">{t("iq.mode.quickText")}</p>
               <Button variant="soft" onClick={() => start("quick")}>
                 {t("iq.start")}
               </Button>
             </div>
-            <div className="space-y-2 rounded-xl border-2 border-primary p-4">
-              <p className="font-extrabold text-foreground">{t("iq.mode.full")}</p>
-              <p className="text-sm text-muted-foreground">{t("iq.mode.fullText")}</p>
+            <div className="flex flex-col gap-3 rounded-2xl border-2 border-primary p-4 shadow-glow">
+              <span className="flex items-center gap-3">
+                <span className="grid size-10 place-items-center rounded-xl bg-primary text-primary-foreground">
+                  <Trophy className="size-5" aria-hidden="true" />
+                </span>
+                <span className="font-extrabold text-foreground">{t("iq.mode.full")}</span>
+              </span>
+              <p className="flex-1 text-sm text-muted-foreground">{t("iq.mode.fullText")}</p>
               <Button onClick={() => start("full")}>{t("iq.start")}</Button>
             </div>
           </div>

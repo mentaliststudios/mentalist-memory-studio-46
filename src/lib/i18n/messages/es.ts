@@ -2056,4 +2056,5 @@ export const es: Messages = {
   "remind.reviews": "{n} recuerdos están listos para repasar.",
   "remind.practice": "¿Tienes unos minutos? Una práctica corta cuenta para hoy.",
   "remind.go": "Ir",
+  "sk.map.aria": "Mapa del Camino Mentalist",
 };
