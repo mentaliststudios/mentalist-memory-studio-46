@@ -36,7 +36,7 @@ export function MnemonicsScene({ stage, playing }: SceneProps) {
       className="relative flex h-full flex-col items-center justify-center gap-5 overflow-hidden bg-hero p-4"
       aria-hidden="true"
     >
-      <p className="text-[11px] font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
+      <p className="text-xs font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
         {tt("sc.notes", "Notes on the staff lines")}
       </p>
       <ol className="flex items-start justify-center gap-2">

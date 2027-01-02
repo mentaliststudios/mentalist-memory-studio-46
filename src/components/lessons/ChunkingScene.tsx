@@ -62,7 +62,7 @@ export function ChunkingScene({ stage, playing }: SceneProps) {
               </div>
               <span
                 className={cn(
-                  "text-[11px] font-extrabold text-muted-foreground transition-opacity duration-300",
+                  "text-xs font-extrabold text-muted-foreground transition-opacity duration-300",
                   stage >= 2 ? "opacity-100" : "opacity-0",
                 )}
               >

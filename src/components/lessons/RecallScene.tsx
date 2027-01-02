@@ -52,7 +52,7 @@ export function RecallScene({ stage, playing }: SceneProps) {
 
       {stage >= 1 && stage <= 2 && (
         <div className="animate-rise w-full max-w-xs rounded-2xl border border-border bg-card p-5 text-center shadow-card">
-          <p className="text-[11px] font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
+          <p className="text-xs font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
             {tt("sc.question", "Question")}
           </p>
           <p className="mt-1 text-lg font-extrabold text-foreground">
@@ -86,7 +86,7 @@ export function RecallScene({ stage, playing }: SceneProps) {
               <span
                 key={rating}
                 className={cn(
-                  "rounded-lg px-2 py-1 text-[11px] font-bold",
+                  "rounded-lg px-2 py-1 text-xs font-bold",
                   rating === "good"
                     ? "bg-primary text-primary-foreground"
                     : "bg-surface-2 text-muted-foreground",

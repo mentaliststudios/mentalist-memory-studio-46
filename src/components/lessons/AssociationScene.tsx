@@ -37,7 +37,7 @@ export function AssociationScene({ stage, playing }: SceneProps) {
       aria-hidden="true"
     >
       <div className="rounded-2xl border border-border bg-card px-6 py-3 text-center shadow-card">
-        <p className="text-[11px] font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
+        <p className="text-xs font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
           {tt("sc.capital", "Capital of Australia")}
         </p>
         <p className="font-display text-3xl font-extrabold text-foreground sm:text-4xl">
@@ -91,7 +91,7 @@ export function AssociationScene({ stage, playing }: SceneProps) {
                     <span className="text-base font-extrabold text-foreground">
                       {i === 0 ? tt("sc.australia", node.label) : node.label}
                     </span>
-                    <span className="text-[10px] font-semibold text-muted-foreground">
+                    <span className="text-xs font-semibold text-muted-foreground">
                       {tt(`sc.chain.${i}`, node.note)}
                     </span>
                   </span>

@@ -210,7 +210,7 @@ export function TrainingDialog({ categoryId, onClose, daily, trail }: TrainingDi
                         label={t("tr.starsAria", { count: starsFor(best[level]), max: 3 })}
                       />
                       {level === next ? (
-                        <span className="rounded-md bg-primary/15 px-1.5 py-0.5 text-[11px] font-bold text-primary">
+                        <span className="rounded-md bg-primary/15 px-1.5 py-0.5 text-xs font-bold text-primary">
                           {t("tr.recommended")}
                         </span>
                       ) : null}

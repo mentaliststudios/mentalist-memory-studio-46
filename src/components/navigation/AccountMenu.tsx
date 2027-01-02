@@ -25,7 +25,7 @@ const themeOptions = [
 function MenuGroup({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="space-y-2">
-      <p className="text-[11px] font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
+      <p className="text-xs font-extrabold tracking-[0.14em] text-muted-foreground uppercase">
         {label}
       </p>
       {children}

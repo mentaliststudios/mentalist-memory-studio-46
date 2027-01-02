@@ -60,7 +60,7 @@ export function ProfileDialog({
         </DialogHeader>
         {p ? (
           <>
-            {p.bio ? <p className="text-sm text-foreground">“{p.bio}”</p> : null}
+            {p.bio ? <p className="hang-quote text-sm text-foreground">“{p.bio}”</p> : null}
             <ul className="grid grid-cols-3 gap-2 text-center">
               <Stat value={p.total} label={t("pp.total")} />
               <Stat value={p.activeDays} label={t("pp.days")} />
@@ -96,7 +96,7 @@ function Stat({ value, label }: { value: number; label: string }) {
   return (
     <li className="rounded-xl bg-surface-2 p-2">
       <p className="text-lg font-extrabold tabular-nums text-foreground">{value}</p>
-      <p className="text-[11px] font-semibold text-muted-foreground">{label}</p>
+      <p className="text-xs font-semibold text-muted-foreground">{label}</p>
     </li>
   );
 }

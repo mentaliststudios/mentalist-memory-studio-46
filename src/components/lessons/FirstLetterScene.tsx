@@ -43,7 +43,7 @@ export function FirstLetterScene({ stage, playing }: SceneProps) {
                 on ? "scale-[1.03] border-primary" : "border-border",
               )}
             >
-              <span className="w-4 text-center text-[11px] font-extrabold text-muted-foreground">
+              <span className="w-4 text-center text-xs font-extrabold text-muted-foreground">
                 {i + 1}
               </span>
               <span className="text-sm font-bold text-foreground">

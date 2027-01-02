@@ -53,7 +53,7 @@ export function NumberSystemScene({ stage, playing }: SceneProps) {
               <span className="block font-display text-lg font-extrabold text-primary">
                 {digit}
               </span>
-              <span className="block text-[10px] font-bold text-foreground">{sounds}</span>
+              <span className="block text-xs font-bold text-foreground">{sounds}</span>
             </li>
           ))}
         </ul>

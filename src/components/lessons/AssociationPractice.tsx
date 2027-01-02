@@ -202,7 +202,7 @@ export function AssociationPractice({
                 {correct ? t("prac.assoc.worked") : t("prac.assoc.notQuite")}
               </p>
               {!correct ? (
-                <p className="text-sm text-muted-foreground">“{scenes[pairIndex]}”</p>
+                <p className="hang-quote text-sm text-muted-foreground">“{scenes[pairIndex]}”</p>
               ) : null}
             </div>
           )}

@@ -2038,4 +2038,5 @@ export const pt: Messages = {
   "remind.reviews": "{n} memórias estão prontas para revisar.",
   "remind.practice": "Tem uns minutos? Um treino curto vale para hoje.",
   "remind.go": "Ir",
+  "sk.map.aria": "Mapa da Trilha Mentalist",
 };

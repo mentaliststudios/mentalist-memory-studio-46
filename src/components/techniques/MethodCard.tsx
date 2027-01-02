@@ -77,7 +77,7 @@ export function MethodCard({
 
       {text.example ? (
         <div className={cn("relative mt-4 rounded-xl p-3", accent.soft)}>
-          <p className="font-display text-base leading-snug font-extrabold text-foreground">
+          <p className="hang-quote font-display text-base leading-snug font-extrabold text-foreground">
             “{text.example.cue}”
           </p>
           <p className="mt-1 text-xs text-muted-foreground">{text.example.meaning}</p>

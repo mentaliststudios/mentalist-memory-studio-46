@@ -52,7 +52,7 @@ export function AchievementGrid({ items }: { items: AchievementState[] }) {
                     style={{ transform: `scaleX(${a.value / a.target})` }}
                   />
                 </div>
-                <span className="text-[11px] font-semibold tabular-nums text-muted-foreground">
+                <span className="text-xs font-semibold tabular-nums text-muted-foreground">
                   {a.value}/{a.target}
                 </span>
               </div>

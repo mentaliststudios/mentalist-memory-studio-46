@@ -211,7 +211,7 @@ export function RankingCard({ initialScope = "everyone" }: { initialScope?: Rank
                   <span className="font-bold text-foreground">
                     {i + 1}. {row.nickname}
                     {isRival(row.userId) ? (
-                      <span className="ml-2 rounded-md bg-surface-2 px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+                      <span className="ml-2 rounded-md bg-surface-2 px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">
                         {t("rank.rival")}
                       </span>
                     ) : null}

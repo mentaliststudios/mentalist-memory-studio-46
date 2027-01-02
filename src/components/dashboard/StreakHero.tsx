@@ -122,7 +122,7 @@ export function StreakHero({
                 </span>
                 <span
                   className={cn(
-                    "text-[10px] font-bold",
+                    "text-xs font-bold",
                     day.isToday ? "text-primary" : "text-muted-foreground",
                   )}
                 >

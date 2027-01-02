@@ -162,10 +162,10 @@
   --sidebar-ring: var(--primary);
 
   /* Elevation — kept quiet on purpose */
-  --elevation-soft: 0 1px 2px color-mix(in oklab, var(--foreground) 5%, transparent);
+  --elevation-soft: 0 1px 2px color-mix(in oklab, var(--brand) 8%, transparent);
   --elevation-card:
-    0 1px 2px color-mix(in oklab, var(--foreground) 4%, transparent),
-    0 8px 24px -12px color-mix(in oklab, var(--foreground) 12%, transparent);
+    0 1px 2px color-mix(in oklab, var(--brand) 6%, transparent),
+    0 8px 24px -12px color-mix(in oklab, var(--brand) 20%, transparent);
   --elevation-lift:
     0 2px 4px color-mix(in oklab, var(--foreground) 4%, transparent),
     0 18px 40px -18px color-mix(in oklab, var(--brand) 22%, transparent);
@@ -211,8 +211,10 @@
   --accent-foreground: var(--brand);
   --destructive: oklch(0.66 0.21 27);
 
-  --elevation-soft: 0 1px 2px oklch(0 0 0 / 0.5);
-  --elevation-card: inset 0 1px 0 oklch(1 0 0 / 0.04), 0 14px 32px -16px oklch(0 0 0 / 0.8);
+  --elevation-soft: 0 1px 2px color-mix(in oklab, var(--primary) 18%, black);
+  --elevation-card:
+    inset 0 1px 0 oklch(1 0 0 / 0.04),
+    0 14px 32px -16px color-mix(in oklab, var(--primary) 38%, black);
   --elevation-lift:
     0 0 0 1px color-mix(in oklab, var(--primary) 28%, transparent),
     0 20px 48px -18px color-mix(in oklab, var(--primary) 50%, transparent);
@@ -575,5 +577,28 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Numbers: slashed zero so 0 and O never look alike (table-aligned digits keep their width). */
+.tabular-nums {
+  --tw-slashed-zero: slashed-zero;
+}
+
+/* Opening quotation marks hang in the margin so the text itself stays on the line. */
+.hang-quote {
+  text-indent: -0.42em;
+  hanging-punctuation: first;
+}
+
+/* Paragraphs avoid a lone last word; headings balance their lines (base layer: utilities win). */
+@layer base {
+  p {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 }
